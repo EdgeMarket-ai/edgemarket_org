@@ -1,0 +1,17 @@
+export const ROUTES = {
+  HOME: "/",
+  OVERVIEW: "/overview",
+  PREDICTION_INTELLIGENCE: "/prediction-intelligence",
+  TRUTH_VALIDATION: "/truth-validation",
+  SOCIAL_INTELLIGENCE: "/social-intelligence",
+  TRENDING_MARKETS: "/trending-markets",
+  GLOBAL_SENTIMENT: "/global-sentiment",
+  INTELLIGENCE_RANKINGS: "/intelligence-rankings",
+  AI_INSIGHTS: "/ai-insights",
+  HISTORICAL_INTELLIGENCE: "/historical-intelligence",
+  DATA_API: "/data-api",
+  ECOSYSTEM: "/ecosystem",
+  GATE_PREDICT: "/ecosystem/gatepredict",
+  SIGNAL: "/ecosystem/signal",
+  PARTNER: "/partner",
+};

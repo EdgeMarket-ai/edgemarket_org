@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   EdgeMarket Design System Tokens
+   Extracted from the EdgeMarket Web3 Intelligence visual design.
+   Default theme: Dark (with Light theme toggle support via [data-theme="light"]).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Background & Surface Tokens */
+  --bg-primary: #030712;
+  --bg-secondary: #070d1b;
+  --bg-surface: #0b1326;
+  --bg-glass: rgba(11, 16, 28, 0.85);
+  --bg-active: #0b1f4d;
+  --bg-banner: #081129;
+  --backdrop: #020612bf;
+
+  /* Text Tokens */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-placeholder: #64748b;
+  --text-on-action: #f8fafc;
+
+  /* Border Tokens */
+  --border-primary: #162038;
+  --border-input: #24324f;
+  --border-accent: #1d4ed866;
+
+  /* Action & Semantic Accent Tokens */
+  --action-primary: #2563eb;
+  --action-hover: #1d4ed8;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #38bdf8;
+  --accent-indigo: #6366f1;
+  --accent-purple: #8b5cf6;
+  --accent-orange: #ea580c;
+  --accent-gold: #f59e0b;
+  --badge-verify: #10b981;
+  --danger: #ef4444;
+
+  /* Surface Gradients & Glows */
+  --hero-glow-blue: rgba(37, 99, 235, 0.16);
+  --hero-glow-orange: rgba(234, 88, 12, 0.1);
+  --banner-gradient: linear-gradient(
+    90deg,
+    rgba(11, 19, 38, 0.95) 0%,
+    rgba(13, 27, 62, 0.88) 55%,
+    rgba(15, 23, 42, 0.95) 100%
+  );
+  --headline-gradient: linear-gradient(90deg, #38bdf8 0%, #60a5fa 40%, #818cf8 75%, #a855f7 100%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Background & Surface Tokens */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-surface: #f1f5f9;
+  --bg-glass: #ffffffeb;
+  --bg-active: #eff6ff;
+  --bg-banner: #eef2ff;
+  --backdrop: #0f172a80;
+
+  /* Text Tokens */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-placeholder: #94a3b8;
+  --text-on-action: #f8fafc;
+
+  /* Border Tokens */
+  --border-primary: #e2e8f0;
+  --border-input: #cbd5e1;
+  --border-accent: #2563eb40;
+
+  /* Action & Semantic Accent Tokens */
+  --action-primary: #2563eb;
+  --action-hover: #1d4ed8;
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-indigo: #4f46e5;
+  --accent-purple: #7c3aed;
+  --accent-orange: #ea580c;
+  --accent-gold: #d97706;
+  --badge-verify: #059669;
+  --danger: #dc2626;
+
+  /* Surface Gradients & Glows */
+  --hero-glow-blue: rgba(37, 99, 235, 0.08);
+  --hero-glow-orange: rgba(234, 88, 12, 0.06);
+  --banner-gradient: linear-gradient(
+    90deg,
+    rgba(239, 246, 255, 0.95) 0%,
+    rgba(224, 231, 255, 0.9) 55%,
+    rgba(241, 245, 249, 0.95) 100%
+  );
+  --headline-gradient: linear-gradient(90deg, #2563eb 0%, #0284c7 55%, #6366f1 100%);
+}
+
+@theme inline {
+  /* Semantic Colors (camelCase tokens mapped to Tailwind utilities) */
+  --color-bgPrimary: var(--bg-primary);
+  --color-bgSecondary: var(--bg-secondary);
+  --color-bgSurface: var(--bg-surface);
+  --color-bgGlass: var(--bg-glass);
+  --color-bgActive: var(--bg-active);
+  --color-bgBanner: var(--bg-banner);
+  --color-backdrop: var(--backdrop);
+
+  --color-textPrimary: var(--text-primary);
+  --color-textSecondary: var(--text-secondary);
+  --color-textPlaceholder: var(--text-placeholder);
+  --color-textOnAction: var(--text-on-action);
+
+  --color-borderPrimary: var(--border-primary);
+  --color-borderInput: var(--border-input);
+  --color-borderAccent: var(--border-accent);
+
+  --color-actionPrimary: var(--action-primary);
+  --color-actionHover: var(--action-hover);
+  --color-accentBlue: var(--accent-blue);
+  --color-accentCyan: var(--accent-cyan);
+  --color-accentIndigo: var(--accent-indigo);
+  --color-accentPurple: var(--accent-purple);
+  --color-accentOrange: var(--accent-orange);
+  --color-accentGold: var(--accent-gold);
+  --color-badgeVerify: var(--badge-verify);
+  --color-danger: var(--danger);
+
+  /* Typography Families */
+  --font-fontPrimary: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-fontSecondary: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-fontMono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-jakarta: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Custom Font Size Scale (replaces arbitrary text-[...] utilities) */
+  --text-11: 0.6875rem;
+  --text-13: 0.8125rem;
+  --text-15: 0.9375rem;
+  --text-44: 2.75rem;
+  --text-52: 3.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-fontSecondary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-fontPrimary);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ==========================================================================
+   Centralized Visual Surfaces & Helpers
+   ========================================================================== */
+
+.edge-text-gradient {
+  background: var(--headline-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+  .edge-glass-card {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-input);
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+  }
+}
+
+.edge-banner-surface {
+  background: var(--banner-gradient);
+  border: 1px solid var(--border-primary);
+}
+
+.edge-hero-glow {
+  background-image:
+    radial-gradient(circle at 75% 38%, var(--hero-glow-blue) 0%, transparent 48%),
+    radial-gradient(circle at 86% 32%, var(--hero-glow-orange) 0%, transparent 32%);
+}
+
+.edge-scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.edge-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
