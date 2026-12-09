@@ -2,7 +2,8 @@ import ArrowLink from "@/components/common/ArrowLink";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { ECOSYSTEM } from "@/constants/home";
 import { TONES } from "@/constants/tones";
-import { GatePredictMark, SignalMark } from "./EcosystemMarks";
+import { GatePredictMark } from "@/components/svg/GatePredictMark";
+import { SignalMark } from "@/components/svg/SignalMark";
 
 const MARKS = {
   gatepredict: GatePredictMark,

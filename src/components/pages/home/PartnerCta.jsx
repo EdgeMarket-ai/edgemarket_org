@@ -1,6 +1,7 @@
 import { LuArrowRight } from "react-icons/lu";
 import Button from "@/components/common/Button";
 import { PARTNER_CTA } from "@/constants/home";
+import { DottedWave } from "@/components/svg/DottedWave";
 
 /**
  * Closing call-to-action banner with a decorative dotted wave.
@@ -9,24 +10,7 @@ export default function PartnerCta() {
   return (
     <section className="px-6 pt-4 pb-2 sm:px-8 lg:px-12">
       <div className="edge-banner-surface relative overflow-hidden rounded-xl px-6 py-6">
-        <svg
-          viewBox="0 0 400 120"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-2/3 opacity-90"
-        >
-          {Array.from({ length: 14 }).map((_, row) => (
-            <path
-              key={row}
-              d={`M0 ${120 - row * 2} C 120 ${110 - row * 6}, 220 ${60 - row * 3}, 400 ${-10 + row * 4}`}
-              fill="none"
-              stroke="var(--accent-blue)"
-              strokeOpacity={0.08 + row * 0.015}
-              strokeWidth="0.8"
-              strokeDasharray="1 4"
-            />
-          ))}
-        </svg>
+        <DottedWave className="pointer-events-none absolute inset-y-0 right-0 h-full w-2/3 opacity-90" />
 
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
