@@ -9,12 +9,14 @@ const ALIGN_CLASSES = {
  *
  * columns: [{ key, header, align?, className?, headerClassName?, render?(row, index) }]
  * rows:    [{ id, ...fields }]
+ * emptyLabel: message shown in a single row when `rows` is empty.
  */
 export default function DataTable({
   columns = [],
   rows = [],
   caption,
   minWidthClass = "min-w-full",
+  emptyLabel,
   className = "",
 }) {
   return (
@@ -51,6 +53,13 @@ export default function DataTable({
               ))}
             </tr>
           ))}
+          {rows.length === 0 && emptyLabel && (
+            <tr>
+              <td colSpan={columns.length} className="py-8 text-center text-xs text-textSecondary">
+                {emptyLabel}
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>

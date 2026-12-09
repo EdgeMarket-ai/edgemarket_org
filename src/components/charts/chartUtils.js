@@ -15,6 +15,10 @@ export const CHART_COLORS = {
   track: "var(--border-primary)",
 };
 
+/** Plot coordinate space shared by cartesian charts (the SVG stretches to its box). */
+export const PLOT_W = 100;
+export const PLOT_H = 100;
+
 /** Static Tailwind background classes per tone (full literals so Tailwind can detect them). */
 export const CHART_BG_CLASSES = {
   blue: "bg-accentBlue",
@@ -90,4 +94,16 @@ export function formatCompact(value) {
   if (Math.abs(value) >= 1_000_000) return `${+(value / 1_000_000).toFixed(1)}M`;
   if (Math.abs(value) >= 1_000) return `${+(value / 1_000).toFixed(1)}K`;
   return `${value}`;
+}
+
+/**
+ * Closed band between an upper and a lower line (both [x, y] lists of equal length),
+ * used for stacked areas.
+ */
+export function bandPath(upper, lower) {
+  if (!upper.length) return "";
+  const back = [...lower].reverse();
+  return `${linePath(upper)} ${back
+    .map(([x, y]) => `L${x.toFixed(2)} ${y.toFixed(2)}`)
+    .join(" ")} Z`;
 }
