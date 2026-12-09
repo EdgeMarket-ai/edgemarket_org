@@ -37,7 +37,7 @@ export default function HeroSection() {
           </p>
         </div>
 
-        <h1 className="font-fontPrimary text-2xl font-bold leading-tight tracking-tight text-textPrimary sm:text-3xl lg:text-3xl xl:text-44 2xl:text-52">
+        <h1 className="font-fontPrimary text-2xl font-bold leading-tight tracking-tight text-textPrimary sm:text-2xl lg:text-3xl xl:text-44 2xl:text-52">
           {HERO_CONTENT.headlinePrimary.map((line) => (
             <span key={line} className="block">
               {line}
