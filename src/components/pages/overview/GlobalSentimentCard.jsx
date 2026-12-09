@@ -2,7 +2,7 @@ import ChartLegend from "@/components/charts/ChartLegend";
 import GaugeChart from "@/components/charts/GaugeChart";
 import LineChart from "@/components/charts/LineChart";
 import { GLOBAL_SENTIMENT } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 const legendItems = GLOBAL_SENTIMENT.breakdown.map((item) => ({
   ...item,
@@ -16,7 +16,7 @@ export default function GlobalSentimentCard({ className = "" }) {
   const { headline, overTime } = GLOBAL_SENTIMENT;
 
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="global-sentiment-title"
       title={GLOBAL_SENTIMENT.title}
       className={className}
@@ -50,6 +50,6 @@ export default function GlobalSentimentCard({ className = "" }) {
           className="mt-3"
         />
       </div>
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }

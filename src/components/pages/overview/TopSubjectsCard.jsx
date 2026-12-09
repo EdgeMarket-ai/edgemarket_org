@@ -1,7 +1,7 @@
 import { resolveChartBgClass } from "@/components/charts/chartUtils";
 import DataTable from "@/components/common/DataTable";
 import { TOP_SUBJECTS } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 const { columns } = TOP_SUBJECTS;
 
@@ -45,7 +45,7 @@ const tableColumns = [
  */
 export default function TopSubjectsCard({ className = "" }) {
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="top-subjects-title"
       title={TOP_SUBJECTS.title}
       viewAll={{ href: TOP_SUBJECTS.viewAllHref }}
@@ -57,6 +57,6 @@ export default function TopSubjectsCard({ className = "" }) {
         rows={TOP_SUBJECTS.rows}
         caption={TOP_SUBJECTS.title}
       />
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }

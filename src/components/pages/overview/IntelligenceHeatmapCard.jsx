@@ -3,7 +3,7 @@ import DonutChart from "@/components/charts/DonutChart";
 import ProgressBar from "@/components/charts/ProgressBar";
 import { WorldDotMap } from "@/components/svg/WorldDotMap";
 import { INTELLIGENCE_HEATMAP } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 const { regions, activityByType } = INTELLIGENCE_HEATMAP;
 const maxRegion = Math.max(...regions.items.map((r) => r.value));
@@ -14,7 +14,7 @@ const typeLegend = activityByType.items.map((item) => ({ ...item, valueLabel: `$
  */
 export default function IntelligenceHeatmapCard({ className = "" }) {
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="intelligence-heatmap-title"
       title={INTELLIGENCE_HEATMAP.title}
       viewAll={{ label: INTELLIGENCE_HEATMAP.viewAllLabel, href: INTELLIGENCE_HEATMAP.viewAllHref }}
@@ -66,6 +66,6 @@ export default function IntelligenceHeatmapCard({ className = "" }) {
           </div>
         </section>
       </div>
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }

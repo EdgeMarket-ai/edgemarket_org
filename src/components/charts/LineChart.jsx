@@ -4,6 +4,7 @@ import {
   buildPoints,
   formatCompact,
   linePath,
+  resolveChartBgClass,
   resolveChartColor,
   toSvgId,
 } from "./chartUtils";
@@ -16,6 +17,7 @@ const VIEW_H = 100;
  * Axis text is rendered as HTML so it stays crisp while the plot stretches to fit.
  *
  * series: [{ id, label, tone, data: number[] }]
+ * showDots draws a marker on every point (HTML, so markers stay round while the plot stretches).
  */
 export default function LineChart({
   series = [],
@@ -23,6 +25,7 @@ export default function LineChart({
   yTicks = [],
   yFormatter = formatCompact,
   showArea = false,
+  showDots = false,
   plotClassName = "h-48",
   strokeWidth = 2,
   ariaLabel,
@@ -101,6 +104,18 @@ export default function LineChart({
               );
             })}
           </svg>
+
+          {showDots &&
+            series.map((s) =>
+              buildPoints(s.data, { width: VIEW_W, height: VIEW_H, min, max }).map(([x, y], index) => (
+                <span
+                  key={`${s.id}-${index}`}
+                  aria-hidden="true"
+                  className={`absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-bgSecondary ${resolveChartBgClass(s.tone)}`}
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                />
+              )),
+            )}
         </div>
       </div>
 

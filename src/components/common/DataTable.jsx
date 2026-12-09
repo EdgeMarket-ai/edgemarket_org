@@ -18,7 +18,7 @@ export default function DataTable({
   className = "",
 }) {
   return (
-    <div className={`edge-scrollbar-hidden -mx-1 overflow-x-auto px-1 ${className}`}>
+    <div className={`edge-scrollbar-hidden relative -mx-1 overflow-x-auto px-1 ${className}`}>
       <table className={`w-full border-collapse text-xs ${minWidthClass}`}>
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

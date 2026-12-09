@@ -37,6 +37,13 @@ export const TONES = {
     ring: "bg-accentCyan/10 ring-accentCyan/25 text-accentCyan",
     badge: "border-accentCyan/30 bg-accentCyan/10 text-accentCyan",
   },
+  danger: {
+    text: "text-danger",
+    hoverText: "hover:text-danger/80",
+    tile: "border-danger/30 from-danger/30 to-danger/5 text-danger",
+    ring: "bg-danger/10 ring-danger/25 text-danger",
+    badge: "border-danger/30 bg-danger/10 text-danger",
+  },
   orange: {
     text: "text-accentOrange",
     hoverText: "hover:text-accentGold",

@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { LuSparkles } from "react-icons/lu";
 import { AI_INSIGHTS } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 /**
  * AI-generated market summary with a glowing neural-network brain visual.
  */
 export default function AiInsightsCard({ className = "" }) {
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="ai-insights-title"
       title={AI_INSIGHTS.title}
       icon={<LuSparkles className="h-4 w-4 text-accentPurple" aria-hidden="true" />}
@@ -29,6 +29,6 @@ export default function AiInsightsCard({ className = "" }) {
           className="edge-glow-image h-auto w-full scale-125"
         />
       </div>
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }

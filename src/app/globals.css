@@ -203,11 +203,21 @@
     radial-gradient(circle at 86% 32%, var(--hero-glow-orange) 0%, transparent 32%);
 }
 
-/* Glowing artwork on a dark backdrop: fade the edges and let the glow blend into the surface. */
+/* Glowing artwork on a dark backdrop: fade the edges and let the glow blend into the surface.
+   Override --glow-x / --glow-y / --glow-solid per image to move the fade centre. */
 .edge-glow-image {
-  -webkit-mask-image: radial-gradient(closest-side at 60% 54%, #000 75%, transparent 100%);
-  mask-image: radial-gradient(closest-side at 60% 54%, #000 75%, transparent 100%);
+  --glow-x: 60%;
+  --glow-y: 54%;
+  --glow-solid: 75%;
+  -webkit-mask-image: radial-gradient(closest-side at var(--glow-x) var(--glow-y), #000 var(--glow-solid), transparent 100%);
+  mask-image: radial-gradient(closest-side at var(--glow-x) var(--glow-y), #000 var(--glow-solid), transparent 100%);
   mix-blend-mode: screen;
+}
+
+.edge-glow-image.edge-glow-centered {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-solid: 78%;
 }
 
 [data-theme="light"] .edge-glow-image {

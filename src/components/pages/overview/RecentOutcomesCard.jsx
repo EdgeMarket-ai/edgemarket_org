@@ -1,7 +1,7 @@
 import Badge from "@/components/common/Badge";
 import DataTable from "@/components/common/DataTable";
 import { OUTCOME_RESULT_VARIANTS, RECENT_OUTCOMES } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 const { columns } = RECENT_OUTCOMES;
 
@@ -36,7 +36,7 @@ const tableColumns = [
  */
 export default function RecentOutcomesCard({ className = "" }) {
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="recent-outcomes-title"
       title={RECENT_OUTCOMES.title}
       viewAll={{ href: RECENT_OUTCOMES.viewAllHref }}
@@ -48,6 +48,6 @@ export default function RecentOutcomesCard({ className = "" }) {
         rows={RECENT_OUTCOMES.rows}
         caption={RECENT_OUTCOMES.title}
       />
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }

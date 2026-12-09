@@ -2,7 +2,7 @@ import ProgressBar from "@/components/charts/ProgressBar";
 import DataTable from "@/components/common/DataTable";
 import DeltaValue from "@/components/common/DeltaValue";
 import { TRENDING_MARKETS } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 const { columns } = TRENDING_MARKETS;
 
@@ -48,7 +48,7 @@ const tableColumns = [
  */
 export default function TrendingMarketsCard({ className = "" }) {
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="trending-markets-title"
       title={TRENDING_MARKETS.title}
       viewAll={{ href: TRENDING_MARKETS.viewAllHref }}
@@ -60,6 +60,6 @@ export default function TrendingMarketsCard({ className = "" }) {
         rows={TRENDING_MARKETS.rows}
         caption={TRENDING_MARKETS.title}
       />
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }

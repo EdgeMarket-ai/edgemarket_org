@@ -10,7 +10,7 @@ import {
   ACTIVITY_SERIES_META,
   INTELLIGENCE_ACTIVITY,
 } from "@/constants/overview";
-import OverviewPanel from "./OverviewPanel";
+import DashboardPanel from "@/components/common/DashboardPanel";
 
 /**
  * Multi-series activity chart with a 7D / 30D / 90D / 1Y range switch.
@@ -24,7 +24,7 @@ export default function IntelligenceActivityCard({ className = "" }) {
   }));
 
   return (
-    <OverviewPanel
+    <DashboardPanel
       titleId="intelligence-activity-title"
       title={
         <>
@@ -54,6 +54,6 @@ export default function IntelligenceActivityCard({ className = "" }) {
         ariaLabel={`${INTELLIGENCE_ACTIVITY.title} over ${range}`}
       />
       <ChartLegend items={ACTIVITY_SERIES_META} marker="line" className="mt-5 justify-center" />
-    </OverviewPanel>
+    </DashboardPanel>
   );
 }
