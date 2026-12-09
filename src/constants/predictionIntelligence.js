@@ -1,15 +1,9 @@
 import { ROUTES } from "./routes";
-import { SiBitcoin, SiEthereum, SiSolana } from "react-icons/si";
 import {
   LuChartNoAxesCombined,
   LuCircleGauge,
-  LuCpu,
   LuDatabase,
-  LuDroplet,
-  LuGamepad2,
-  LuGlobe,
   LuLandmark,
-  LuRocket,
   LuSigma,
   LuTarget,
   LuUsersRound,
@@ -25,7 +19,7 @@ export const PREDICTION_HERO = {
   tagline: "What people think will happen",
   description:
     "Explore community predictions across Web3. See probabilities, conviction levels, trading activity and historical performance.",
-  image: "/images/prediction-globe.png",
+  image: { src: "/images/prediction-globe.png", width: 1269, height: 1239 },
 };
 
 export const PREDICTION_STAT_ICON_MAP = {
@@ -56,19 +50,6 @@ export const PREDICTION_TABS = [
 ];
 
 export const PREDICTION_FILTERS_LABEL = "Filters";
-
-/** Avatar for a market or topic: icon + tone. */
-export const MARKET_ICON_MAP = {
-  bitcoin: { icon: SiBitcoin, tone: "orange" },
-  ethereum: { icon: SiEthereum, tone: "indigo" },
-  solana: { icon: SiSolana, tone: "purple" },
-  macro: { icon: LuLandmark, tone: "blue" },
-  ai: { icon: LuCpu, tone: "cyan" },
-  rocket: { icon: LuRocket, tone: "blue" },
-  defi: { icon: LuDroplet, tone: "cyan" },
-  gaming: { icon: LuGamepad2, tone: "purple" },
-  global: { icon: LuGlobe, tone: "blue" },
-};
 
 /** Conviction level → badge tone. */
 export const CONVICTION_TONES = {

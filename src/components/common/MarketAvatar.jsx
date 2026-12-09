@@ -1,4 +1,4 @@
-import { MARKET_ICON_MAP } from "@/constants/predictionIntelligence";
+import { MARKET_ICON_MAP } from "@/constants/markets";
 import { TONES } from "@/constants/tones";
 
 const SIZE_CLASSES = {

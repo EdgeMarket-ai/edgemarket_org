@@ -1,23 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LuArrowRight, LuChevronRight, LuSearch } from "react-icons/lu";
+import { LuArrowRight, LuChevronRight } from "react-icons/lu";
 import Sparkline from "@/components/charts/Sparkline";
 import SplitBar from "@/components/charts/SplitBar";
 import Button from "@/components/common/Button";
 import Card from "@/components/common/Card";
 import DataTable from "@/components/common/DataTable";
 import DeltaValue from "@/components/common/DeltaValue";
-import Input from "@/components/common/Input";
-import Pagination from "@/components/common/Pagination";
-import Select from "@/components/common/Select";
+import FilterToolbar from "@/components/common/FilterToolbar";
+import MarketQuestion from "@/components/common/MarketQuestion";
+import TableFooter from "@/components/common/TableFooter";
 import {
   MARKET_FILTERS,
   MARKETS_TABLE,
   PREDICTION_MARKETS,
 } from "@/constants/predictionIntelligence";
+import { getPageWindow } from "@/utils/pagination";
 import ConvictionBadge from "./ConvictionBadge";
-import MarketQuestion from "./MarketQuestion";
 
 const { columns } = MARKETS_TABLE;
 
@@ -126,10 +126,7 @@ export default function MarketsPanel() {
   }, [search, category, timeframe, sort]);
 
   const total = filtersActive ? rows.length : MARKETS_TABLE.totalMarkets;
-  const totalPages = Math.max(1, Math.ceil(total / MARKETS_TABLE.pageSize));
-  const currentPage = Math.min(page, totalPages);
-  const start = total === 0 ? 0 : (currentPage - 1) * MARKETS_TABLE.pageSize + 1;
-  const end = Math.min(currentPage * MARKETS_TABLE.pageSize, total);
+  const { totalPages, currentPage, start, end } = getPageWindow(total, page, MARKETS_TABLE.pageSize);
 
   const updateFilter = (setter) => (value) => {
     setter(value);
@@ -138,46 +135,18 @@ export default function MarketsPanel() {
 
   return (
     <Card id="markets" hover={false} className="scroll-mt-20" aria-label={MARKETS_TABLE.caption}>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:max-w-xs">
-          <LuSearch
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-textPlaceholder"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            value={search}
-            onChange={(event) => updateFilter(setSearch)(event.target.value)}
-            placeholder={MARKET_FILTERS.searchPlaceholder}
-            aria-label={MARKET_FILTERS.searchPlaceholder}
-            className="h-10 pl-9"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:flex lg:w-auto">
-          <Select
-            options={MARKET_FILTERS.categories}
-            value={category}
-            onChange={updateFilter(setCategory)}
-            ariaLabel="Category"
-            className="lg:w-40"
-          />
-          <Select
-            options={MARKET_FILTERS.timeframes}
-            value={timeframe}
-            onChange={updateFilter(setTimeframe)}
-            ariaLabel="Timeframe"
-            className="lg:w-44"
-          />
-          <Select
-            options={MARKET_FILTERS.sorts}
-            value={sort}
-            onChange={updateFilter(setSort)}
-            ariaLabel="Sort markets"
-            className="lg:w-48"
-          />
-        </div>
-      </div>
+      <FilterToolbar
+        search={{
+          value: search,
+          onChange: updateFilter(setSearch),
+          placeholder: MARKET_FILTERS.searchPlaceholder,
+        }}
+        filters={[
+          { id: "category", options: MARKET_FILTERS.categories, value: category, onChange: updateFilter(setCategory), ariaLabel: "Category", className: "lg:w-40" },
+          { id: "timeframe", options: MARKET_FILTERS.timeframes, value: timeframe, onChange: updateFilter(setTimeframe), ariaLabel: "Timeframe", className: "lg:w-44" },
+          { id: "sort", options: MARKET_FILTERS.sorts, value: sort, onChange: updateFilter(setSort), ariaLabel: "Sort markets", className: "lg:w-48" },
+        ]}
+      />
 
       <div className="mt-4">
         {rows.length > 0 ? (
@@ -192,16 +161,22 @@ export default function MarketsPanel() {
         )}
       </div>
 
-      <div className="mt-4 flex flex-col items-center gap-3 border-t border-borderPrimary pt-4 md:flex-row md:justify-between">
-        <p className="text-xs text-textSecondary">
-          Showing {start} to {end} of {total.toLocaleString("en-US")} {total === 1 ? "market" : "markets"}
-        </p>
-        <Button variant="secondary" size="sm" href={MARKETS_TABLE.viewAllHref} className="text-accentBlue">
-          <span>{MARKETS_TABLE.viewAllLabel}</span>
-          <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Button>
-        <Pagination page={currentPage} totalPages={totalPages} onChange={setPage} />
-      </div>
+      <TableFooter
+        start={start}
+        end={end}
+        total={total}
+        noun="markets"
+        nounSingular="market"
+        page={currentPage}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        action={
+          <Button variant="secondary" size="sm" href={MARKETS_TABLE.viewAllHref} className="text-accentBlue">
+            <span>{MARKETS_TABLE.viewAllLabel}</span>
+            <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        }
+      />
     </Card>
   );
 }

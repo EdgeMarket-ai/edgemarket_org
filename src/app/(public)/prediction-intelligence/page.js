@@ -1,12 +1,20 @@
+import PageHero from "@/components/common/PageHero";
+import SectionTabsBar from "@/components/common/SectionTabsBar";
+import StatTiles from "@/components/common/StatTiles";
 import AboutPredictionCard from "@/components/pages/prediction-intelligence/AboutPredictionCard";
 import ConvictionLevelsCard from "@/components/pages/prediction-intelligence/ConvictionLevelsCard";
 import MarketsPanel from "@/components/pages/prediction-intelligence/MarketsPanel";
-import PredictionHero from "@/components/pages/prediction-intelligence/PredictionHero";
-import PredictionStats from "@/components/pages/prediction-intelligence/PredictionStats";
-import PredictionTabsBar from "@/components/pages/prediction-intelligence/PredictionTabsBar";
 import ProbabilityDistributionCard from "@/components/pages/prediction-intelligence/ProbabilityDistributionCard";
 import TopMoversCard from "@/components/pages/prediction-intelligence/TopMoversCard";
 import YesProbabilityTrendCard from "@/components/pages/prediction-intelligence/YesProbabilityTrendCard";
+import {
+  PREDICTION_FILTERS_LABEL,
+  PREDICTION_HERO,
+  PREDICTION_STAT_CAPTION,
+  PREDICTION_STAT_ICON_MAP,
+  PREDICTION_STATS,
+  PREDICTION_TABS,
+} from "@/constants/predictionIntelligence";
 
 export const metadata = {
   title: "Prediction Intelligence | EdgeMarket",
@@ -17,9 +25,17 @@ export const metadata = {
 export default function PredictionIntelligencePage() {
   return (
     <div className="space-y-4 px-4 pt-6 pb-8 sm:px-6 lg:px-6 xl:px-8">
-      <PredictionHero />
-      <PredictionStats />
-      <PredictionTabsBar />
+      <PageHero {...PREDICTION_HERO} />
+      <StatTiles
+        items={PREDICTION_STATS}
+        iconMap={PREDICTION_STAT_ICON_MAP}
+        caption={PREDICTION_STAT_CAPTION}
+      />
+      <SectionTabsBar
+        tabs={PREDICTION_TABS}
+        filtersLabel={PREDICTION_FILTERS_LABEL}
+        ariaLabel="Prediction intelligence sections"
+      />
       <MarketsPanel />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-10">

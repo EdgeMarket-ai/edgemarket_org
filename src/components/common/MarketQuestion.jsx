@@ -1,4 +1,4 @@
-import MarketAvatar from "./MarketAvatar";
+import MarketAvatar from "@/components/common/MarketAvatar";
 
 /**
  * Market cell: avatar, question and category caption.

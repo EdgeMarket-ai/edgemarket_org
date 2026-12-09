@@ -9,7 +9,7 @@ import DeltaValue from "@/components/common/DeltaValue";
 import UnderlineTabs from "@/components/common/UnderlineTabs";
 import { TOP_MOVERS } from "@/constants/predictionIntelligence";
 import ConvictionBadge from "./ConvictionBadge";
-import MarketQuestion from "./MarketQuestion";
+import MarketQuestion from "@/components/common/MarketQuestion";
 
 const { columns } = TOP_MOVERS;
 

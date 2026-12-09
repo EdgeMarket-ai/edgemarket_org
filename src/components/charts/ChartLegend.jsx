@@ -7,7 +7,8 @@ const MARKER_CLASSES = {
 
 /**
  * Legend for charts. `marker` is "dot" or "line"; items may carry an optional `valueLabel`.
- * valuePosition "start" shows the value before the label; "end" pushes it to the right edge.
+ * valuePosition: "start" shows the value before the label, "end" pushes it to the right edge,
+ * "below" puts it on its own line under the label.
  *
  * items: [{ id, label, tone, valueLabel? }]
  */
@@ -27,13 +28,29 @@ export default function ChartLegend({
       } text-xs text-textSecondary ${className}`}
     >
       {items.map((item) => {
+        const markerDot = (
+          <span
+            aria-hidden="true"
+            className={`shrink-0 ${markerClass} ${resolveChartBgClass(item.tone)}`}
+          />
+        );
+
+        if (item.valueLabel && valuePosition === "below") {
+          return (
+            <li key={item.id} className="flex items-start gap-2">
+              <span className="mt-1 flex">{markerDot}</span>
+              <span className="min-w-0">
+                <span className="block">{item.label}</span>
+                <span className="block tabular-nums text-textPrimary">{item.valueLabel}</span>
+              </span>
+            </li>
+          );
+        }
+
         const valueAtEnd = valuePosition === "end";
         return (
           <li key={item.id} className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className={`shrink-0 ${markerClass} ${resolveChartBgClass(item.tone)}`}
-            />
+            {markerDot}
             {item.valueLabel && !valueAtEnd && (
               <span className="font-semibold tabular-nums text-textPrimary">{item.valueLabel}</span>
             )}
