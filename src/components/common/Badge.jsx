@@ -4,6 +4,7 @@ const BADGE_VARIANTS = {
   verify: "bg-badgeVerify/15 text-badgeVerify border-badgeVerify/30",
   purple: "bg-accentPurple/15 text-accentPurple border-accentPurple/30",
   orange: "bg-accentOrange/15 text-accentOrange border-accentOrange/30",
+  danger: "bg-danger/15 text-danger border-danger/30",
   neutral: "bg-bgSurface text-textSecondary border-borderPrimary",
 };
 

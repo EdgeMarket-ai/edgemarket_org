@@ -1,0 +1,53 @@
+import Badge from "@/components/common/Badge";
+import DataTable from "@/components/common/DataTable";
+import { OUTCOME_RESULT_VARIANTS, RECENT_OUTCOMES } from "@/constants/overview";
+import OverviewPanel from "./OverviewPanel";
+
+const { columns } = RECENT_OUTCOMES;
+
+const tableColumns = [
+  {
+    key: "outcome",
+    header: columns.outcome,
+    className: "pr-3 leading-snug text-textPrimary",
+  },
+  {
+    key: "result",
+    header: columns.result,
+    align: "center",
+    className: "px-2",
+    render: (row) => (
+      <Badge variant={OUTCOME_RESULT_VARIANTS[row.result]} className="uppercase">
+        {row.result}
+      </Badge>
+    ),
+  },
+  {
+    key: "validated",
+    header: columns.validated,
+    align: "right",
+    className: "whitespace-nowrap pl-2 text-textSecondary",
+    render: (row) => row.validated || "—",
+  },
+];
+
+/**
+ * Latest outcomes settled through community truth validation.
+ */
+export default function RecentOutcomesCard({ className = "" }) {
+  return (
+    <OverviewPanel
+      titleId="recent-outcomes-title"
+      title={RECENT_OUTCOMES.title}
+      viewAll={{ href: RECENT_OUTCOMES.viewAllHref }}
+      footer={{ label: RECENT_OUTCOMES.footerLabel, href: RECENT_OUTCOMES.viewAllHref }}
+      className={className}
+    >
+      <DataTable
+        columns={tableColumns}
+        rows={RECENT_OUTCOMES.rows}
+        caption={RECENT_OUTCOMES.title}
+      />
+    </OverviewPanel>
+  );
+}

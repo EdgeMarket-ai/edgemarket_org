@@ -41,3 +41,21 @@ import Card from "@/components/common/Card";
 - `default`: Standard card with border and background
 - `featured`: Same as default (reserved for future use)
 - `glass`: Glassmorphic card with blur effect, includes built-in padding
+
+### SVG Components
+
+When creating SVG components, always create them as separate files in the `@/components/svg` folder and import them where needed. Do not create SVGs inline within component files.
+
+**Usage:**
+```jsx
+import { CustomSvg } from "@/components/svg/CustomSvg";
+
+<CustomSvg className="h-8 w-8" />
+```
+
+**Guidelines:**
+- Create one SVG component per file
+- Name the file descriptively (e.g., `GatePredictMark.jsx`, `DottedWave.jsx`)
+- Export the component function
+- Import and use the component in other files
+- Keep SVGs reusable across the project

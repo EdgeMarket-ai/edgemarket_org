@@ -203,6 +203,17 @@
     radial-gradient(circle at 86% 32%, var(--hero-glow-orange) 0%, transparent 32%);
 }
 
+/* Glowing artwork on a dark backdrop: fade the edges and let the glow blend into the surface. */
+.edge-glow-image {
+  -webkit-mask-image: radial-gradient(closest-side at 60% 54%, #000 75%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 60% 54%, #000 75%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .edge-glow-image {
+  mix-blend-mode: normal;
+}
+
 .edge-scrollbar-hidden {
   -ms-overflow-style: none;
   scrollbar-width: none;

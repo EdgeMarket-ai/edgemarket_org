@@ -1,0 +1,58 @@
+const ALIGN_CLASSES = {
+  left: "text-left",
+  center: "text-center",
+  right: "text-right",
+};
+
+/**
+ * Lightweight data table. Scrolls horizontally on narrow screens instead of squashing columns.
+ *
+ * columns: [{ key, header, align?, className?, headerClassName?, render?(row, index) }]
+ * rows:    [{ id, ...fields }]
+ */
+export default function DataTable({
+  columns = [],
+  rows = [],
+  caption,
+  minWidthClass = "min-w-full",
+  className = "",
+}) {
+  return (
+    <div className={`edge-scrollbar-hidden -mx-1 overflow-x-auto px-1 ${className}`}>
+      <table className={`w-full border-collapse text-xs ${minWidthClass}`}>
+        {caption && <caption className="sr-only">{caption}</caption>}
+        <thead>
+          <tr className="border-b border-borderPrimary/70">
+            {columns.map((column) => (
+              <th
+                key={column.key}
+                scope="col"
+                className={`pb-2.5 text-11 font-medium whitespace-nowrap text-textPlaceholder ${
+                  ALIGN_CLASSES[column.align] || ALIGN_CLASSES.left
+                } ${column.headerClassName || ""}`}
+              >
+                {column.header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-borderPrimary/50">
+          {rows.map((row, index) => (
+            <tr key={row.id}>
+              {columns.map((column) => (
+                <td
+                  key={column.key}
+                  className={`py-2.5 align-middle ${
+                    ALIGN_CLASSES[column.align] || ALIGN_CLASSES.left
+                  } ${column.className || ""}`}
+                >
+                  {column.render ? column.render(row, index) : row[column.key]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

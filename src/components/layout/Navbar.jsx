@@ -97,7 +97,7 @@ export default function Navbar({ onOpenMenu }) {
           })}
         </nav>
 
-        <div className="flex items-center lg:pr-10">
+        <div className="hidden items-center md:flex lg:pr-10">
           <Button
             variant="primary"
             size="sm"

@@ -30,6 +30,13 @@ export const TONES = {
     ring: "bg-accentIndigo/10 ring-accentIndigo/25 text-accentIndigo",
     badge: "border-accentIndigo/30 bg-accentIndigo/10 text-accentIndigo",
   },
+  cyan: {
+    text: "text-accentCyan",
+    hoverText: "hover:text-accentCyan/80",
+    tile: "border-accentCyan/30 from-accentCyan/30 to-accentCyan/5 text-accentCyan",
+    ring: "bg-accentCyan/10 ring-accentCyan/25 text-accentCyan",
+    badge: "border-accentCyan/30 bg-accentCyan/10 text-accentCyan",
+  },
   orange: {
     text: "text-accentOrange",
     hoverText: "hover:text-accentGold",

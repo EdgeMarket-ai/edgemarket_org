@@ -34,6 +34,7 @@ import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import {
+  HEADER_CTA,
   SIDEBAR_API_CARD,
   SIDEBAR_NAV_ITEMS,
   SIDEBAR_NEWSLETTER,
@@ -260,6 +261,17 @@ export default function Sidebar({ isOpen = false, onClose }) {
               );
             })}
           </div>
+
+          {/* Mobile only: the header hides its Partner CTA below md, so surface it here. */}
+          <Button
+            variant="primary"
+            size="md"
+            href={HEADER_CTA.href}
+            onClick={onClose}
+            className="mt-3 w-full font-semibold md:hidden"
+          >
+            {HEADER_CTA.label}
+          </Button>
         </div>
       </aside>
     </>
