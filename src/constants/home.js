@@ -193,9 +193,9 @@ export const VERIFIABLE_STRIP = {
   description:
     "Every intelligence record is cryptographically verified and anchored on-chain, creating a permanent, tamper-proof source of truth.",
   stats: [
-    { id: "on-chain", value: "100%", label: "On-chain verification" },
-    { id: "authority", value: "0", label: "Central authority" },
-    { id: "open", value: "∞", label: "Open for everyone", icon: "infinity" },
+    { id: "on-chain", value: "100%", label: "On-chain verification", labelMobile: ["On-chain", "verification"] },
+    { id: "authority", value: "0", label: "Central authority", labelMobile: ["Central", "authority"] },
+    { id: "open", value: "∞", label: "Open for everyone", icon: "infinity", labelMobile: ["Open for", "everyone"] },
   ],
 };
 

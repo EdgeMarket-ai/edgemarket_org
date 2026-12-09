@@ -1,4 +1,5 @@
 import ArrowLink from "@/components/common/ArrowLink";
+import Card from "@/components/common/Card";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { ECOSYSTEM } from "@/constants/home";
 import { TONES } from "@/constants/tones";
@@ -34,9 +35,9 @@ export default function EcosystemSection() {
           const Mark = MARKS[product.id];
           const t = TONES[product.tone];
           return (
-            <article
+            <Card
               key={product.id}
-              className="flex items-center gap-4 rounded-xl border border-borderPrimary bg-bgSecondary/70 p-4 transition-colors hover:border-borderInput xl:col-span-4"
+              className="flex items-center gap-4 xl:col-span-4"
             >
               <Mark className="h-24 w-24 shrink-0 xl:h-28 xl:w-28" />
               <div className="flex min-w-0 flex-col">
@@ -44,7 +45,7 @@ export default function EcosystemSection() {
                   {product.title}
                 </h3>
                 <span
-                  className={`mt-2 self-start whitespace-nowrap rounded-md border px-2 py-1 text-11 font-semibold uppercase tracking-wider leading-none ${t.badge}`}
+                  className={`mt-2 self-start whitespace-nowrap rounded-md border px-2 py-1 text-9 md:text-11 font-semibold uppercase tracking-wider leading-none ${t.badge}`}
                 >
                   {product.tag}
                 </span>
@@ -55,7 +56,7 @@ export default function EcosystemSection() {
                   {product.ctaLabel}
                 </ArrowLink>
               </div>
-            </article>
+            </Card>
           );
         })}
       </div>

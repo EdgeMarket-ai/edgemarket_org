@@ -30,9 +30,9 @@ export default function PowerFeatures() {
           const Icon = ICONS[item.id];
           const t = TONES[item.tone];
           return (
-            <div key={item.id} className="flex flex-col lg:px-4 xl:px-5 lg:first:pl-0 lg:last:pr-0">
+            <div key={item.id} className="flex flex-col items-center text-center lg:px-4 xl:px-5 lg:first:pl-0 lg:last:pr-0">
               <span
-                className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border bg-linear-to-b shadow-lg ${t.tile}`}
+                className={`flex h-14 w-14 items-center justify-center rounded-2xl border bg-linear-to-b shadow-lg ${t.tile}`}
               >
                 <Icon className="h-7 w-7" aria-hidden="true" />
               </span>

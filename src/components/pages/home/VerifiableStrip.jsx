@@ -1,4 +1,5 @@
 import { LuBox, LuInfinity } from "react-icons/lu";
+import Card from "@/components/common/Card";
 import { VERIFIABLE_STRIP } from "@/constants/home";
 
 /**
@@ -7,7 +8,7 @@ import { VERIFIABLE_STRIP } from "@/constants/home";
 export default function VerifiableStrip() {
   return (
     <section className="px-6 py-2 sm:px-8 lg:px-12">
-      <div className="flex flex-col gap-6 rounded-xl border border-borderPrimary bg-bgSecondary/70 p-5 xl:flex-row xl:items-center xl:justify-between">
+      <Card size="lg" className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex items-center gap-5">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accentBlue/10 text-accentBlue ring-1 ring-accentBlue/25">
             <LuBox className="h-8 w-8" aria-hidden="true" />
@@ -25,7 +26,14 @@ export default function VerifiableStrip() {
         <dl className="grid grid-cols-3 divide-x divide-borderPrimary">
           {VERIFIABLE_STRIP.stats.map((stat) => (
             <div key={stat.id} className="flex flex-col px-4 first:pl-0 last:pr-0 sm:px-6">
-              <dt className="order-2 mt-1 whitespace-nowrap text-xs text-textSecondary">{stat.label}</dt>
+              <dt className="order-2 mt-1 text-xs text-textSecondary leading-tight">
+                <span className="sm:hidden">
+                  {stat.labelMobile ? stat.labelMobile[0] : stat.label}
+                  <br />
+                  {stat.labelMobile ? stat.labelMobile[1] : ''}
+                </span>
+                <span className="hidden sm:inline whitespace-nowrap">{stat.label}</span>
+              </dt>
               <dd className="order-1 font-fontPrimary text-2xl font-medium text-accentBlue">
                 {stat.icon === "infinity" ? (
                   <LuInfinity className="h-8 w-8" aria-label="Infinite" />
@@ -36,7 +44,7 @@ export default function VerifiableStrip() {
             </div>
           ))}
         </dl>
-      </div>
+    </Card>
     </section>
   );
 }

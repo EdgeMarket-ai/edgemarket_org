@@ -15,3 +15,29 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Component Guidelines
+
+### Card Component
+
+Use the reusable `Card` component from `@/components/common/Card` for all card-style UI elements instead of creating custom card divs.
+
+**Usage:**
+```jsx
+import Card from "@/components/common/Card";
+
+<Card variant="default" size="md" className="custom-class">
+  {/* Card content */}
+</Card>
+```
+
+**Props:**
+- `variant`: `"default"` | `"featured"` | `"glass"` (default: `"default"`)
+- `size`: `"sm"` | `"md"` | `"lg"` (default: `"md"`)
+- `hover`: `boolean` (default: `true`) - enables hover border effect
+- `className`: additional CSS classes
+
+**Variants:**
+- `default`: Standard card with border and background
+- `featured`: Same as default (reserved for future use)
+- `glass`: Glassmorphic card with blur effect, includes built-in padding

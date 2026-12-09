@@ -1,6 +1,7 @@
 import { LuShieldCheck, LuUsers } from "react-icons/lu";
 import { RiBrainLine } from "react-icons/ri";
 import ArrowLink from "@/components/common/ArrowLink";
+import Card from "@/components/common/Card";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { PILLARS } from "@/constants/home";
 import { TONES } from "@/constants/tones";
@@ -29,9 +30,10 @@ export default function PillarsSection() {
           const Icon = ICONS[pillar.id];
           const t = TONES[pillar.tone];
           return (
-            <article
+            <Card
               key={pillar.id}
-              className="flex flex-col gap-4 rounded-xl sm:flex-row md:flex-col xl:flex-row border border-borderPrimary bg-bgSecondary/70 p-5 transition-colors hover:border-borderInput"
+              size="lg"
+              className="flex flex-col gap-4 sm:flex-row md:flex-col xl:flex-row"
             >
               <span
                 className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full ring-1 ${t.ring}`}
@@ -49,7 +51,7 @@ export default function PillarsSection() {
                   {pillar.ctaLabel}
                 </ArrowLink>
               </div>
-            </article>
+            </Card>
           );
         })}
       </div>

@@ -1,4 +1,5 @@
 import { LuArrowUp } from "react-icons/lu";
+import Card from "@/components/common/Card";
 import { LIVE_PULSE_DATA } from "@/constants/home";
 
 /**
@@ -6,8 +7,10 @@ import { LIVE_PULSE_DATA } from "@/constants/home";
  */
 export default function LiveIntelligencePulse({ className = "" }) {
   return (
-    <div
-      className={` rounded-2xl border border-borderInput bg-bgGlass p-5 shadow-2xl backdrop-blur-2xl sm:p-6 ${className}`}
+    <Card
+      variant="glass"
+      hover={false}
+      className={className}
     >
       <div className="flex items-center justify-between gap-4 border-b border-borderPrimary/70 pb-3.5">
         <h2 className="font-fontPrimary text-base font-semibold text-textPrimary">
@@ -43,6 +46,6 @@ export default function LiveIntelligencePulse({ className = "" }) {
           </li>
         ))}
       </ul>
-    </div>
+    </Card>
   );
 }
