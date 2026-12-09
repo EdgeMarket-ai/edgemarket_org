@@ -1,13 +1,13 @@
 import PageHero from "@/components/common/PageHero";
 import SectionTabsBar from "@/components/common/SectionTabsBar";
 import StatTiles from "@/components/common/StatTiles";
-import AverageValidationTimeCard from "@/components/pages/truth-validation/AverageValidationTimeCard";
-import HowValidationWorksCard from "@/components/pages/truth-validation/HowValidationWorksCard";
+// import AverageValidationTimeCard from "@/components/pages/truth-validation/AverageValidationTimeCard";
+// import HowValidationWorksCard from "@/components/pages/truth-validation/HowValidationWorksCard";
 import OutcomesPanel from "@/components/pages/truth-validation/OutcomesPanel";
-import OutcomeTypesCard from "@/components/pages/truth-validation/OutcomeTypesCard";
-import ValidationActivityCard from "@/components/pages/truth-validation/ValidationActivityCard";
-import ValidationPrinciplesCard from "@/components/pages/truth-validation/ValidationPrinciplesCard";
-import ValidationStatusCard from "@/components/pages/truth-validation/ValidationStatusCard";
+// import OutcomeTypesCard from "@/components/pages/truth-validation/OutcomeTypesCard";
+// import ValidationActivityCard from "@/components/pages/truth-validation/ValidationActivityCard";
+// import ValidationPrinciplesCard from "@/components/pages/truth-validation/ValidationPrinciplesCard";
+// import ValidationStatusCard from "@/components/pages/truth-validation/ValidationStatusCard";
 import {
   TRUTH_FILTERS_LABEL,
   TRUTH_HERO,
@@ -40,7 +40,7 @@ export default function TruthValidationPage() {
       />
       <OutcomesPanel />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-10">
+      {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-10">
         <div className="flex flex-col gap-4 2xl:col-span-3">
           <ValidationStatusCard />
           <OutcomeTypesCard className="flex-1" />
@@ -52,7 +52,7 @@ export default function TruthValidationPage() {
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <HowValidationWorksCard className="xl:col-span-2" />
         <ValidationPrinciplesCard />
-      </div>
+      </div> */}
     </div>
   );
 }
