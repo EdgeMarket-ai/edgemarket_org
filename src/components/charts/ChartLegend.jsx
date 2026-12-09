@@ -3,10 +3,12 @@ import { resolveChartBgClass } from "./chartUtils";
 const MARKER_CLASSES = {
   dot: "h-2 w-2 rounded-full",
   line: "h-0.5 w-4 rounded-full",
+  bar: "h-1.5 w-3.5 rounded-full",
 };
 
 /**
- * Legend for charts. `marker` is "dot" or "line"; items may carry an optional `valueLabel`.
+ * Legend for charts. `marker` is "dot", "line" or "bar" (a short pill, spaced more widely);
+ * items may carry an optional `valueLabel`. itemClassName styles each entry's text.
  * valuePosition: "start" shows the value before the label, "end" pushes it to the right edge,
  * "below" puts it on its own line under the label.
  *
@@ -17,14 +19,16 @@ export default function ChartLegend({
   marker = "dot",
   stacked = false,
   valuePosition = "start",
+  itemClassName = "",
   className = "",
 }) {
   const markerClass = MARKER_CLASSES[marker] || MARKER_CLASSES.dot;
+  const inlineGap = marker === "bar" ? "gap-x-8" : "gap-x-5";
 
   return (
     <ul
       className={`${
-        stacked ? "flex flex-col gap-2.5" : "flex flex-wrap items-center gap-x-5 gap-y-2"
+        stacked ? "flex flex-col gap-2.5" : `flex flex-wrap items-center ${inlineGap} gap-y-2`
       } text-xs text-textSecondary ${className}`}
     >
       {items.map((item) => {
@@ -37,7 +41,7 @@ export default function ChartLegend({
 
         if (item.valueLabel && valuePosition === "below") {
           return (
-            <li key={item.id} className="flex items-start gap-2">
+            <li key={item.id} className={`flex items-start gap-2 ${itemClassName}`}>
               <span className="mt-1 flex">{markerDot}</span>
               <span className="min-w-0">
                 <span className="block">{item.label}</span>
@@ -49,7 +53,7 @@ export default function ChartLegend({
 
         const valueAtEnd = valuePosition === "end";
         return (
-          <li key={item.id} className="flex items-center gap-2">
+          <li key={item.id} className={`flex items-center gap-2 ${itemClassName}`}>
             {markerDot}
             {item.valueLabel && !valueAtEnd && (
               <span className="font-semibold tabular-nums text-textPrimary">{item.valueLabel}</span>

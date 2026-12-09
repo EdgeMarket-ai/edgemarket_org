@@ -44,7 +44,7 @@ export default function DataTable({
               {columns.map((column) => (
                 <td
                   key={column.key}
-                  className={`py-2.5 align-middle ${
+                  className={`py-3.5 align-middle ${
                     ALIGN_CLASSES[column.align] || ALIGN_CLASSES.left
                   } ${column.className || ""}`}
                 >

@@ -11,7 +11,6 @@ export default function MarketQuestion({ icon, question, category, size = "md" }
         <p className={`leading-snug text-textPrimary ${size === "sm" ? "text-xs" : "text-13"}`}>
           {question}
         </p>
-        <p className="mt-0.5 text-11 text-textSecondary">{category}</p>
       </div>
     </div>
   );

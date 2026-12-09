@@ -14,11 +14,14 @@ const XL_COLUMNS = {
  * Row of KPI tiles. Icon + label share the top row; the figures get the full card width below
  * (centred on mobile, tucked under the label once tiles are wide enough).
  * Items with a `sparkline` get a trend line along the bottom of the tile.
+ * iconVariant: "tile" (rounded square, outline icon) or "orb" (round, colour-filled, glowing —
+ * pairs with solid icons and gives the trend line a glow too).
  *
  * items:   [{ id, label, value, delta, trend: "up" | "down", tone, deltaTone?, sparkline? }]
  * iconMap: { [item.id]: IconComponent }
  */
-export default function StatTiles({ items = [], iconMap = {}, caption }) {
+export default function StatTiles({ items = [], iconMap = {}, caption, iconVariant = "tile" }) {
+  const orb = iconVariant === "orb";
   // On the 2-column mobile grid, let an odd last tile span the full row.
   const lastSpan = items.length % 2 === 1 ? "last:col-span-2 md:last:col-span-1" : "";
 
@@ -32,9 +35,13 @@ export default function StatTiles({ items = [], iconMap = {}, caption }) {
           <li key={stat.id} className={`min-w-0 ${lastSpan}`}>
             <Card className="flex h-full flex-wrap items-center gap-x-3 gap-y-3 md:items-start md:gap-y-1">
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-linear-to-b ${tone.tile}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center ${
+                  orb
+                    ? `edge-orb-glow rounded-full ${tone.orb}`
+                    : `rounded-xl border bg-linear-to-b ${tone.tile}`
+                }`}
               >
-                {Icon && <Icon className="h-5 w-5" aria-hidden="true" />}
+                {Icon && <Icon className={orb ? "h-4.5 w-4.5" : "h-5 w-5"} aria-hidden="true" />}
               </span>
               <p className="min-w-0 flex-1 text-11 leading-tight text-textSecondary sm:text-sm">
                 {stat.label}
@@ -57,6 +64,8 @@ export default function StatTiles({ items = [], iconMap = {}, caption }) {
                 <Sparkline
                   data={stat.sparkline}
                   tone={stat.sparklineTone || stat.tone}
+                  glow={orb}
+                  showPeakDots
                   className="mt-1 h-8 basis-full"
                 />
               )}

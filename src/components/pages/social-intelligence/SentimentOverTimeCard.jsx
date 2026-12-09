@@ -37,10 +37,16 @@ export default function SentimentOverTimeCard({ className = "" }) {
       <StackedAreaChart
         series={series}
         xLabels={current.xLabels}
+        showDots
         plotClassName="h-44 sm:h-48"
         ariaLabel={`${SENTIMENT_OVER_TIME.title} over ${range}`}
       />
-      <ChartLegend items={SENTIMENT_OVER_TIME.legend} className="mt-4 justify-center" />
+      <ChartLegend
+        items={SENTIMENT_OVER_TIME.legend}
+        marker="bar"
+        itemClassName="text-textPrimary"
+        className="mt-5 justify-center"
+      />
     </DashboardPanel>
   );
 }

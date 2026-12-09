@@ -20,7 +20,6 @@ const tableColumns = [
         <AvatarStack initials={[row.initials]} label={row.handle} />
         <span className="flex flex-col leading-tight">
           <span className="text-13 text-textPrimary">{row.handle}</span>
-          <span className="text-11 text-textSecondary">{row.platform}</span>
         </span>
       </span>
     ),

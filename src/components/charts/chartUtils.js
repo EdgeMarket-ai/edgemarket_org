@@ -12,6 +12,7 @@ export const CHART_COLORS = {
   verify: "var(--badge-verify)",
   danger: "var(--danger)",
   muted: "var(--text-placeholder)",
+  neutral: "var(--text-secondary)",
   track: "var(--border-primary)",
 };
 

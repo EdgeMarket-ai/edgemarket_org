@@ -25,28 +25,28 @@ export default function CommunitySignalsCard({ className = "" }) {
 
           return (
             <li key={signal.id} className="min-w-0">
-              <Card hover={false} className="flex h-full gap-3">
+              {/* Text sits above the trend line, which is anchored bottom-right (it may run behind the
+                  stat line, as in the design). The line is smaller in narrow cards (container query). */}
+              <Card hover={false} className="@container relative flex h-full gap-3.5">
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ${tone.ring}`}
+                  className={`edge-orb-glow flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${tone.orb}`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <h3 className={`text-13 font-semibold ${tone.text}`}>{signal.title}</h3>
-                  <p className="text-xs text-textPrimary">{signal.subject}</p>
-                  <div className="mt-2 flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-11 text-textSecondary">{signal.stat}</p>
-                      <p className={`mt-0.5 text-11 font-medium ${tone.text}`}>{signal.tag}</p>
-                    </div>
-                    <Sparkline
-                      data={signal.sparkline}
-                      tone={signal.tone}
-                      showArea={false}
-                      className="h-8 w-16 shrink-0"
-                    />
-                  </div>
+                <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+                  <h3 className={`text-sm font-semibold ${tone.text}`}>{signal.title}</h3>
+                  <p className="text-sm text-textPrimary">{signal.subject}</p>
+                  <p className="mt-3 text-xs text-textSecondary">{signal.stat}</p>
+                  <p className={`mt-1.5 text-xs font-medium ${tone.text}`}>{signal.tag}</p>
                 </div>
+                <Sparkline
+                  data={signal.sparkline}
+                  tone={signal.tone}
+                  glow
+                  showPeakDots
+                  areaOpacity={0.45}
+                  className="absolute right-4 bottom-4 h-9 w-24 @sm:h-12 @sm:w-32"
+                />
               </Card>
             </li>
           );

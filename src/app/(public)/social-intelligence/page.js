@@ -24,7 +24,12 @@ export default function SocialIntelligencePage() {
   return (
     <div className="space-y-4 px-4 pt-6 pb-8 sm:px-6 lg:px-6 xl:px-8">
       <PageHero {...SOCIAL_HERO} />
-      <StatTiles items={SOCIAL_STATS} iconMap={SOCIAL_STAT_ICON_MAP} caption={SOCIAL_STAT_CAPTION} />
+      <StatTiles
+        items={SOCIAL_STATS}
+        iconMap={SOCIAL_STAT_ICON_MAP}
+        caption={SOCIAL_STAT_CAPTION}
+        iconVariant="orb"
+      />
       <SectionTabsBar
         tabs={SOCIAL_TABS}
         filtersLabel={SOCIAL_FILTERS_LABEL}

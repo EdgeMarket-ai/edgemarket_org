@@ -224,6 +224,11 @@
   mix-blend-mode: normal;
 }
 
+/* Soft halo around a round icon: takes the icon's own colour (currentColor), so it works for any tone. */
+.edge-orb-glow {
+  box-shadow: 0 0 16px 1px color-mix(in srgb, currentColor 40%, transparent);
+}
+
 .edge-scrollbar-hidden {
   -ms-overflow-style: none;
   scrollbar-width: none;
