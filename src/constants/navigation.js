@@ -186,3 +186,10 @@ export const FOOTER_NEWSLETTER = {
 };
 
 export const FOOTER_COPYRIGHT = "© 2024 EdgeMarket. All rights reserved.";
+
+/** Route path → human label, built from the sidebar, header menus and CTA (used by the coming-soon page). */
+export const PAGE_LABELS = Object.fromEntries(
+  [...SIDEBAR_NAV_ITEMS, ...HEADER_NAV_ITEMS.flatMap((group) => group.items), HEADER_CTA]
+    .filter((item) => item.href.startsWith("/"))
+    .map((item) => [item.href, item.label]),
+);

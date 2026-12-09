@@ -9,7 +9,8 @@ import {
 import { TONES } from "@/constants/tones";
 
 /**
- * Six KPI tiles with icon, headline value, day-over-day change and a sparkline.
+ * Six KPI tiles with a glowing round icon, headline value, day-over-day change and a sparkline
+ * that glows and marks its peaks with dots.
  */
 export default function OverviewStats() {
   return (
@@ -22,9 +23,9 @@ export default function OverviewStats() {
           <li key={stat.id} className="min-w-0">
             <Card className="flex h-full flex-col items-center overflow-hidden px-3 pt-4 pb-0 text-center">
               <span
-                className={`flex h-9 w-9 items-center justify-center rounded-full ring-1 ${tone.ring}`}
+                className={`edge-orb-glow flex h-10 w-10 items-center justify-center rounded-full ${tone.orb}`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <p className="mt-3 text-11 leading-tight text-textSecondary sm:text-xs">
                 {stat.label}
@@ -38,7 +39,13 @@ export default function OverviewStats() {
               </p>
               <DeltaValue value={stat.delta} trend={stat.trend} tone={stat.highlightValue ? stat.tone : undefined} className="mt-1 text-xs" />
               <p className="mt-0.5 text-11 text-textPlaceholder">{STAT_DELTA_CAPTION}</p>
-              <Sparkline data={stat.sparkline} tone={stat.tone} className="mt-auto h-10 w-full pt-2" />
+              <Sparkline
+                data={stat.sparkline}
+                tone={stat.tone}
+                glow
+                showPeakDots
+                className="mt-auto h-10 w-full pt-2"
+              />
             </Card>
           </li>
         );

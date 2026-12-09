@@ -1,11 +1,19 @@
 import Image from "next/image";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 
+/** Full literals so Tailwind can detect them. */
+const SHOW_FROM = {
+  sm: "hidden sm:block",
+  md: "hidden md:block",
+  lg: "hidden lg:block",
+};
+
 /**
- * Dashboard page intro: breadcrumb, title, tagline and description beside a glowing hero image.
+ * Dashboard page intro: breadcrumb, title, tagline and description beside a hero image.
  *
- * image: { src, width, height } — dark-background artwork; it is edge-faded and blended in.
- * imageClassName sets the image box width per breakpoint (hidden on phones).
+ * image: { src, width, height } — artwork on a transparent background, shown as it is.
+ * imageClassName sets the image box width per breakpoint.
+ * imageFrom is the breakpoint it first appears at ("sm" | "md" | "lg"); it is hidden below that.
  */
 export default function PageHero({
   breadcrumbs = [],
@@ -13,8 +21,9 @@ export default function PageHero({
   tagline,
   description,
   image,
-  imageClassName = "w-44 md:w-52 xl:w-60",
-  imageSizes = "(min-width: 1280px) 240px, 208px",
+  imageClassName = "w-48 md:w-56 xl:w-64",
+  imageSizes = "(min-width: 1280px) 256px, 224px",
+  imageFrom = "sm",
 }) {
   return (
     <div className="relative flex items-center justify-between gap-6">
@@ -32,7 +41,7 @@ export default function PageHero({
       {image && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none -my-6 hidden shrink-0 select-none sm:block xl:mr-8 ${imageClassName}`}
+          className={`pointer-events-none shrink-0 -translate-y-4 select-none xl:mr-16 2xl:mr-28 ${SHOW_FROM[imageFrom] || SHOW_FROM.sm} ${imageClassName}`}
         >
           <Image
             src={image.src}
@@ -41,7 +50,7 @@ export default function PageHero({
             height={image.height}
             preload
             sizes={imageSizes}
-            className="edge-glow-image edge-glow-centered h-auto w-full"
+            className="h-auto w-full"
           />
         </div>
       )}

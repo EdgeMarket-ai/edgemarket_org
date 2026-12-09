@@ -10,7 +10,14 @@ const tableColumns = [
     header: <span className="sr-only">Conversation</span>,
     className: "pr-3",
     render: (row) => (
-      <MarketQuestion icon={row.icon} question={row.title} category={row.platform} size="sm" />
+      <MarketQuestion
+        icon={row.icon}
+        question={row.title}
+        category={row.platform}
+        size="sm"
+        avatarSize="md"
+        avatarVariant="solid"
+      />
     ),
   },
   {

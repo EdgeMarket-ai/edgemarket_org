@@ -10,6 +10,7 @@ const ALIGN_CLASSES = {
  * columns: [{ key, header, align?, className?, headerClassName?, render?(row, index) }]
  * rows:    [{ id, ...fields }]
  * emptyLabel: message shown in a single row when `rows` is empty.
+ * comfortable: taller rows and larger, lighter header text (for tables with rich cells).
  */
 export default function DataTable({
   columns = [],
@@ -17,6 +18,7 @@ export default function DataTable({
   caption,
   minWidthClass = "min-w-full",
   emptyLabel,
+  comfortable = false,
   className = "",
 }) {
   return (
@@ -29,9 +31,11 @@ export default function DataTable({
               <th
                 key={column.key}
                 scope="col"
-                className={`pb-2.5 text-11 font-medium whitespace-nowrap text-textPlaceholder ${
-                  ALIGN_CLASSES[column.align] || ALIGN_CLASSES.left
-                } ${column.headerClassName || ""}`}
+                className={`font-medium whitespace-nowrap ${
+                  comfortable
+                    ? "pb-3 text-xs text-textSecondary"
+                    : "pb-2.5 text-11 text-textPlaceholder"
+                } ${ALIGN_CLASSES[column.align] || ALIGN_CLASSES.left} ${column.headerClassName || ""}`}
               >
                 {column.header}
               </th>
@@ -44,7 +48,7 @@ export default function DataTable({
               {columns.map((column) => (
                 <td
                   key={column.key}
-                  className={`py-3.5 align-middle ${
+                  className={`align-middle ${comfortable ? "py-4" : "py-3.5"} ${
                     ALIGN_CLASSES[column.align] || ALIGN_CLASSES.left
                   } ${column.className || ""}`}
                 >

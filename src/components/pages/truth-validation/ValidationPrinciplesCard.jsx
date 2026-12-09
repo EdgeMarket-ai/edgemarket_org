@@ -21,8 +21,8 @@ export default function ValidationPrinciplesCard({ className = "" }) {
           const Icon = VALIDATION_PRINCIPLE_ICON_MAP[item.id];
           return (
             <li key={item.id} className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accentBlue/10 text-accentBlue ring-1 ring-accentBlue/25">
-                <Icon className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accentBlue/10 text-accentBlue ring-1 ring-accentBlue/30">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
                 <h3 className="text-13 font-semibold text-textPrimary">{item.title}</h3>

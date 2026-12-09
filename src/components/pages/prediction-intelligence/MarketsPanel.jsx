@@ -33,7 +33,15 @@ const tableColumns = [
     key: "market",
     header: columns.market,
     className: "min-w-56 pr-4",
-    render: (row) => <MarketQuestion icon={row.icon} question={row.question} category={row.category} />,
+    render: (row) => (
+      <MarketQuestion
+        icon={row.icon}
+        question={row.question}
+        category={row.category}
+        size="lg"
+        avatarVariant="solid"
+      />
+    ),
   },
   {
     key: "yes",
@@ -85,7 +93,14 @@ const tableColumns = [
     align: "center",
     className: "px-2",
     render: (row) => (
-      <Sparkline data={row.sparkline} tone={row.trendTone} showArea={false} className="mx-auto h-8 w-24" />
+      <Sparkline
+        data={row.sparkline}
+        tone={row.trendTone}
+        showArea={false}
+        glow
+        showPeakDots
+        className="mx-auto h-8 w-24"
+      />
     ),
   },
   {

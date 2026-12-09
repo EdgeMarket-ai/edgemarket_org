@@ -1,3 +1,4 @@
+import { FaBitcoinSign } from "react-icons/fa6";
 import { SiBitcoin, SiEthereum, SiSolana } from "react-icons/si";
 import {
   LuCpu,
@@ -12,20 +13,22 @@ import {
   LuSmile,
 } from "react-icons/lu";
 
-/** Avatar for a market or topic (shared across pages): icon + tone. */
+/**
+ * Avatar for a market or topic (shared across pages): icon + tone for the tinted style, and
+ * `solid` classes (plus an optional `solidIcon`) for the filled, brand-like style used in tables.
+ */
 export const MARKET_ICON_MAP = {
-  bitcoin: { icon: SiBitcoin, tone: "orange" },
-  ethereum: { icon: SiEthereum, tone: "indigo" },
-  solana: { icon: SiSolana, tone: "purple" },
-  macro: { icon: LuLandmark, tone: "blue" },
-  ai: { icon: LuCpu, tone: "cyan" },
-  rocket: { icon: LuRocket, tone: "blue" },
-  defi: { icon: LuDroplet, tone: "cyan" },
-  gaming: { icon: LuGamepad2, tone: "purple" },
-  global: { icon: LuGlobe, tone: "blue" },
-  layers: { icon: LuLayers, tone: "purple" },
-  regulation: { icon: LuScale, tone: "orange" },
-  infrastructure: { icon: LuNetwork, tone: "blue" },
-  memecoins: { icon: LuSmile, tone: "orange" },
+  bitcoin: { icon: SiBitcoin, solidIcon: FaBitcoinSign, tone: "orange", solid: "bg-accentGold text-white" },
+  ethereum: { icon: SiEthereum, tone: "indigo", solid: "bg-bgPrimary text-textPrimary ring-1 ring-borderInput" },
+  solana: { icon: SiSolana, tone: "purple", solid: "bg-bgPrimary text-accentPurple ring-1 ring-borderInput" },
+  macro: { icon: LuLandmark, tone: "blue", solid: "bg-accentBlue text-white" },
+  ai: { icon: LuCpu, tone: "cyan", solid: "bg-bgPrimary text-textSecondary ring-1 ring-borderInput" },
+  rocket: { icon: LuRocket, tone: "blue", solid: "bg-accentBlue text-white" },
+  defi: { icon: LuDroplet, tone: "cyan", solid: "bg-accentCyan text-white" },
+  gaming: { icon: LuGamepad2, tone: "purple", solid: "bg-accentPurple text-white" },
+  global: { icon: LuGlobe, tone: "blue", solid: "bg-accentBlue text-white" },
+  layers: { icon: LuLayers, tone: "purple", solid: "bg-accentPurple text-white" },
+  regulation: { icon: LuScale, tone: "orange", solid: "bg-accentOrange text-white" },
+  infrastructure: { icon: LuNetwork, tone: "blue", solid: "bg-accentBlue text-white" },
+  memecoins: { icon: LuSmile, tone: "orange", solid: "bg-accentOrange text-white" },
 };
-

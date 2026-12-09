@@ -19,7 +19,9 @@ export const PREDICTION_HERO = {
   tagline: "What people think will happen",
   description:
     "Explore community predictions across Web3. See probabilities, conviction levels, trading activity and historical performance.",
-  image: { src: "/images/prediction-globe.png", width: 1269, height: 1239 },
+  image: { src: "/images/prediction-globe.png", width: 1200, height: 1183 },
+  imageClassName: "w-48 md:w-56 xl:w-64 2xl:w-72",
+  imageSizes: "(min-width: 1536px) 288px, (min-width: 1280px) 256px, 224px",
 };
 
 export const PREDICTION_STAT_ICON_MAP = {

@@ -28,14 +28,24 @@ const tableColumns = [
   {
     key: "market",
     header: columns.market,
-    className: "min-w-52 pr-4",
-    render: (row) => <MarketQuestion icon={row.icon} question={row.question} category={row.category} />,
+    className: "min-w-56 pr-4",
+    render: (row) => (
+      <MarketQuestion
+        icon={row.icon}
+        question={row.question}
+        category={row.category}
+        size="lg"
+        avatarVariant="solid"
+        showCategory
+      />
+    ),
   },
   {
     key: "outcome",
     header: columns.outcome,
     align: "center",
     className: "px-2",
+    headerClassName: "px-2",
     render: (row) => <OutcomePill value={row.outcome} />,
   },
   {
@@ -43,21 +53,26 @@ const tableColumns = [
     header: columns.result,
     align: "center",
     className: "px-2",
+    headerClassName: "px-2",
     render: (row) => <ResultValue value={row.result} caption={OUTCOMES_TABLE.finalLabel} />,
   },
   {
+    // Side dividers set the status column apart, as in the design.
     key: "status",
     header: columns.status,
-    className: "px-2",
+    className: "border-x border-borderPrimary/40 px-4",
+    headerClassName: "px-4",
     render: (row) => <ValidationStatusBadge status={row.status} />,
   },
   {
     key: "validators",
     header: columns.validators,
     className: "px-2 whitespace-nowrap",
+    headerClassName: "px-2",
     render: (row) => (
       <span className="inline-flex items-center gap-3">
         <AvatarStack
+          size="lg"
           initials={row.validators.sample}
           total={row.validators.count}
           label={`${row.validators.count} validators`}
@@ -70,10 +85,11 @@ const tableColumns = [
     key: "validated",
     header: columns.validated,
     className: "px-2 whitespace-nowrap",
+    headerClassName: "px-2",
     render: (row) => (
-      <span className="flex flex-col leading-snug">
-        <span className="text-textPrimary">{row.validatedDate}</span>
-        <span className="text-textSecondary">{row.validatedTime}</span>
+      <span className="flex flex-col text-13 leading-snug text-textPrimary">
+        <span>{row.validatedDate}</span>
+        <span>{row.validatedTime}</span>
       </span>
     ),
   },
@@ -81,13 +97,14 @@ const tableColumns = [
     key: "evidence",
     header: columns.evidence,
     className: "pl-2 whitespace-nowrap",
+    headerClassName: "pl-2",
     render: (row) => (
       <a
         href={row.evidenceHref}
-        className="inline-flex items-center gap-1.5 font-medium text-accentBlue transition-colors hover:text-accentCyan"
+        className="inline-flex items-center gap-2 text-13 font-medium text-accentBlue transition-colors hover:text-accentCyan"
       >
         {OUTCOMES_TABLE.evidenceLabel}
-        <LuExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        <LuExternalLink className="h-4 w-4" aria-hidden="true" />
         <span className="sr-only">for {row.question}</span>
       </a>
     ),
@@ -149,6 +166,7 @@ export default function OutcomesPanel() {
             columns={tableColumns}
             rows={rows}
             caption={OUTCOMES_TABLE.caption}
+            comfortable
             minWidthClass="min-w-4xl"
           />
         ) : (

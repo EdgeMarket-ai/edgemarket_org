@@ -19,13 +19,13 @@ export default function AiInsightsCard({ className = "" }) {
     >
       <p className="flex-1 text-xs leading-loose text-textSecondary">{AI_INSIGHTS.summary}</p>
 
-      <div aria-hidden="true" className="pointer-events-none w-44 shrink-0 select-none sm:-mr-2 sm:w-40 2xl:w-48">
+      <div aria-hidden="true" className="pointer-events-none w-44 shrink-0 select-none sm:-mr-2 sm:w-40 2xl:w-52">
         <Image
           src={AI_INSIGHTS.image}
           alt=""
           width={1295}
           height={1214}
-          sizes="(min-width: 1536px) 240px, 220px"
+          sizes="(min-width: 1536px) 260px, 220px"
           className="edge-glow-image h-auto w-full scale-125"
         />
       </div>

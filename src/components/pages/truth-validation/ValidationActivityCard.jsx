@@ -51,9 +51,9 @@ export default function ValidationActivityCard({ className = "" }) {
         className="mt-4 justify-center"
       />
 
-      <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-borderPrimary pt-4 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-4 gap-2 border-t border-borderPrimary pt-4 text-center">
         {VALIDATION_ACTIVITY.summary.map((item) => (
-          <div key={item.id} className="flex flex-col">
+          <div key={item.id} className="flex flex-col items-center">
             <dt className="order-2 text-11 text-textSecondary">{item.label}</dt>
             <dd className={`order-1 font-fontPrimary text-2xl font-semibold tabular-nums ${TONES[item.tone].text}`}>
               {item.value}

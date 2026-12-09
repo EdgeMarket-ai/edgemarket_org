@@ -4,21 +4,24 @@ import { TONES } from "@/constants/tones";
 const SIZE_CLASSES = {
   sm: { box: "h-8 w-8", icon: "h-4 w-4" },
   md: { box: "h-10 w-10", icon: "h-5 w-5" },
+  lg: { box: "h-11 w-11", icon: "h-6 w-6" },
 };
 
 /**
- * Round icon avatar for a market / topic, tinted by its tone.
+ * Round icon avatar for a market / topic.
+ * variant "tinted" (default): soft tone-coloured ring; "solid": filled brand-like circle.
  */
-export default function MarketAvatar({ icon, size = "md", className = "" }) {
+export default function MarketAvatar({ icon, size = "md", variant = "tinted", className = "" }) {
   const entry = MARKET_ICON_MAP[icon] || MARKET_ICON_MAP.global;
-  const Icon = entry.icon;
-  const tone = TONES[entry.tone] || TONES.blue;
+  const solid = variant === "solid";
+  const Icon = solid && entry.solidIcon ? entry.solidIcon : entry.icon;
   const sizes = SIZE_CLASSES[size] || SIZE_CLASSES.md;
+  const look = solid ? entry.solid : `ring-1 ${(TONES[entry.tone] || TONES.blue).ring}`;
 
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full ring-1 ${tone.ring} ${sizes.box} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full ${look} ${sizes.box} ${className}`}
     >
       <Icon className={sizes.icon} />
     </span>

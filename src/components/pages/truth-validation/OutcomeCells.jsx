@@ -1,8 +1,18 @@
-import { LuCircleCheck, LuClock3, LuScale, LuCircleX } from "react-icons/lu";
+import { LuCircleCheck, LuCircleX, LuClock3, LuScale } from "react-icons/lu";
 import { VALIDATION_STATUSES } from "@/constants/truthValidation";
 import { TONES } from "@/constants/tones";
 
-const ANSWER_TONES = { yes: "verify", no: "danger" };
+/** Full literals so Tailwind can detect them. */
+const OUTCOME_PILL_CLASSES = {
+  yes: "border-badgeVerify/30 bg-badgeVerify/15 text-badgeVerify",
+  no: "border-danger/30 bg-danger/15 text-danger",
+};
+
+const RESULT_BOX_CLASSES = {
+  yes: "bg-badgeVerify/10 text-badgeVerify",
+  no: "bg-danger/10 text-danger",
+};
+
 const STATUS_ICONS = {
   validated: LuCircleCheck,
   "in-review": LuClock3,
@@ -12,22 +22,26 @@ const STATUS_ICONS = {
 
 /** Boxed Yes / No pill for the community's outcome call. */
 export function OutcomePill({ value }) {
-  const tone = TONES[ANSWER_TONES[value]] || TONES.blue;
   return (
     <span
-      className={`inline-flex min-w-12 justify-center rounded-md border px-3 py-1.5 text-13 font-semibold capitalize ${tone.badge}`}
+      className={`inline-flex min-w-14 justify-center rounded-lg border px-4 py-2 text-sm font-semibold capitalize ${
+        OUTCOME_PILL_CLASSES[value] || OUTCOME_PILL_CLASSES.yes
+      }`}
     >
       {value}
     </span>
   );
 }
 
-/** Final resolved answer with a small caption underneath. */
+/** Final resolved answer in a soft filled box, with a small caption underneath. */
 export function ResultValue({ value, caption }) {
-  const tone = TONES[ANSWER_TONES[value]] || TONES.blue;
   return (
-    <span className="inline-flex flex-col items-center leading-tight">
-      <span className={`text-13 font-semibold capitalize ${tone.text}`}>{value}</span>
+    <span
+      className={`inline-flex min-w-14 flex-col items-center rounded-lg px-3 py-1.5 leading-tight ${
+        RESULT_BOX_CLASSES[value] || RESULT_BOX_CLASSES.yes
+      }`}
+    >
+      <span className="text-sm font-semibold capitalize">{value}</span>
       {caption && <span className="text-11 text-textSecondary">{caption}</span>}
     </span>
   );
@@ -40,10 +54,10 @@ export function ValidationStatusBadge({ status }) {
   const Icon = STATUS_ICONS[status] || LuCircleCheck;
 
   return (
-    <span className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 ${tone.badge}`}>
-      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+    <span className={`inline-flex items-center gap-2.5 rounded-lg border px-3.5 py-2 ${tone.badge}`}>
+      <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
       <span className="flex flex-col leading-tight">
-        <span className="text-11 font-semibold">{meta.label}</span>
+        <span className="text-13 font-semibold">{meta.label}</span>
         <span className="text-11 text-textSecondary">{meta.caption}</span>
       </span>
     </span>

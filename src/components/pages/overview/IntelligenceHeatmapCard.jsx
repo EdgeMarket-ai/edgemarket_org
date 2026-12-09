@@ -20,10 +20,12 @@ export default function IntelligenceHeatmapCard({ className = "" }) {
       viewAll={{ label: INTELLIGENCE_HEATMAP.viewAllLabel, href: INTELLIGENCE_HEATMAP.viewAllHref }}
       className={className}
     >
+      {/* Full-width map. Its height follows the card width but is capped, so wide cards trim the top
+          and bottom of the map instead of growing taller. */}
       <WorldDotMap
         hotspots={INTELLIGENCE_HEATMAP.hotspots}
         crop
-        className="-mt-1 block h-32 w-full sm:h-36 2xl:h-40"
+        className="-mt-2 block h-auto max-h-48 w-full"
       />
 
       <div className="mt-3 grid grid-cols-1 gap-6 border-t border-borderPrimary pt-3 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-borderPrimary">
@@ -56,13 +58,14 @@ export default function IntelligenceHeatmapCard({ className = "" }) {
           <h3 id="activity-type-title" className="text-xs font-medium text-textPrimary">
             {activityByType.title}
           </h3>
-          <div className="mt-3 flex items-center gap-5">
+          <div className="mt-3 flex items-center gap-4 2xl:gap-5">
             <DonutChart
               segments={activityByType.items}
+              strokeWidth={16}
               ariaLabel={activityByType.items.map((i) => `${i.label} ${i.value}%`).join(", ")}
-              className="w-24"
+              className="w-20 2xl:w-24"
             />
-            <ChartLegend items={typeLegend} stacked className="flex-1" />
+            <ChartLegend items={typeLegend} stacked valuePosition="end" className="min-w-0 flex-1" />
           </div>
         </section>
       </div>

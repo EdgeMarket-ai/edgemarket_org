@@ -41,7 +41,7 @@ export default function StatTiles({ items = [], iconMap = {}, caption, iconVaria
                     : `rounded-xl border bg-linear-to-b ${tone.tile}`
                 }`}
               >
-                {Icon && <Icon className={orb ? "h-4.5 w-4.5" : "h-5 w-5"} aria-hidden="true" />}
+                {Icon && <Icon className="h-5 w-5" aria-hidden="true" />}
               </span>
               <p className="min-w-0 flex-1 text-11 leading-tight text-textSecondary sm:text-sm">
                 {stat.label}

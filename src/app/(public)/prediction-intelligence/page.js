@@ -30,6 +30,7 @@ export default function PredictionIntelligencePage() {
         items={PREDICTION_STATS}
         iconMap={PREDICTION_STAT_ICON_MAP}
         caption={PREDICTION_STAT_CAPTION}
+        iconVariant="orb"
       />
       <SectionTabsBar
         tabs={PREDICTION_TABS}

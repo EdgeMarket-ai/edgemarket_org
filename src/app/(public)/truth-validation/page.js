@@ -27,7 +27,12 @@ export default function TruthValidationPage() {
   return (
     <div className="space-y-4 px-4 pt-6 pb-8 sm:px-6 lg:px-6 xl:px-8">
       <PageHero {...TRUTH_HERO} />
-      <StatTiles items={TRUTH_STATS} iconMap={TRUTH_STAT_ICON_MAP} caption={TRUTH_STAT_CAPTION} />
+      <StatTiles
+        items={TRUTH_STATS}
+        iconMap={TRUTH_STAT_ICON_MAP}
+        caption={TRUTH_STAT_CAPTION}
+        iconVariant="orb"
+      />
       <SectionTabsBar
         tabs={TRUTH_TABS}
         filtersLabel={TRUTH_FILTERS_LABEL}

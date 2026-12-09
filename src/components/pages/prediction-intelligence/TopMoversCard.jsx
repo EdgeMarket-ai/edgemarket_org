@@ -19,7 +19,14 @@ const tableColumns = [
     header: <span className="sr-only">{columns.market}</span>,
     className: "min-w-56 pr-4",
     render: (row) => (
-      <MarketQuestion icon={row.icon} question={row.question} category={row.category} size="sm" />
+      <MarketQuestion
+        icon={row.icon}
+        question={row.question}
+        category={row.category}
+        size="sm"
+        avatarSize="md"
+        avatarVariant="solid"
+      />
     ),
   },
   {
