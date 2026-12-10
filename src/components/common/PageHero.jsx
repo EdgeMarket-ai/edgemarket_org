@@ -14,12 +14,14 @@ const SHOW_FROM = {
  * image: { src, width, height } — artwork on a transparent background, contained inside a uniform box.
  * imageClassName sets the image box width and height per breakpoint so all pages stay aligned.
  * imageFrom is the breakpoint it first appears at ("sm" | "md" | "lg"); it is hidden below that.
+ * children render under the copy (e.g. a status badge).
  */
 export default function PageHero({
   breadcrumbs = [],
   title,
   tagline,
   description,
+  children,
   image,
   imageClassName = "w-52 h-36 md:w-64 md:h-40 xl:w-80 xl:h-44 2xl:w-96 2xl:h-48",
   imageSizes = "(min-width: 1536px) 384px, (min-width: 1280px) 320px, (min-width: 768px) 256px, 208px",
@@ -36,6 +38,7 @@ export default function PageHero({
         {description && (
           <p className="mt-3 max-w-lg text-13 leading-relaxed text-textSecondary">{description}</p>
         )}
+        {children && <div className="mt-4">{children}</div>}
       </div>
 
       {image && (
