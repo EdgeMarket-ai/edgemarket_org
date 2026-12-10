@@ -19,6 +19,12 @@ export const HISTORICAL_HERO = {
   image: { src: "/images/historical-archive.png", width: 1560, height: 925 },
 };
 
+/** "← Back" link on the Historical Intelligence sub-pages (Compare Signals, Verify a Record). */
+export const HISTORICAL_BACK_LINK = {
+  label: "Back to Historical Intelligence",
+  href: ROUTES.HISTORICAL_INTELLIGENCE,
+};
+
 /** Pill under the hero copy; `hint` is the tooltip / screen-reader explanation behind its info icon. */
 export const HISTORICAL_DATA_BADGE = {
   label: "Illustrative data",
@@ -183,7 +189,7 @@ export const HISTORICAL_ACTIONS = [
     description: "Inspect the evidence and check the published batch commitment when available.",
     icon: LuShieldCheck,
     tone: "verify",
-    href: ROUTES.TRUTH_VALIDATION,
+    href: ROUTES.VERIFY_RECORD,
   },
 ];
 

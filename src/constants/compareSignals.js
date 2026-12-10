@@ -17,11 +17,6 @@ export const COMPARE_HERO = {
   imageSizes: "(min-width: 1536px) 384px, (min-width: 1280px) 320px, (min-width: 768px) 256px, 208px",
 };
 
-export const COMPARE_BACK_LINK = {
-  label: "Back to Historical Intelligence",
-  href: ROUTES.HISTORICAL_INTELLIGENCE,
-};
-
 /**
  * The three signals being compared. `kind` matches the step kinds in HISTORICAL_TIMELINES, so each
  * topic's timeline supplies the readings (evidence steps are left out of the comparison).
@@ -75,7 +70,7 @@ export const COMPARE_VERIFY_CTA = {
   title: "Verify a record",
   description: "Inspect the evidence and check the published batch commitment for any entry in this comparison.",
   ctaLabel: "Verify a record",
-  href: ROUTES.TRUTH_VALIDATION,
+  href: ROUTES.VERIFY_RECORD,
 };
 
 /** Topic shown when the URL has no (or an unknown) `?topic=`. */

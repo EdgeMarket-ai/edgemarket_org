@@ -18,6 +18,7 @@ const SHOW_FROM = {
  * imageFrom is the breakpoint it first appears at ("sm" | "md" | "lg"); it is hidden below that.
  * children render under the copy (e.g. a status badge).
  * backLink: { label, href } — optional "← back" link between the breadcrumb and the title (for sub-pages).
+ * art: a decorative element (e.g. an SVG component) shown in the image box instead of `image`.
  */
 export default function PageHero({
   breadcrumbs = [],
@@ -30,6 +31,7 @@ export default function PageHero({
   imageSizes = "(min-width: 1536px) 384px, (min-width: 1280px) 320px, (min-width: 768px) 256px, 208px",
   imageFrom = "sm",
   backLink,
+  art,
 }) {
   return (
     <div className="relative flex items-start justify-between gap-6">
@@ -57,20 +59,22 @@ export default function PageHero({
         {children && <div className="mt-4">{children}</div>}
       </div>
 
-      {image && (
+      {(art || image) && (
         <div
           aria-hidden="true"
           className={`edge-art-glow pointer-events-none shrink-0 select-none xl:mr-16 2xl:mr-28 ${SHOW_FROM[imageFrom] || SHOW_FROM.sm} ${imageClassName}`}
         >
-          <Image
-            src={image.src}
-            alt=""
-            width={image.width}
-            height={image.height}
-            preload
-            sizes={imageSizes}
-            className="h-full w-full object-contain"
-          />
+          {art || (
+            <Image
+              src={image.src}
+              alt=""
+              width={image.width}
+              height={image.height}
+              preload
+              sizes={imageSizes}
+              className="h-full w-full object-contain"
+            />
+          )}
         </div>
       )}
     </div>
