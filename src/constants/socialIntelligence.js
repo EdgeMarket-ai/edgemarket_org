@@ -19,10 +19,7 @@ export const SOCIAL_HERO = {
   tagline: "What people want, support and oppose",
   description:
     "Real-time signals from across Web3. Discover what the community cares about, what they support, what they oppose and how sentiment is evolving.",
-  image: { src: "/images/social-rocket.png", width: 1200, height: 664 },
-  imageClassName: "lg:w-72 xl:w-96 2xl:w-104",
-  imageSizes: "(min-width: 1536px) 416px, (min-width: 1280px) 384px, 288px",
-  imageFrom: "lg",
+  image: { src: "/images/social-community.png", width: 1672, height: 941 },
 };
 
 export const SOCIAL_STAT_ICON_MAP = {

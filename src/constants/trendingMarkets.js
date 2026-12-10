@@ -17,9 +17,6 @@ export const TRENDING_HERO = {
   description:
     "Real-time ranking of markets by activity, participation and community interest across Web3.",
   image: { src: "/images/social-rocket.png", width: 1200, height: 664 },
-  imageClassName: "lg:w-72 xl:w-96 2xl:w-104",
-  imageSizes: "(min-width: 1536px) 416px, (min-width: 1280px) 384px, 288px",
-  imageFrom: "lg",
 };
 
 export const TRENDING_STAT_ICON_MAP = {

@@ -11,8 +11,8 @@ const SHOW_FROM = {
 /**
  * Dashboard page intro: breadcrumb, title, tagline and description beside a hero image.
  *
- * image: { src, width, height } — artwork on a transparent background, shown as it is.
- * imageClassName sets the image box width per breakpoint.
+ * image: { src, width, height } — artwork on a transparent background, contained inside a uniform box.
+ * imageClassName sets the image box width and height per breakpoint so all pages stay aligned.
  * imageFrom is the breakpoint it first appears at ("sm" | "md" | "lg"); it is hidden below that.
  */
 export default function PageHero({
@@ -21,18 +21,18 @@ export default function PageHero({
   tagline,
   description,
   image,
-  imageClassName = "w-48 md:w-56 xl:w-64",
-  imageSizes = "(min-width: 1280px) 256px, 224px",
+  imageClassName = "w-52 h-44 md:w-64 md:h-52 xl:w-80 xl:h-60 2xl:w-96 2xl:h-68",
+  imageSizes = "(min-width: 1536px) 384px, (min-width: 1280px) 320px, (min-width: 768px) 256px, 208px",
   imageFrom = "sm",
 }) {
   return (
     <div className="relative flex items-center justify-between gap-6">
       <div className="relative z-10 max-w-xl">
         <Breadcrumbs items={breadcrumbs} />
-        <h1 className="mt-4 font-fontPrimary text-3xl font-semibold text-textPrimary sm:text-4xl">
+        <h1 className="mt-4 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl">
           {title}
         </h1>
-        {tagline && <p className="mt-2 text-base text-textPrimary sm:text-lg">{tagline}</p>}
+        {tagline && <p className="mt-2 text-base text-textPrimary md:text-xl">{tagline}</p>}
         {description && (
           <p className="mt-4 max-w-lg text-13 leading-relaxed text-textSecondary">{description}</p>
         )}
@@ -50,7 +50,7 @@ export default function PageHero({
             height={image.height}
             preload
             sizes={imageSizes}
-            className="h-auto w-full"
+            className="h-full w-full object-contain"
           />
         </div>
       )}

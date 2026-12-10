@@ -23,8 +23,6 @@ export const TRUTH_HERO = {
   description:
     "Explore validated outcomes across Web3. Community validators review evidence, reach consensus and lock the truth on-chain for transparency you can trust.",
   image: { src: "/images/truth-shield.png", width: 1200, height: 840 },
-  imageClassName: "w-60 md:w-72 xl:w-88 2xl:w-96",
-  imageSizes: "(min-width: 1536px) 384px, (min-width: 1280px) 352px, 288px",
 };
 
 export const TRUTH_STAT_ICON_MAP = {

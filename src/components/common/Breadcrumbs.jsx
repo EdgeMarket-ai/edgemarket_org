@@ -9,7 +9,7 @@ import { LuChevronRight } from "react-icons/lu";
 export default function Breadcrumbs({ items = [], className = "" }) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs lg:text-sm">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
