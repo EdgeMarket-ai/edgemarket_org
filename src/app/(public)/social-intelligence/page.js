@@ -22,7 +22,7 @@ export const metadata = {
 
 export default function SocialIntelligencePage() {
   return (
-    <div className="space-y-4 px-4 pt-6 pb-8 sm:px-6 lg:px-6 xl:px-8">
+    <div className="space-y-4 px-4 pt-2 pb-8 sm:px-6 sm:pt-3 lg:px-6 xl:px-8">
       <PageHero {...SOCIAL_HERO} />
       <StatTiles
         items={SOCIAL_STATS}

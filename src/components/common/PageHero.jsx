@@ -21,27 +21,27 @@ export default function PageHero({
   tagline,
   description,
   image,
-  imageClassName = "w-52 h-44 md:w-64 md:h-52 xl:w-80 xl:h-60 2xl:w-96 2xl:h-68",
+  imageClassName = "w-52 h-36 md:w-64 md:h-40 xl:w-80 xl:h-44 2xl:w-96 2xl:h-48",
   imageSizes = "(min-width: 1536px) 384px, (min-width: 1280px) 320px, (min-width: 768px) 256px, 208px",
   imageFrom = "sm",
 }) {
   return (
-    <div className="relative flex items-center justify-between gap-6">
+    <div className="relative flex items-start justify-between gap-6">
       <div className="relative z-10 max-w-xl">
         <Breadcrumbs items={breadcrumbs} />
-        <h1 className="mt-4 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl">
+        <h1 className="mt-3 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl">
           {title}
         </h1>
         {tagline && <p className="mt-2 text-base text-textPrimary md:text-xl">{tagline}</p>}
         {description && (
-          <p className="mt-4 max-w-lg text-13 leading-relaxed text-textSecondary">{description}</p>
+          <p className="mt-3 max-w-lg text-13 leading-relaxed text-textSecondary">{description}</p>
         )}
       </div>
 
       {image && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none shrink-0 -translate-y-4 select-none xl:mr-16 2xl:mr-28 ${SHOW_FROM[imageFrom] || SHOW_FROM.sm} ${imageClassName}`}
+          className={`pointer-events-none shrink-0 select-none xl:mr-16 2xl:mr-28 ${SHOW_FROM[imageFrom] || SHOW_FROM.sm} ${imageClassName}`}
         >
           <Image
             src={image.src}
