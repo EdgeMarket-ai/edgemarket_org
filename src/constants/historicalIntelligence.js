@@ -175,7 +175,7 @@ export const HISTORICAL_ACTIONS = [
     description: "See where community preferences and forecasts aligned or diverged before resolution.",
     icon: LuScale,
     tone: "purple",
-    href: ROUTES.PREDICTION_INTELLIGENCE,
+    href: ROUTES.COMPARE_SIGNALS,
   },
   {
     id: "verify-record",

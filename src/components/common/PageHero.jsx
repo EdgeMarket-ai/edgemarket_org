@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { LuArrowLeft } from "react-icons/lu";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 
 /** Full literals so Tailwind can detect them. */
@@ -15,6 +17,7 @@ const SHOW_FROM = {
  * imageClassName sets the image box width and height per breakpoint so all pages stay aligned.
  * imageFrom is the breakpoint it first appears at ("sm" | "md" | "lg"); it is hidden below that.
  * children render under the copy (e.g. a status badge).
+ * backLink: { label, href } — optional "← back" link between the breadcrumb and the title (for sub-pages).
  */
 export default function PageHero({
   breadcrumbs = [],
@@ -26,12 +29,25 @@ export default function PageHero({
   imageClassName = "w-52 h-36 md:w-64 md:h-40 xl:w-80 xl:h-44 2xl:w-96 2xl:h-48",
   imageSizes = "(min-width: 1536px) 384px, (min-width: 1280px) 320px, (min-width: 768px) 256px, 208px",
   imageFrom = "sm",
+  backLink,
 }) {
   return (
     <div className="relative flex items-start justify-between gap-6">
       <div className="relative z-10 max-w-xl">
         <Breadcrumbs items={breadcrumbs} />
-        <h1 className="mt-3 font-fontPrimary text-4xl font-bold text-textPrimary sm:text-5xl">
+        {backLink && (
+          <Link
+            href={backLink.href}
+            className="group mt-3 inline-flex items-center gap-2 text-13 font-medium text-accentBlue transition-colors hover:text-accentCyan"
+          >
+            <LuArrowLeft
+              className="h-4 w-4 transition-transform duration-150 group-hover:-translate-x-0.5"
+              aria-hidden="true"
+            />
+            {backLink.label}
+          </Link>
+        )}
+        <h1 className="mt-3 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl">
           {title}
         </h1>
         {tagline && <p className="mt-2 text-base text-textPrimary md:text-xl">{tagline}</p>}
