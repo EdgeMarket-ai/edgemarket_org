@@ -286,6 +286,71 @@
     box-shadow: 0 0 18px -4px rgba(59, 130, 246, 0.7);
   }
 
+  /* Neon card (Card variant "neon"): tinted glass inside a glowing edge in the card's tone. */
+  .edge-neon-card {
+    --tone: 59 130 246;
+    border: 1px solid rgb(var(--tone) / 0.55);
+    background:
+      radial-gradient(120% 85% at 0% 0%, rgb(var(--tone) / 0.16), transparent 62%),
+      radial-gradient(90% 70% at 100% 100%, rgb(var(--tone) / 0.09), transparent 60%),
+      var(--bg-secondary);
+    box-shadow:
+      0 0 26px -8px rgb(var(--tone) / 0.55),
+      inset 0 0 24px -10px rgb(var(--tone) / 0.55),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .edge-neon-card-hover:hover {
+    border-color: rgb(var(--tone) / 0.9);
+    box-shadow:
+      0 0 34px -6px rgb(var(--tone) / 0.7),
+      inset 0 0 30px -8px rgb(var(--tone) / 0.65),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  .edge-neon-card[data-tone="cyan"] { --tone: 34 211 238; }
+  .edge-neon-card[data-tone="verify"] { --tone: 16 185 129; }
+  .edge-neon-card[data-tone="purple"] { --tone: 168 85 247; }
+  .edge-neon-card[data-tone="indigo"] { --tone: 129 140 248; }
+  .edge-neon-card[data-tone="orange"] { --tone: 249 115 22; }
+  .edge-neon-card[data-tone="gold"] { --tone: 245 158 11; }
+
+  [data-theme="light"] .edge-neon-card {
+    background:
+      radial-gradient(120% 85% at 0% 0%, rgb(var(--tone) / 0.08), transparent 62%),
+      var(--bg-secondary);
+    box-shadow: 0 12px 30px -20px rgb(var(--tone) / 0.6);
+  }
+
+  [data-theme="light"] .edge-neon-card-hover:hover {
+    box-shadow: 0 14px 34px -18px rgb(var(--tone) / 0.75);
+  }
+
+  /* Soft edges for artwork painted on its own dark backdrop (Data API hero): every side fades into the
+     page so no rectangle shows. */
+  .edge-art-fade {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Band of blue light along a card's bottom edge (Data API example response). */
+  .edge-bottom-light {
+    background:
+      linear-gradient(90deg, transparent 4%, rgba(96, 165, 250, 0.9) 55%, transparent 96%) bottom / 100% 1px no-repeat,
+      radial-gradient(55% 100% at 60% 100%, rgba(59, 130, 246, 0.45), rgba(59, 130, 246, 0.1) 55%, transparent 80%);
+  }
+
+  [data-theme="light"] .edge-bottom-light {
+    opacity: 0.5;
+  }
+
   /* Native select option lists: solid themed surface (a translucent select paints a grey popup). */
   .edge-input option {
     background-color: var(--bg-secondary);

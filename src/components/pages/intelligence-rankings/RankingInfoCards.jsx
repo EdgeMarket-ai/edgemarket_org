@@ -1,24 +1,22 @@
 import Card from "@/components/common/Card";
-import { TONES } from "@/constants/tones";
+import Illustration from "@/components/common/Illustration";
 
 /**
  * Pair of explainer cards under the leaderboard (how it is ranked, what the numbers mean).
  * A point given as { label, tab, text } turns its label into a button that opens that tab.
  *
- * cards: [{ id, title, icon, tone, points: [string | { label, tab, text }] }]
+ * cards: [{ id, title, illustration, tone, points: [string | { label, tab, text }] }]
  */
 export default function RankingInfoCards({ cards = [], onSelectTab }) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       {cards.map((card) => {
-        const Icon = card.icon;
-        const tone = TONES[card.tone] || TONES.blue;
         const titleId = `${card.id}-title`;
 
         return (
           <Card key={card.id} hover={false} aria-labelledby={titleId} className="sm:p-5">
             <h2 id={titleId} className="flex items-center gap-3 font-fontPrimary text-base font-semibold text-textPrimary sm:text-lg">
-              {Icon && <Icon className={`h-6 w-6 shrink-0 ${tone.text}`} aria-hidden="true" />}
+              <Illustration name={card.illustration} tone={card.tone} size={40} className="-my-2 -ml-1 h-10 w-10" />
               {card.title}
             </h2>
             <ul className="mt-4 space-y-2.5">

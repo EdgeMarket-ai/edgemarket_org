@@ -20,6 +20,7 @@ export const COMPARE_HERO = {
 /**
  * The three signals being compared. `kind` matches the step kinds in HISTORICAL_TIMELINES, so each
  * topic's timeline supplies the readings (evidence steps are left out of the comparison).
+ * `illustration` heads the summary card; the small `icon` labels the table rows.
  */
 export const COMPARE_SIGNAL_KINDS = {
   forecast: {
@@ -27,6 +28,7 @@ export const COMPARE_SIGNAL_KINDS = {
     description: "Model-estimated chance of the outcome.",
     recordLabel: "Forecast (probability)",
     icon: LuLayers,
+    illustration: "layers",
     tone: "blue",
   },
   signal: {
@@ -34,6 +36,7 @@ export const COMPARE_SIGNAL_KINDS = {
     description: "Share of community votes in favor of the outcome.",
     recordLabel: "Community sentiment",
     icon: LuUsers,
+    illustration: "users",
     tone: "purple",
   },
   outcome: {
@@ -41,6 +44,7 @@ export const COMPARE_SIGNAL_KINDS = {
     description: "The actual, post-event result.",
     recordLabel: "Validated outcome",
     icon: LuShieldCheck,
+    illustration: "shield",
     tone: "verify",
   },
 };

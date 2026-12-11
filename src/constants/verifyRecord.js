@@ -1,4 +1,4 @@
-import { LuFileText, LuLayers, LuLock, LuNetwork, LuShieldCheck } from "react-icons/lu";
+import { LuLayers } from "react-icons/lu";
 import { HISTORICAL_FEATURED_TOPIC, HISTORICAL_TIMELINES, TIMELINE_COPY } from "./historicalIntelligence";
 import { ROUTES } from "./routes";
 
@@ -49,8 +49,8 @@ export const VERIFY_PICKER = {
 export const VERIFY_SUMMARY = {
   eyebrow: "Record summary",
   subtitle: TIMELINE_COPY.subtitle,
-  outcome: { label: "Recorded outcome", suffix: "validated", icon: LuShieldCheck, tone: "verify" },
-  evidence: { label: "Evidence reviewed", icon: LuFileText, tone: "blue" },
+  outcome: { label: "Recorded outcome", suffix: "validated", illustration: "shield", tone: "verify" },
+  evidence: { label: "Evidence reviewed", illustration: "file-text", tone: "blue" },
 };
 
 /**
@@ -61,10 +61,11 @@ export const VERIFY_PROOF = {
   eyebrow: "Cryptographic verification",
   title: "Proof unavailable",
   description: "A cryptographic proof is not available for this record.",
-  icon: LuLock,
+  illustration: { name: "lock", tone: "purple" },
+  /** `illustration` is drawn in the blue tone. */
   parts: [
-    { id: "batch-commitment", label: "Batch commitment", icon: LuLayers },
-    { id: "merkle-proof", label: "Merkle proof", icon: LuNetwork },
+    { id: "batch-commitment", label: "Batch commitment", illustration: "layers" },
+    { id: "merkle-proof", label: "Merkle proof", illustration: "network" },
   ],
   missingLabel: "Not provided",
   note: "A published commitment and a matching Merkle proof are needed to check record inclusion. The commitment (a cryptographic digest of a batch of records) anchors the dataset, and the Merkle proof demonstrates that this specific record is part of that batch.",

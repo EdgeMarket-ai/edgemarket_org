@@ -1,18 +1,13 @@
 import {
   LuCircleDot,
   LuFileSearch,
-  LuInfo,
   LuLayers,
   LuLink,
   LuMountain,
   LuOrbit,
-  LuSettings,
   LuShieldCheck,
   LuSparkle,
-  LuSquareCheckBig,
-  LuTarget,
   LuTriangle,
-  LuUsers,
 } from "react-icons/lu";
 import { ROUTES } from "./routes";
 
@@ -29,11 +24,12 @@ export const RANKINGS_HERO = {
 /** Pill under the hero copy: every figure on this page is sample data until the API is connected. */
 export const RANKINGS_DATA_BADGE = "Illustrative data";
 
-export const RANKINGS_STAT_ICON_MAP = {
-  "ranked-contributors": LuUsers,
-  "resolved-predictions": LuSquareCheckBig,
-  "median-accuracy": LuTarget,
-  "median-brier": LuLayers,
+/** Stat id → illustration (drawn in the stat's tone). */
+export const RANKINGS_STAT_ILLUSTRATIONS = {
+  "ranked-contributors": "users",
+  "resolved-predictions": "badge-check",
+  "median-accuracy": "target",
+  "median-brier": "layers",
 };
 
 export const RANKINGS_STATS = [
@@ -93,8 +89,8 @@ export const RANKING_ENTITIES = {
  *   selected period are left off the board.
  * rows: `rankChange` is places moved since the previous period (0 = no change);
  *       `categories` drive the category filter.
- * info: the two explainer cards under the table. A point is a string, or { label, tab, text } where the
- *       label switches to that tab.
+ * info: the two explainer cards under the table (`illustration` drawn in the card's tone). A point is a
+ *       string, or { label, tab, text } where the label switches to that tab.
  */
 export const RANKING_BOARDS = {
   forecasters: {
@@ -119,7 +115,7 @@ export const RANKING_BOARDS = {
       {
         id: "how-rankings-work",
         title: "How rankings work",
-        icon: LuInfo,
+        illustration: "info",
         tone: "blue",
         points: [
           "Ranked by Brier score. Lower is better.",
@@ -129,7 +125,7 @@ export const RANKING_BOARDS = {
       {
         id: "other-ranking-views",
         title: "Other ranking views",
-        icon: LuLayers,
+        illustration: "layers",
         tone: "blue",
         points: [
           { label: "Validators", tab: "validators", text: "Evidence quality and review consistency." },
@@ -160,7 +156,7 @@ export const RANKING_BOARDS = {
       {
         id: "how-validator-rankings-work",
         title: "How validator rankings work",
-        icon: LuSettings,
+        illustration: "settings",
         tone: "purple",
         points: [
           "Ranked by evidence quality, with review consistency as a tiebreaker.",
@@ -170,7 +166,7 @@ export const RANKING_BOARDS = {
       {
         id: "what-the-scores-mean",
         title: "What the scores mean",
-        icon: LuInfo,
+        illustration: "info",
         tone: "verify",
         points: [
           "Evidence quality reflects the relevance and reliability of cited sources.",
@@ -201,7 +197,7 @@ export const RANKING_BOARDS = {
       {
         id: "how-contributors-are-ranked",
         title: "How contributors are ranked",
-        icon: LuSettings,
+        illustration: "settings",
         tone: "purple",
         points: [
           "Ranked by approved submissions in the selected period.",
@@ -211,7 +207,7 @@ export const RANKING_BOARDS = {
       {
         id: "what-counts",
         title: "What counts",
-        icon: LuInfo,
+        illustration: "info",
         tone: "verify",
         points: [
           "Approved predictions, reviews, social signals and permissionless market submissions.",

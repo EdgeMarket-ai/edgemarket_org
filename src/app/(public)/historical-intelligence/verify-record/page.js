@@ -1,5 +1,5 @@
-import { LuLayers } from "react-icons/lu";
 import CtaBanner from "@/components/common/CtaBanner";
+import Illustration from "@/components/common/Illustration";
 import PageHero from "@/components/common/PageHero";
 import IllustrativeDataBadge from "@/components/pages/historical-intelligence/IllustrativeDataBadge";
 import ProofStatusCard from "@/components/pages/verify-record/ProofStatusCard";
@@ -29,7 +29,7 @@ export default function VerifyRecordPage() {
       <ProofStatusCard />
       <CtaBanner
         {...VERIFY_DATA_CTA}
-        icon={<LuLayers className="h-10 w-10 text-accentBlue" aria-hidden="true" />}
+        icon={<Illustration name="layers" size={72} className="-m-3 h-18 w-18" />}
       />
     </div>
   );

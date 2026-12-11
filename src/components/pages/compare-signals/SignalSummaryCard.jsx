@@ -1,4 +1,5 @@
 import Card from "@/components/common/Card";
+import Illustration from "@/components/common/Illustration";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { COMPARE_SIGNAL_KINDS, COMPARE_SUMMARY_COPY } from "@/constants/compareSignals";
 import { TONES } from "@/constants/tones";
@@ -37,7 +38,6 @@ export default function SignalSummaryCard({ title, groups = [] }) {
           const config = COMPARE_SIGNAL_KINDS[kind];
           const tone = TONES[config.tone] || TONES.blue;
           const tint = TINTS[config.tone] || TINTS.blue;
-          const Icon = config.icon;
 
           return (
             <li key={kind} className="min-w-0">
@@ -50,7 +50,12 @@ export default function SignalSummaryCard({ title, groups = [] }) {
                   className={`pointer-events-none absolute inset-0 bg-linear-to-b to-transparent ${tint.glow}`}
                 />
                 <div className="relative flex h-full flex-col">
-                  <Icon className={`h-9 w-9 ${tone.text}`} aria-hidden="true" />
+                  <Illustration
+                    name={config.illustration}
+                    tone={config.tone}
+                    size={52}
+                    className="-m-2 h-13 w-13"
+                  />
                   <h3 className="mt-4 font-fontPrimary text-lg font-semibold text-textPrimary">{config.title}</h3>
                   <p className="mt-1 text-13 leading-relaxed text-textSecondary">{config.description}</p>
 

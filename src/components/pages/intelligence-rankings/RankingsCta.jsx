@@ -1,6 +1,7 @@
-import { LuArrowRight, LuHistory } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 import Button from "@/components/common/Button";
 import Card from "@/components/common/Card";
+import Illustration from "@/components/common/Illustration";
 import { RANKINGS_CTA } from "@/constants/intelligenceRankings";
 
 /**
@@ -13,7 +14,7 @@ export default function RankingsCta() {
       className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5"
     >
       <h2 className="flex items-center gap-3 font-fontPrimary text-lg font-semibold text-textPrimary sm:text-xl">
-        <LuHistory className="h-6 w-6 shrink-0 text-textSecondary" aria-hidden="true" />
+        <Illustration name="history" size={44} className="-my-2.5 -ml-1.5 h-11 w-11" />
         {RANKINGS_CTA.title}
       </h2>
       <Button

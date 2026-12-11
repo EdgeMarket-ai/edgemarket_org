@@ -32,15 +32,17 @@ import Card from "@/components/common/Card";
 ```
 
 **Props:**
-- `variant`: `"default"` | `"featured"` | `"glass"` (default: `"default"`)
+- `variant`: `"default"` | `"featured"` | `"glass"` | `"neon"` (default: `"default"`)
 - `size`: `"sm"` | `"md"` | `"lg"` (default: `"md"`)
 - `hover`: `boolean` (default: `true`) - enables hover border effect
+- `tone`: accent tone for the `neon` variant: `"blue"` | `"cyan"` | `"verify"` | `"purple"` | `"indigo"` | `"orange"` | `"gold"` (default: `"blue"`)
 - `className`: additional CSS classes
 
 **Variants:**
 - `default`: Standard card with border and background
 - `featured`: Same as default (reserved for future use)
 - `glass`: Glassmorphic card with blur effect, includes built-in padding
+- `neon`: Tinted glass card with a glowing edge in its `tone` (used on the Data API page)
 
 ### SVG Components
 

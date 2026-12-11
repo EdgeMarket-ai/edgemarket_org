@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { LuShieldCheck } from "react-icons/lu";
 import CtaBanner from "@/components/common/CtaBanner";
+import Illustration from "@/components/common/Illustration";
 import PageHero from "@/components/common/PageHero";
 import CompareSignalsContent, {
   CompareSignalsSkeleton,
@@ -34,7 +34,7 @@ export default function CompareSignalsPage({ searchParams }) {
       <SignalNote />
       <CtaBanner
         {...COMPARE_VERIFY_CTA}
-        icon={<LuShieldCheck className="h-10 w-10 text-badgeVerify" aria-hidden="true" />}
+        icon={<Illustration name="shield" tone="verify" size={72} className="-m-3 h-18 w-18" />}
       />
     </div>
   );

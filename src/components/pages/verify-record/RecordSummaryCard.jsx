@@ -1,15 +1,15 @@
 import Card from "@/components/common/Card";
+import Illustration from "@/components/common/Illustration";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import IllustrativeDataBadge from "@/components/pages/historical-intelligence/IllustrativeDataBadge";
 import { TONES } from "@/constants/tones";
 import { VERIFY_SUMMARY } from "@/constants/verifyRecord";
 
-/** Icon + label + chip, one half of the summary strip. */
+/** Illustration + label + chip, one half of the summary strip. */
 function SummaryFact({ fact, value, chipTone }) {
-  const Icon = fact.icon;
   return (
     <div className="flex items-center gap-4 py-4 sm:px-6 sm:py-5">
-      <Icon className={`h-10 w-10 shrink-0 ${(TONES[fact.tone] || TONES.blue).text}`} aria-hidden="true" />
+      <Illustration name={fact.illustration} tone={fact.tone} size={60} className="-m-2.5 h-15 w-15" />
       <div className="min-w-0">
         <p className="text-sm text-textSecondary">{fact.label}</p>
         <p
