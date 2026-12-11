@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+<defs>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#f97316" stop-opacity=".34"/><stop offset=".78" stop-color="#f97316" stop-opacity=".1"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+<radialGradient id="base" cx=".36" cy=".26" r=".9"><stop offset="0" stop-color="#f97316" stop-opacity=".62"/><stop offset=".42" stop-color="#7c2d12" stop-opacity=".62"/><stop offset="1" stop-color="#050a1f" stop-opacity=".96"/></radialGradient>
+<linearGradient id="rim" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffe6cf"/><stop offset=".45" stop-color="#f97316" stop-opacity=".25"/><stop offset=".7" stop-color="#f97316" stop-opacity=".15"/><stop offset="1" stop-color="#fdba74" stop-opacity=".85"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="f" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffe6cf"/><stop offset=".5" stop-color="#fdba74"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<linearGradient id="g" x1=".15" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fdba74" stop-opacity=".62"/><stop offset="1" stop-color="#f97316" stop-opacity=".14"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74" stop-opacity=".55"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></linearGradient>
+<radialGradient id="s" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffe6cf" stop-opacity=".95"/><stop offset=".45" stop-color="#f97316" stop-opacity=".6"/><stop offset="1" stop-color="#7c2d12" stop-opacity=".5"/></radialGradient>
+<filter id="bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<filter id="spark" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<g id="L" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 29C66 41 80 49 80 66C80 79 71 88 60 88C49 88 40 79 40 66C40 56 45.5 50 50 44C51.5 51 54 55.5 57.5 57.5C57 47 56 39 60 29Z"/></g>
+</defs>
+<circle cx="60" cy="60" r="60" fill="url(#halo)"/>
+<circle cx="60" cy="60" r="43" fill="url(#base)"/>
+<circle cx="60" cy="60" r="42.4" stroke="url(#rim)" stroke-width="1.3"/>
+<circle cx="60" cy="60" r="36.5" stroke="#ffe6cf" stroke-opacity=".08"/>
+<ellipse cx="60" cy="35" rx="27" ry="12.5" fill="url(#gloss)"/>
+<g filter="url(#bloom)" opacity=".95">
+      <path d="M60 29C66 41 80 49 80 66C80 79 71 88 60 88C49 88 40 79 40 66C40 56 45.5 50 50 44C51.5 51 54 55.5 57.5 57.5C57 47 56 39 60 29Z" fill="url(#f)" opacity=".85"/>
+      <path d="M60 60C64.5 66 70 70 70 76.5C70 82.5 65.5 86.5 60 86.5C54.5 86.5 50 82.5 50 76.5C50 70 55.5 66 60 60Z" fill="#fff" opacity=".85"/><use href="#L" stroke="#f97316" stroke-width="7"/></g>
+
+      <path d="M60 29C66 41 80 49 80 66C80 79 71 88 60 88C49 88 40 79 40 66C40 56 45.5 50 50 44C51.5 51 54 55.5 57.5 57.5C57 47 56 39 60 29Z" fill="url(#f)" opacity=".85"/>
+      <path d="M60 60C64.5 66 70 70 70 76.5C70 82.5 65.5 86.5 60 86.5C54.5 86.5 50 82.5 50 76.5C50 70 55.5 66 60 60Z" fill="#fff" opacity=".85"/>
+<use href="#L" stroke="#fdba74" stroke-width="3.6"/>
+<use href="#L" stroke="#fff" stroke-opacity=".78" stroke-width="1.2"/>
+<g fill="#fff"><circle cx="88" cy="31" r="1.5" filter="url(#spark)"/><circle cx="88" cy="31" r=".8"/><circle cx="29" cy="83" r="1.1" filter="url(#spark)"/><circle cx="29" cy="83" r=".6"/></g>
+</svg>
