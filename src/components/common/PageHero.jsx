@@ -29,7 +29,7 @@ export default function PageHero({
     <div className="relative flex items-start justify-between gap-6">
       <div className="relative z-10 max-w-xl">
         <Breadcrumbs items={breadcrumbs} />
-        <h1 className="mt-3 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl">
+        <h1 className="mt-3 font-fontPrimary text-4xl font-bold text-textPrimary sm:text-5xl">
           {title}
         </h1>
         {tagline && <p className="mt-2 text-base text-textPrimary md:text-xl">{tagline}</p>}
@@ -41,7 +41,7 @@ export default function PageHero({
       {image && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none shrink-0 select-none xl:mr-16 2xl:mr-28 ${SHOW_FROM[imageFrom] || SHOW_FROM.sm} ${imageClassName}`}
+          className={`edge-art-glow pointer-events-none shrink-0 select-none xl:mr-16 2xl:mr-28 ${SHOW_FROM[imageFrom] || SHOW_FROM.sm} ${imageClassName}`}
         >
           <Image
             src={image.src}

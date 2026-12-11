@@ -51,6 +51,7 @@ export default function IntelligenceActivityCard({ className = "" }) {
         xLabels={current.xLabels}
         yTicks={INTELLIGENCE_ACTIVITY.yTicks}
         plotClassName="h-44 sm:h-52"
+        showDots
         ariaLabel={`${INTELLIGENCE_ACTIVITY.title} over ${range}`}
       />
       <ChartLegend items={ACTIVITY_SERIES_META} marker="line" className="mt-5 justify-center" />

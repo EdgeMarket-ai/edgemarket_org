@@ -121,17 +121,17 @@ export default function Sidebar({ isOpen = false, onClose }) {
                   key={item.id}
                   href={item.href}
                   onClick={onClose}
-                  className={`flex items-center justify-between rounded-lg border px-3 py-2 text-13 font-medium transition-colors ${
+                  className={`flex items-center justify-between rounded-lg border border-transparent px-3 py-2 text-13 font-medium transition-colors ${
                     isActive
-                      ? "border-borderAccent bg-bgActive text-textPrimary"
-                      : "border-transparent text-textSecondary hover:bg-bgSurface/70 hover:text-textPrimary"
+                      ? "edge-nav-active text-textPrimary"
+                      : "text-textSecondary hover:bg-accentBlue/10 hover:text-textPrimary"
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
                     <IconComponent
                       aria-hidden="true"
                       className={`h-4 w-4 shrink-0 ${
-                        isActive ? "text-accentBlue" : "text-textSecondary"
+                        isActive ? "text-textPrimary" : "text-textSecondary"
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
@@ -209,7 +209,7 @@ export default function Sidebar({ isOpen = false, onClose }) {
                   href={social.href}
                   aria-label={social.label}
                   title={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-borderPrimary bg-bgSurface/70 text-textSecondary transition-colors hover:border-borderInput hover:text-textPrimary"
+                  className="edge-icon-btn flex h-9 w-9 items-center justify-center rounded-full border border-borderPrimary bg-bgSurface/70 text-textSecondary"
                 >
                   {SocialIcon ? (
                     <SocialIcon className="h-4 w-4" aria-hidden="true" />
@@ -237,7 +237,7 @@ export default function Sidebar({ isOpen = false, onClose }) {
                   aria-pressed={active}
                   className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
                     active
-                      ? "border border-borderAccent bg-bgActive text-textPrimary"
+                      ? "edge-nav-active border border-transparent text-textPrimary"
                       : "border border-transparent text-textSecondary hover:text-textPrimary"
                   }`}
                 >

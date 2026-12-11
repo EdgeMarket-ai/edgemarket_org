@@ -35,7 +35,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-borderPrimary bg-bgPrimary">
+    <footer className="edge-glow-line edge-glow-line-top border-t border-borderPrimary bg-bgPrimary">
       <div className="grid grid-cols-1 gap-10 px-6 py-8 sm:grid-cols-2 lg:flex lg:gap-6 lg:px-5">
         <div className="lg:w-56 lg:shrink-0 lg:pr-2">
           <BrandLogo />
@@ -76,7 +76,7 @@ export default function Footer() {
           </p>
           <form
             onSubmit={handleSubmit}
-            className="mt-4 flex h-9 items-center rounded-lg border border-borderInput bg-bgSurface/60 pr-1 focus-within:border-actionPrimary"
+            className="edge-input mt-4 flex h-9 items-center rounded-lg border border-borderInput bg-bgSurface/60 pr-1 transition-shadow focus-within:border-actionPrimary"
           >
             <input
               type="email"
@@ -93,7 +93,7 @@ export default function Footer() {
             <button
               type="submit"
               aria-label="Subscribe"
-              className="flex h-7 w-7 items-center justify-center rounded-md text-textSecondary transition-colors hover:text-textPrimary cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-md text-accentBlue transition-colors hover:text-accentCyan cursor-pointer"
             >
               <FaPaperPlane className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -112,7 +112,7 @@ export default function Footer() {
                   key={social.id}
                   href={social.href}
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-borderPrimary bg-bgSurface/70 text-textSecondary transition-colors hover:border-borderInput hover:text-textPrimary"
+                  className="edge-icon-btn flex h-9 w-9 items-center justify-center rounded-full border border-borderPrimary bg-bgSurface/70 text-textSecondary"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>

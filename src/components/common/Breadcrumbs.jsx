@@ -19,7 +19,7 @@ export default function Breadcrumbs({ items = [], className = "" }) {
                   {item.label}
                 </span>
               ) : (
-                <Link href={item.href} className="text-accentBlue transition-colors hover:text-accentCyan">
+                <Link href={item.href} className="text-accentCyan transition-colors hover:text-accentBlue">
                   {item.label}
                 </Link>
               )}

@@ -2,7 +2,8 @@
 
 /* ==========================================================================
    EdgeMarket Design System Tokens
-   Extracted from the EdgeMarket Web3 Intelligence visual design.
+   Premium dark "neon glass" look on the original deep navy canvas:
+   glowing buttons, navigation and artwork.
    Default theme: Dark (with Light theme toggle support via [data-theme="light"]).
    ========================================================================== */
 
@@ -19,10 +20,10 @@
   --backdrop: #020612bf;
 
   /* Text Tokens */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-placeholder: #64748b;
-  --text-on-action: #f8fafc;
+  --text-primary: #f5f8ff;
+  --text-secondary: #9aa8c6;
+  --text-placeholder: #63729a;
+  --text-on-action: #ffffff;
 
   /* Border Tokens */
   --border-primary: #162038;
@@ -31,7 +32,7 @@
 
   /* Action & Semantic Accent Tokens */
   --action-primary: #2563eb;
-  --action-hover: #1d4ed8;
+  --action-hover: #3b82f6;
   --accent-blue: #3b82f6;
   --accent-cyan: #38bdf8;
   --accent-indigo: #6366f1;
@@ -51,6 +52,20 @@
     rgba(15, 23, 42, 0.95) 100%
   );
   --headline-gradient: linear-gradient(90deg, #38bdf8 0%, #60a5fa 40%, #818cf8 75%, #a855f7 100%);
+
+  /* Buttons */
+  --btn-primary-bg: linear-gradient(180deg, #4f8ff8 0%, #2563eb 52%, #1d4ed8 100%);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(96, 165, 250, 0.55), 0 8px 22px -8px rgba(37, 99, 235, 0.95), 0 0 26px -6px rgba(59, 130, 246, 0.7);
+  --btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 0 0 1px rgba(147, 197, 253, 0.75), 0 10px 26px -8px rgba(37, 99, 235, 1), 0 0 34px -4px rgba(59, 130, 246, 0.85);
+  --btn-secondary-bg: linear-gradient(180deg, rgba(30, 46, 98, 0.42) 0%, rgba(11, 17, 44, 0.42) 100%);
+  --btn-secondary-ring: rgba(150, 178, 232, 0.36);
+  --btn-secondary-ring-hover: rgba(96, 165, 250, 0.8);
+
+  /* Navigation */
+  --nav-active-bg: linear-gradient(90deg, rgba(37, 99, 235, 0.62) 0%, rgba(37, 99, 235, 0.24) 100%);
+  --nav-active-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 22px -6px rgba(37, 99, 235, 0.85);
+  --header-bg: rgba(3, 7, 18, 0.9);
+  --glow-line: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.55) 22%, rgba(139, 92, 246, 0.5) 70%, transparent 100%);
 }
 
 [data-theme="light"] {
@@ -69,7 +84,7 @@
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-placeholder: #94a3b8;
-  --text-on-action: #f8fafc;
+  --text-on-action: #ffffff;
 
   /* Border Tokens */
   --border-primary: #e2e8f0;
@@ -98,6 +113,19 @@
     rgba(241, 245, 249, 0.95) 100%
   );
   --headline-gradient: linear-gradient(90deg, #2563eb 0%, #0284c7 55%, #6366f1 100%);
+
+
+
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(37, 99, 235, 0.6), 0 8px 18px -8px rgba(37, 99, 235, 0.6);
+  --btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 0 0 1px rgba(37, 99, 235, 0.8), 0 10px 22px -8px rgba(37, 99, 235, 0.7);
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f3f6fd 100%);
+  --btn-secondary-ring: rgba(148, 163, 184, 0.55);
+  --btn-secondary-ring-hover: rgba(37, 99, 235, 0.6);
+
+  --nav-active-bg: linear-gradient(90deg, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0.05) 100%);
+  --nav-active-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.35);
+  --header-bg: rgba(248, 250, 252, 0.9);
+  --glow-line: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.35) 22%, rgba(124, 58, 237, 0.3) 70%, transparent 100%);
 }
 
 @theme inline {
@@ -170,6 +198,10 @@
     font-family: var(--font-fontPrimary);
     letter-spacing: -0.02em;
   }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+  }
 }
 
 /* ==========================================================================
@@ -184,11 +216,86 @@
 }
 
 @layer components {
-  .edge-glass-card {
-    background-color: var(--bg-glass);
-    border: 1px solid var(--border-input);
-    backdrop-filter: blur(28px) saturate(140%);
-    -webkit-backdrop-filter: blur(28px) saturate(140%);
+  /* Buttons */
+  .edge-btn-primary {
+    color: #fff;
+    background: var(--btn-primary-bg);
+    box-shadow: var(--btn-primary-shadow);
+    transition: box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .edge-btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: var(--btn-primary-shadow-hover);
+  }
+
+  .edge-btn-secondary {
+    color: var(--text-primary);
+    background: var(--btn-secondary-bg);
+    box-shadow: inset 0 0 0 1px var(--btn-secondary-ring), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .edge-btn-secondary:hover {
+    box-shadow: inset 0 0 0 1px var(--btn-secondary-ring-hover), 0 0 22px -6px rgba(59, 130, 246, 0.55);
+  }
+
+  /* Active sidebar item / toggle: lit blue pill. */
+  .edge-nav-active {
+    background: var(--nav-active-bg);
+    box-shadow: var(--nav-active-shadow);
+  }
+
+  .edge-header {
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Thin blue → violet light line (under the header, over the footer). */
+  .edge-glow-line {
+    position: relative;
+  }
+
+  .edge-glow-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--glow-line);
+    pointer-events: none;
+  }
+
+  .edge-glow-line-bottom::after {
+    bottom: -1px;
+  }
+
+  .edge-glow-line-top::after {
+    top: -1px;
+  }
+
+  /* Round icon buttons (socials): light up on hover. */
+  .edge-icon-btn {
+    transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .edge-icon-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(96, 165, 250, 0.6);
+    box-shadow: 0 0 18px -4px rgba(59, 130, 246, 0.7);
+  }
+
+  /* Native select option lists: solid themed surface (a translucent select paints a grey popup). */
+  .edge-input option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  /* Inputs: lit focus ring. */
+  .edge-input:focus,
+  .edge-input:focus-within {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16), 0 0 18px -4px rgba(59, 130, 246, 0.55);
   }
 }
 
@@ -229,6 +336,15 @@
   box-shadow: 0 0 16px 1px color-mix(in srgb, currentColor 40%, transparent);
 }
 
+/* Neon text glow for key figures and highlighted labels. */
+.edge-text-glow {
+  text-shadow: 0 0 18px color-mix(in srgb, currentColor 55%, transparent);
+}
+
+[data-theme="light"] .edge-text-glow {
+  text-shadow: none;
+}
+
 .edge-scrollbar-hidden {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -236,4 +352,25 @@
 
 .edge-scrollbar-hidden::-webkit-scrollbar {
   display: none;
+}
+
+/* Soft blue → violet light pool behind hero artwork. */
+.edge-art-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.edge-art-glow::before {
+  content: "";
+  position: absolute;
+  inset: 6% 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.34), rgba(139, 92, 246, 0.12) 62%, transparent);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+[data-theme="light"] .edge-art-glow::before {
+  opacity: 0.45;
 }

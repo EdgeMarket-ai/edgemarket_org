@@ -19,7 +19,7 @@ export default function Select({
         value={value}
         onChange={(event) => onChange?.(event.target.value)}
         aria-label={ariaLabel}
-        className={`h-10 w-full cursor-pointer appearance-none rounded-lg border border-borderInput bg-bgSurface pr-9 pl-3 text-13 text-textPrimary outline-none transition-colors hover:border-borderAccent focus:border-actionPrimary ${selectClassName}`}
+        className={`edge-input h-10 w-full cursor-pointer appearance-none rounded-lg border border-borderInput bg-bgSurface pr-9 pl-3 text-13 text-textPrimary outline-none transition-[border-color,box-shadow] hover:border-borderAccent focus:border-actionPrimary ${selectClassName}`}
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

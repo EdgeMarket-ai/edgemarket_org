@@ -1,10 +1,8 @@
 import Link from "next/link";
 
 const VARIANT_CLASSES = {
-  primary:
-    "bg-actionPrimary text-textOnAction hover:bg-actionHover border border-transparent shadow-sm",
-  secondary:
-    "bg-bgSurface text-textPrimary border border-borderInput hover:border-borderAccent hover:bg-bgActive/40",
+  primary: "edge-btn-primary",
+  secondary: "edge-btn-secondary",
   ghost:
     "bg-transparent text-textSecondary hover:text-textPrimary hover:bg-bgSurface/60 border border-transparent",
 };
@@ -28,7 +26,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    "inline-flex items-center justify-center font-medium transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap",
+    "inline-flex items-center justify-center font-semibold transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap",
     VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
     SIZE_CLASSES[size] || SIZE_CLASSES.md,
     className,

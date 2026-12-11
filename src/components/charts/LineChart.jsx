@@ -63,7 +63,7 @@ export default function LineChart({
             <span
               key={`${s.id}-${index}`}
               aria-hidden="true"
-              className={`absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-bgSecondary ${resolveChartBgClass(s.tone)}`}
+              className={`absolute h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 ${resolveChartBgClass(s.tone)}`}
               style={{ left: `${x}%`, top: `${y}%` }}
             />
           )),

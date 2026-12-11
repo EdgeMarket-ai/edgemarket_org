@@ -32,7 +32,7 @@ export default function DashboardPanel({
         <div className="min-w-0">
           <h2
             id={titleId}
-            className="flex items-center gap-2 font-fontPrimary text-base font-semibold text-textPrimary"
+            className="flex items-center gap-2 font-fontPrimary text-base font-bold text-textPrimary"
           >
             {icon}
             {title}

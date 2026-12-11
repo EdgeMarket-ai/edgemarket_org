@@ -33,14 +33,14 @@ export default function Navbar({ onOpenMenu }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borderPrimary bg-bgPrimary/90 backdrop-blur-md">
+    <header className="edge-header edge-glow-line edge-glow-line-bottom sticky top-0 z-40 border-b border-borderPrimary">
       <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-0">
         <div className="flex h-full items-center gap-3 lg:w-64 lg:shrink-0 lg:border-r lg:border-borderPrimary lg:px-4">
           <button
             type="button"
             onClick={onOpenMenu}
             aria-label="Open navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-borderInput bg-bgSurface text-textPrimary lg:hidden"
+            className="edge-btn-secondary flex h-9 w-9 items-center justify-center rounded-lg lg:hidden"
           >
             <LuMenu className="h-5 w-5" aria-hidden="true" />
           </button>
