@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 80 80" fill="none">
+<defs>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#10b981" stop-opacity=".34"/><stop offset=".78" stop-color="#10b981" stop-opacity=".1"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+<radialGradient id="base" cx=".36" cy=".26" r=".9"><stop offset="0" stop-color="#10b981" stop-opacity=".62"/><stop offset=".42" stop-color="#065f46" stop-opacity=".62"/><stop offset="1" stop-color="#050a1f" stop-opacity=".96"/></radialGradient>
+<linearGradient id="rim" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#c9fbe6"/><stop offset=".45" stop-color="#10b981" stop-opacity=".25"/><stop offset=".7" stop-color="#10b981" stop-opacity=".15"/><stop offset="1" stop-color="#5eead4" stop-opacity=".85"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="f" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#c9fbe6"/><stop offset=".5" stop-color="#5eead4"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+<linearGradient id="g" x1=".15" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".62"/><stop offset="1" stop-color="#10b981" stop-opacity=".14"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".55"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient>
+<radialGradient id="s" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#c9fbe6" stop-opacity=".95"/><stop offset=".45" stop-color="#10b981" stop-opacity=".6"/><stop offset="1" stop-color="#065f46" stop-opacity=".5"/></radialGradient>
+<filter id="bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<filter id="spark" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<g id="L" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 31L82 39.5V58C82 72.5 72.5 83 60 89C47.5 83 38 72.5 38 58V39.5Z"/><path d="M50 60L57 67L71 52"/></g>
+</defs>
+<g filter="url(#bloom)" opacity=".9">
+      <path d="M60 31L82 39.5V58C82 72.5 72.5 83 60 89C47.5 83 38 72.5 38 58V39.5Z" fill="url(#g)"/>
+      <path d="M60 37L76.5 43.5V58C76.5 69 69.5 77.5 60 82.5Z" fill="#fff" opacity=".08"/><use href="#L" stroke="#10b981" stroke-width="6"/></g>
+
+      <path d="M60 31L82 39.5V58C82 72.5 72.5 83 60 89C47.5 83 38 72.5 38 58V39.5Z" fill="url(#g)"/>
+      <path d="M60 37L76.5 43.5V58C76.5 69 69.5 77.5 60 82.5Z" fill="#fff" opacity=".08"/>
+<use href="#L" stroke="#5eead4" stroke-width="3.6"/>
+<use href="#L" stroke="#fff" stroke-opacity=".78" stroke-width="1.2"/>
+</svg>
