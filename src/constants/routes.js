@@ -9,6 +9,8 @@ export const ROUTES = {
   INTELLIGENCE_RANKINGS: "/intelligence-rankings",
   AI_INSIGHTS: "/ai-insights",
   HISTORICAL_INTELLIGENCE: "/historical-intelligence",
+  COMPARE_SIGNALS: "/historical-intelligence/compare-signals",
+  VERIFY_RECORD: "/historical-intelligence/verify-record",
   DATA_API: "/data-api",
   ECOSYSTEM: "/ecosystem",
   GATE_PREDICT: "/ecosystem/gatepredict",

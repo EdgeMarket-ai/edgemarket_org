@@ -8,6 +8,12 @@ const ALIGN_CLASSES = {
   right: "right-0",
 };
 
+/** Button and option sizing: "md" for filter rows, "lg" for a standalone picker. */
+const SIZE_CLASSES = {
+  md: { button: "h-10 rounded-lg pr-3 pl-3.5 text-13", option: "text-13" },
+  lg: { button: "h-12 rounded-xl px-4 text-sm sm:text-base", option: "text-sm" },
+};
+
 /**
  * Styled select replacement: a button that opens a themed option list with a check beside the selected
  * option (use the native `Select` where the OS picker is fine). Controlled via `value` / `onChange`.
@@ -18,6 +24,8 @@ const ALIGN_CLASSES = {
  * options: [{ value, label }]
  * align:   which edge the menu lines up with ("left" | "right") — use "right" for a dropdown at the
  *          right edge of a row so the menu doesn't run off screen.
+ * size:    "md" (default) or "lg".
+ * icon:    optional icon component shown before the selected label.
  */
 export default function Dropdown({
   options = [],
@@ -25,6 +33,8 @@ export default function Dropdown({
   onChange,
   ariaLabel,
   align = "left",
+  size = "md",
+  icon: Icon,
   className = "",
 }) {
   const [open, setOpen] = useState(false);
@@ -36,6 +46,7 @@ export default function Dropdown({
 
   const selectedIndex = Math.max(0, options.findIndex((option) => option.value === value));
   const selected = options[selectedIndex];
+  const sizes = SIZE_CLASSES[size] || SIZE_CLASSES.md;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -101,13 +112,16 @@ export default function Dropdown({
         aria-controls={open ? listId : undefined}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={handleButtonKeyDown}
-        className={`flex h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border bg-bgSurface pr-3 pl-3.5 text-13 text-textPrimary outline-none transition-colors hover:border-borderAccent focus-visible:border-actionPrimary ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 border bg-bgSurface text-textPrimary outline-none transition-colors hover:border-borderAccent focus-visible:border-actionPrimary ${sizes.button} ${
           open ? "border-actionPrimary" : "border-borderInput"
         }`}
       >
-        <span className="truncate">
-          {ariaLabel && <span className="sr-only">{ariaLabel}: </span>}
-          {selected?.label}
+        <span className="flex min-w-0 items-center gap-3">
+          {Icon && <Icon className="h-5 w-5 shrink-0 text-accentBlue" aria-hidden="true" />}
+          <span className="truncate">
+            {ariaLabel && <span className="sr-only">{ariaLabel}: </span>}
+            {selected?.label}
+          </span>
         </span>
         <LuChevronDown
           className={`h-4 w-4 shrink-0 text-textSecondary transition-transform duration-150 ${
@@ -141,7 +155,7 @@ export default function Dropdown({
                 aria-selected={isSelected}
                 onClick={() => choose(index)}
                 onMouseEnter={() => setActiveIndex(index)}
-                className={`flex cursor-pointer items-center justify-between gap-6 rounded-lg px-3 py-2 text-13 whitespace-nowrap transition-colors ${
+                className={`flex cursor-pointer items-center justify-between gap-6 rounded-lg px-3 py-2 whitespace-nowrap transition-colors ${sizes.option} ${
                   isActive ? "bg-bgActive" : ""
                 } ${isSelected ? "text-textPrimary" : "text-textSecondary"}`}
               >
