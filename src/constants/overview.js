@@ -1,12 +1,4 @@
 import { ROUTES } from "./routes";
-import {
-  LuActivity,
-  LuBox,
-  LuDatabase,
-  LuShieldCheck,
-  LuUsers,
-  LuZap,
-} from "react-icons/lu";
 
 export const OVERVIEW_HEADER = {
   title: "Overview",
@@ -15,13 +7,14 @@ export const OVERVIEW_HEADER = {
   filterLabel: "Filter",
 };
 
-export const OVERVIEW_STAT_ICON_MAP = {
-  "active-predictions": LuZap,
-  "community-conviction": LuUsers,
-  "validated-outcomes": LuShieldCheck,
-  "community-participants": LuActivity,
-  "active-markets": LuBox,
-  "data-points": LuDatabase,
+/** Stat id → illustration name (tone comes from the stat). */
+export const OVERVIEW_STAT_ILLUSTRATIONS = {
+  "active-predictions": "zap",
+  "community-conviction": "users",
+  "validated-outcomes": "shield",
+  "community-participants": "pulse",
+  "active-markets": "cube",
+  "data-points": "database",
 };
 
 export const OVERVIEW_STATS = [

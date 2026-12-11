@@ -20,7 +20,7 @@ export default function EcosystemSection() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-11">
         <div className="flex flex-col justify-center md:col-span-2 xl:col-span-3 xl:pr-4">
           <SectionEyebrow>{ECOSYSTEM.eyebrow}</SectionEyebrow>
-          <h2 className="mt-3 font-fontPrimary text-2xl font-semibold text-textPrimary">
+          <h2 className="mt-3 font-fontPrimary text-2xl font-bold text-textPrimary">
             {ECOSYSTEM.title}
           </h2>
           <p className="mt-3 text-13 leading-relaxed text-textSecondary">

@@ -1,13 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { LuArrowLeft, LuArrowRight, LuRocket } from "react-icons/lu";
+import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import Button from "@/components/common/Button";
+import Illustration from "@/components/common/Illustration";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { DottedWave } from "@/components/svg/DottedWave";
 import { COMING_SOON } from "@/constants/comingSoon";
 import { PAGE_LABELS } from "@/constants/navigation";
-import { TONES } from "@/constants/tones";
 
 /**
  * Themed "this page is coming soon" screen. Reuse it anywhere a page isn't built yet.
@@ -29,11 +29,7 @@ export default function ComingSoon({ pageName, className = "" }) {
         {COMING_SOON.ghostCode}
       </p>
 
-      <span
-        className={`edge-orb-glow flex h-20 w-20 items-center justify-center rounded-full ${TONES.blue.orb}`}
-      >
-        <LuRocket className="h-9 w-9" aria-hidden="true" />
-      </span>
+      <Illustration name="rocket" size={112} className="-m-4 h-28 w-28" />
 
       <SectionEyebrow className="mt-6">{name || COMING_SOON.unknownEyebrow}</SectionEyebrow>
 

@@ -1,17 +1,4 @@
 import { ROUTES } from "./routes";
-import {
-  LuBox,
-  LuCircleCheckBig,
-  LuClock3,
-  LuEye,
-  LuFileCheck,
-  LuFileSearch,
-  LuLink,
-  LuScale,
-  LuShieldCheck,
-  LuUsers,
-  LuUsersRound,
-} from "react-icons/lu";
 
 export const TRUTH_HERO = {
   breadcrumbs: [
@@ -25,12 +12,13 @@ export const TRUTH_HERO = {
   image: { src: "/images/truth-shield.png", width: 1200, height: 840 },
 };
 
-export const TRUTH_STAT_ICON_MAP = {
-  "validated-outcomes": LuShieldCheck,
-  "validation-rate": LuUsersRound,
-  "active-validators": LuUsers,
-  "disputes-raised": LuScale,
-  "avg-validation-time": LuClock3,
+/** Stat id → illustration name (tone comes from the stat). */
+export const TRUTH_STAT_ILLUSTRATIONS = {
+  "validated-outcomes": "shield",
+  "validation-rate": "user-check",
+  "active-validators": "users",
+  "disputes-raised": "scale",
+  "avg-validation-time": "clock",
 };
 
 export const TRUTH_STATS = [
@@ -291,11 +279,12 @@ export const AVERAGE_VALIDATION_TIME = {
   footnote: "Average time from market resolution to final community validation.",
 };
 
-export const VALIDATION_STEP_ICON_MAP = {
-  evidence: LuFileCheck,
-  review: LuUsersRound,
-  consensus: LuCircleCheckBig,
-  onchain: LuBox,
+/** Step id → illustration name (tone comes from the step). */
+export const VALIDATION_STEP_ILLUSTRATIONS = {
+  evidence: "file-check",
+  review: "users",
+  consensus: "badge-check",
+  onchain: "cube",
 };
 
 export const HOW_VALIDATION_WORKS = {
@@ -328,11 +317,12 @@ export const HOW_VALIDATION_WORKS = {
   ],
 };
 
-export const VALIDATION_PRINCIPLE_ICON_MAP = {
-  transparent: LuEye,
-  community: LuUsersRound,
-  evidence: LuFileSearch,
-  onchain: LuLink,
+/** Principle id → illustration name (all shown in the blue tone). */
+export const VALIDATION_PRINCIPLE_ILLUSTRATIONS = {
+  transparent: "eye",
+  community: "users",
+  evidence: "file-search",
+  onchain: "link",
 };
 
 export const VALIDATION_PRINCIPLES = {

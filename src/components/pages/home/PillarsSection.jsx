@@ -1,15 +1,14 @@
-import { LuShieldCheck, LuUsers } from "react-icons/lu";
-import { RiBrainLine } from "react-icons/ri";
 import ArrowLink from "@/components/common/ArrowLink";
 import Card from "@/components/common/Card";
+import Illustration from "@/components/common/Illustration";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { PILLARS } from "@/constants/home";
-import { TONES } from "@/constants/tones";
 
-const ICONS = {
-  prediction: RiBrainLine,
-  truth: LuShieldCheck,
-  social: LuUsers,
+/** Pillar id → illustration name (tone comes from the pillar). */
+const ILLUSTRATIONS = {
+  prediction: "crystal",
+  truth: "shield",
+  social: "users",
 };
 
 /**
@@ -20,26 +19,25 @@ export default function PillarsSection() {
     <section className="px-6 pt-10 pb-6 sm:px-8 lg:px-12">
       <div className="text-center">
         <SectionEyebrow>{PILLARS.eyebrow}</SectionEyebrow>
-        <h2 className="mt-3 font-fontPrimary text-2xl font-semibold text-textPrimary sm:text-3xl">
+        <h2 className="mt-3 font-fontPrimary text-2xl font-bold text-textPrimary sm:text-3xl">
           {PILLARS.title}
         </h2>
       </div>
 
       <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
         {PILLARS.items.map((pillar) => {
-          const Icon = ICONS[pillar.id];
-          const t = TONES[pillar.tone];
           return (
             <Card
               key={pillar.id}
               size="lg"
               className="flex flex-col gap-4 sm:flex-row md:flex-col xl:flex-row"
             >
-              <span
-                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full ring-1 ${t.ring}`}
-              >
-                <Icon className="h-7 w-7" aria-hidden="true" />
-              </span>
+              <Illustration
+                name={ILLUSTRATIONS[pillar.id]}
+                tone={pillar.tone}
+                size={80}
+                className="-m-3 h-20 w-20"
+              />
               <div className="flex min-w-0 flex-col">
                 <h3 className="font-fontPrimary text-base font-semibold text-textPrimary">
                   {pillar.title}

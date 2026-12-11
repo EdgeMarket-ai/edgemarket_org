@@ -9,7 +9,7 @@ import {
   SOCIAL_FILTERS_LABEL,
   SOCIAL_HERO,
   SOCIAL_STAT_CAPTION,
-  SOCIAL_STAT_ICON_MAP,
+  SOCIAL_STAT_ILLUSTRATIONS,
   SOCIAL_STATS,
   SOCIAL_TABS,
 } from "@/constants/socialIntelligence";
@@ -26,9 +26,8 @@ export default function SocialIntelligencePage() {
       <PageHero {...SOCIAL_HERO} />
       <StatTiles
         items={SOCIAL_STATS}
-        iconMap={SOCIAL_STAT_ICON_MAP}
+        illustrations={SOCIAL_STAT_ILLUSTRATIONS}
         caption={SOCIAL_STAT_CAPTION}
-        iconVariant="orb"
       />
       <SectionTabsBar
         tabs={SOCIAL_TABS}

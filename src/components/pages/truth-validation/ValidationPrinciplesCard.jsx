@@ -1,7 +1,8 @@
 import ArrowLink from "@/components/common/ArrowLink";
 import DashboardPanel from "@/components/common/DashboardPanel";
+import Illustration from "@/components/common/Illustration";
 import {
-  VALIDATION_PRINCIPLE_ICON_MAP,
+  VALIDATION_PRINCIPLE_ILLUSTRATIONS,
   VALIDATION_PRINCIPLES,
 } from "@/constants/truthValidation";
 
@@ -18,12 +19,13 @@ export default function ValidationPrinciplesCard({ className = "" }) {
     >
       <ul className="space-y-3.5">
         {VALIDATION_PRINCIPLES.items.map((item) => {
-          const Icon = VALIDATION_PRINCIPLE_ICON_MAP[item.id];
           return (
             <li key={item.id} className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accentBlue/10 text-accentBlue ring-1 ring-accentBlue/30">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
+              <Illustration
+                name={VALIDATION_PRINCIPLE_ILLUSTRATIONS[item.id]}
+                size={48}
+                className="-m-1.5 h-12 w-12"
+              />
               <div>
                 <h3 className="text-13 font-semibold text-textPrimary">{item.title}</h3>
                 <p className="mt-0.5 text-xs leading-snug text-textSecondary">{item.description}</p>

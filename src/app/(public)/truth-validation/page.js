@@ -12,7 +12,7 @@ import {
   TRUTH_FILTERS_LABEL,
   TRUTH_HERO,
   TRUTH_STAT_CAPTION,
-  TRUTH_STAT_ICON_MAP,
+  TRUTH_STAT_ILLUSTRATIONS,
   TRUTH_STATS,
   TRUTH_TABS,
 } from "@/constants/truthValidation";
@@ -29,9 +29,8 @@ export default function TruthValidationPage() {
       <PageHero {...TRUTH_HERO} />
       <StatTiles
         items={TRUTH_STATS}
-        iconMap={TRUTH_STAT_ICON_MAP}
+        illustrations={TRUTH_STAT_ILLUSTRATIONS}
         caption={TRUTH_STAT_CAPTION}
-        iconVariant="orb"
       />
       <SectionTabsBar
         tabs={TRUTH_TABS}

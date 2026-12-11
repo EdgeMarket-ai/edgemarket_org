@@ -12,7 +12,7 @@ import {
   TRENDING_FILTERS_LABEL,
   TRENDING_HERO,
   TRENDING_STAT_CAPTION,
-  TRENDING_STAT_ICON_MAP,
+  TRENDING_STAT_ILLUSTRATIONS,
   TRENDING_STATS,
   TRENDING_TABS,
 } from "@/constants/trendingMarkets";
@@ -29,9 +29,8 @@ export default function TrendingMarketsPage() {
       <PageHero {...TRENDING_HERO} />
       <StatTiles
         items={TRENDING_STATS}
-        iconMap={TRENDING_STAT_ICON_MAP}
+        illustrations={TRENDING_STAT_ILLUSTRATIONS}
         caption={TRENDING_STAT_CAPTION}
-        iconVariant="orb"
       />
       <SectionTabsBar
         tabs={TRENDING_TABS}

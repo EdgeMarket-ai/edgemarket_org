@@ -1,14 +1,4 @@
 import { ROUTES } from "./routes";
-import {
-  LuChartNoAxesCombined,
-  LuCircleGauge,
-  LuDatabase,
-  LuLandmark,
-  LuSigma,
-  LuTarget,
-  LuUsersRound,
-  LuZap,
-} from "react-icons/lu";
 
 export const PREDICTION_HERO = {
   breadcrumbs: [
@@ -22,12 +12,13 @@ export const PREDICTION_HERO = {
   image: { src: "/images/prediction-globe.png", width: 1200, height: 1183 },
 };
 
-export const PREDICTION_STAT_ICON_MAP = {
-  "active-markets": LuZap,
-  "total-predictions": LuUsersRound,
-  "average-yes": LuChartNoAxesCombined,
-  "high-conviction": LuTarget,
-  "total-volume": LuDatabase,
+/** Stat id → illustration name (tone comes from the stat). */
+export const PREDICTION_STAT_ILLUSTRATIONS = {
+  "active-markets": "zap",
+  "total-predictions": "users",
+  "average-yes": "chart",
+  "high-conviction": "target",
+  "total-volume": "database",
 };
 
 export const PREDICTION_STATS = [
@@ -297,11 +288,12 @@ export const TOP_MOVERS = {
   },
 };
 
-export const ABOUT_PREDICTION_ICON_MAP = {
-  community: LuUsersRound,
-  scores: LuCircleGauge,
-  trade: LuSigma,
-  institutions: LuLandmark,
+/** Feature id → illustration name (all shown in the blue tone). */
+export const ABOUT_PREDICTION_ILLUSTRATIONS = {
+  community: "users",
+  scores: "gauge",
+  trade: "candles",
+  institutions: "landmark",
 };
 
 export const ABOUT_PREDICTION = {

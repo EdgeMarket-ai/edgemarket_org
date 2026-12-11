@@ -1,14 +1,4 @@
 import { ROUTES } from "./routes";
-import { BsChatDotsFill, BsChatSquareTextFill } from "react-icons/bs";
-import {
-  FaArrowTrendUp,
-  FaCommentDots,
-  FaThumbsDown,
-  FaThumbsUp,
-  FaUser,
-  FaUsers,
-} from "react-icons/fa6";
-import { HiSparkles } from "react-icons/hi2";
 
 export const SOCIAL_HERO = {
   breadcrumbs: [
@@ -22,13 +12,14 @@ export const SOCIAL_HERO = {
   image: { src: "/images/social-community.png", width: 1672, height: 941 },
 };
 
-export const SOCIAL_STAT_ICON_MAP = {
-  "total-mentions": BsChatSquareTextFill,
-  "positive-mentions": FaThumbsUp,
-  "neutral-mentions": BsChatDotsFill,
-  "negative-mentions": FaThumbsDown,
-  engagement: FaUsers,
-  "unique-authors": FaUser,
+/** Stat id → illustration name (tone comes from the stat). */
+export const SOCIAL_STAT_ILLUSTRATIONS = {
+  "total-mentions": "chat",
+  "positive-mentions": "thumb-up",
+  "neutral-mentions": "chat-dots",
+  "negative-mentions": "thumb-down",
+  engagement: "users",
+  "unique-authors": "user",
 };
 
 export const SOCIAL_STATS = [
@@ -290,11 +281,12 @@ export const TOP_INFLUENCERS = {
   ],
 };
 
-export const COMMUNITY_SIGNAL_ICON_MAP = {
-  "rising-support": FaThumbsUp,
-  "growing-opposition": FaArrowTrendUp,
-  "trending-narrative": FaCommentDots,
-  "new-interest": HiSparkles,
+/** Signal id → illustration name (tone comes from the signal). */
+export const COMMUNITY_SIGNAL_ILLUSTRATIONS = {
+  "rising-support": "thumb-up",
+  "growing-opposition": "trend-up",
+  "trending-narrative": "megaphone",
+  "new-interest": "sparkles",
 };
 
 export const COMMUNITY_SIGNALS = {

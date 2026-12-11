@@ -1,19 +1,11 @@
 import { ROUTES } from "./routes";
-import { HiSparkles } from "react-icons/hi2";
-import { LuBox, LuLock, LuShieldCheck } from "react-icons/lu";
 
-export const HERO_TRUST_TONE_CLASSES = {
-  blue: "text-accentBlue",
-  verify: "text-badgeVerify",
-  purple: "text-accentPurple",
-  orange: "text-accentOrange",
-};
-
-export const HERO_TRUST_ICON_MAP = {
-  "ai-assisted": HiSparkles,
-  "community-validated": LuShieldCheck,
-  "cryptographically-verified": LuLock,
-  "on-chain": LuBox,
+/** Trust item id → illustration name (tone comes from the item). */
+export const HERO_TRUST_ILLUSTRATIONS = {
+  "ai-assisted": "sparkles",
+  "community-validated": "shield",
+  "cryptographically-verified": "lock",
+  "on-chain": "cube",
 };
 
 export const HERO_CONTENT = {

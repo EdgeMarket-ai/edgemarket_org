@@ -9,7 +9,7 @@ export default function OverviewHeader() {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="font-fontPrimary text-2xl font-semibold text-textPrimary sm:text-3xl">
+        <h1 className="font-fontPrimary text-2xl font-bold text-textPrimary sm:text-4xl">
           {OVERVIEW_HEADER.title}
         </h1>
         <p className="mt-1 text-13 text-textSecondary">{OVERVIEW_HEADER.subtitle}</p>

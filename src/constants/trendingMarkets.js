@@ -1,10 +1,3 @@
-import {
-  LuCircleDollarSign,
-  LuCircleGauge,
-  LuDiamond,
-  LuTrendingUp,
-  LuUsersRound,
-} from "react-icons/lu";
 import { ROUTES } from "./routes";
 
 export const TRENDING_HERO = {
@@ -19,12 +12,13 @@ export const TRENDING_HERO = {
   image: { src: "/images/social-rocket.png", width: 1200, height: 664 },
 };
 
-export const TRENDING_STAT_ICON_MAP = {
-  "active-markets": LuDiamond,
-  "total-volume": LuCircleDollarSign,
-  "total-participants": LuUsersRound,
-  predictions: LuTrendingUp,
-  "avg-conviction": LuCircleGauge,
+/** Stat id → illustration name (tone comes from the stat). */
+export const TRENDING_STAT_ILLUSTRATIONS = {
+  "active-markets": "diamond",
+  "total-volume": "coins",
+  "total-participants": "users",
+  predictions: "trend-up",
+  "avg-conviction": "gauge",
 };
 
 export const TRENDING_STATS = [

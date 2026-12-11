@@ -11,7 +11,7 @@ import {
   PREDICTION_FILTERS_LABEL,
   PREDICTION_HERO,
   PREDICTION_STAT_CAPTION,
-  PREDICTION_STAT_ICON_MAP,
+  PREDICTION_STAT_ILLUSTRATIONS,
   PREDICTION_STATS,
   PREDICTION_TABS,
 } from "@/constants/predictionIntelligence";
@@ -28,9 +28,8 @@ export default function PredictionIntelligencePage() {
       <PageHero {...PREDICTION_HERO} />
       <StatTiles
         items={PREDICTION_STATS}
-        iconMap={PREDICTION_STAT_ICON_MAP}
+        illustrations={PREDICTION_STAT_ILLUSTRATIONS}
         caption={PREDICTION_STAT_CAPTION}
-        iconVariant="orb"
       />
       <SectionTabsBar
         tabs={PREDICTION_TABS}

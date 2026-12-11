@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { LuSparkles } from "react-icons/lu";
 import { AI_INSIGHTS } from "@/constants/overview";
 import DashboardPanel from "@/components/common/DashboardPanel";
+import Illustration from "@/components/common/Illustration";
 
 /**
  * AI-generated market summary with a glowing neural-network brain visual.
@@ -11,7 +11,7 @@ export default function AiInsightsCard({ className = "" }) {
     <DashboardPanel
       titleId="ai-insights-title"
       title={AI_INSIGHTS.title}
-      icon={<LuSparkles className="h-4 w-4 text-accentPurple" aria-hidden="true" />}
+      icon={<Illustration name="sparkles" tone="purple" size={32} className="-my-2 -ml-1 h-8 w-8" />}
       subtitle={AI_INSIGHTS.subtitle}
       footer={{ label: AI_INSIGHTS.footerLabel, href: AI_INSIGHTS.href }}
       className={className}

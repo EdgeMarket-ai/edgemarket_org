@@ -1,18 +1,20 @@
-import { LuBox, LuInfinity } from "react-icons/lu";
 import Card from "@/components/common/Card";
+import Illustration from "@/components/common/Illustration";
 import { VERIFIABLE_STRIP } from "@/constants/home";
 
 /**
- * Trust banner with cube icon and on-chain statistics.
+ * Trust banner with a glowing cube illustration and on-chain statistics.
  */
 export default function VerifiableStrip() {
   return (
     <section className="px-6 py-2 sm:px-8 lg:px-12">
-      <Card size="lg" className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+      <Card
+        size="lg"
+        variant="featured"
+        className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between"
+      >
         <div className="flex items-center gap-5">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accentBlue/10 text-accentBlue ring-1 ring-accentBlue/25">
-            <LuBox className="h-8 w-8" aria-hidden="true" />
-          </span>
+          <Illustration name="cube" size={88} className="-m-3 h-22 w-22" />
           <div>
             <h2 className="font-fontPrimary text-lg font-semibold text-textPrimary">
               {VERIFIABLE_STRIP.title}
@@ -34,17 +36,17 @@ export default function VerifiableStrip() {
                 </span>
                 <span className="hidden sm:inline whitespace-nowrap">{stat.label}</span>
               </dt>
-              <dd className="order-1 font-fontPrimary text-2xl font-medium text-accentBlue">
-                {stat.icon === "infinity" ? (
-                  <LuInfinity className="h-8 w-8" aria-label="Infinite" />
-                ) : (
-                  stat.value
-                )}
+              <dd
+                className={`edge-text-glow order-1 font-fontPrimary font-semibold text-accentBlue ${
+                  stat.icon === "infinity" ? "text-3xl leading-8" : "text-2xl"
+                }`}
+              >
+                {stat.icon === "infinity" ? <span aria-label="Infinite">{stat.value}</span> : stat.value}
               </dd>
             </div>
           ))}
         </dl>
-    </Card>
+      </Card>
     </section>
   );
 }

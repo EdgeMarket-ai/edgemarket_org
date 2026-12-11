@@ -1,7 +1,8 @@
 import Sparkline from "@/components/charts/Sparkline";
 import Card from "@/components/common/Card";
 import DashboardPanel from "@/components/common/DashboardPanel";
-import { COMMUNITY_SIGNAL_ICON_MAP, COMMUNITY_SIGNALS } from "@/constants/socialIntelligence";
+import Illustration from "@/components/common/Illustration";
+import { COMMUNITY_SIGNAL_ILLUSTRATIONS, COMMUNITY_SIGNALS } from "@/constants/socialIntelligence";
 import { TONES } from "@/constants/tones";
 
 /**
@@ -20,7 +21,6 @@ export default function CommunitySignalsCard({ className = "" }) {
     >
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4">
         {COMMUNITY_SIGNALS.items.map((signal) => {
-          const Icon = COMMUNITY_SIGNAL_ICON_MAP[signal.id];
           const tone = TONES[signal.tone] || TONES.blue;
 
           return (
@@ -28,11 +28,12 @@ export default function CommunitySignalsCard({ className = "" }) {
               {/* Text sits above the trend line, which is anchored bottom-right (it may run behind the
                   stat line, as in the design). The line is smaller in narrow cards (container query). */}
               <Card hover={false} className="@container relative flex h-full gap-3.5">
-                <span
-                  className={`edge-orb-glow flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${tone.orb}`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <Illustration
+                  name={COMMUNITY_SIGNAL_ILLUSTRATIONS[signal.id]}
+                  tone={signal.tone}
+                  size={60}
+                  className="-m-2 h-15 w-15"
+                />
                 <div className="relative z-10 flex min-w-0 flex-1 flex-col">
                   <h3 className={`text-sm font-semibold ${tone.text}`}>{signal.title}</h3>
                   <p className="text-sm text-textPrimary">{signal.subject}</p>
