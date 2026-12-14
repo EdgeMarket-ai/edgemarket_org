@@ -34,7 +34,7 @@ export const DATA_API_DATASETS = {
       description: "Results and evidence.",
       illustration: "shield",
       tone: "verify",
-      href: ROUTES.TRUTH_VALIDATION,
+      href: ROUTES.DATA_API_VALIDATED_OUTCOMES,
     },
     {
       id: "community-signals",

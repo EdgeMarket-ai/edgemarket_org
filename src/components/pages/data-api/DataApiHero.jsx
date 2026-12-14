@@ -48,7 +48,7 @@ export default function DataApiHero({
         )}
         <h1
           id={titleId}
-          className={`flex items-center gap-3 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl ${backLink ? "mt-6" : "mt-8"
+          className={`flex items-center gap-3 font-fontPrimary text-4xl font-semibold text-textPrimary sm:text-5xl ${backLink ? "mt-9" : "mt-8"
             }`}
         >
           {titleIcon}
