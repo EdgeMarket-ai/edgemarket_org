@@ -11,6 +11,7 @@ export const ILLUSTRATION_NAMES = [
   "badge-check",
   "candles",
   "chart",
+  "chart-solid",
   "chat",
   "chat-dots",
   "chip",

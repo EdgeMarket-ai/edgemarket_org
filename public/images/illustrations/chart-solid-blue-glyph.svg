@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<defs>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<g id="L" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 31L21 19L31 25L52 7"/><path d="M42.5 7H52V16.5"/></g>
+<g id="B"><rect x="9" y="41" width="10" height="16" rx="1.6"/><rect x="24" y="33" width="10" height="24" rx="1.6"/><rect x="39" y="24" width="10" height="33" rx="1.6"/></g>
+</defs>
+<g filter="url(#bloom)" opacity=".75"><use href="#B" fill="#3b82f6"/><use href="#L" stroke="#3b82f6" stroke-width="6"/></g>
+<use href="#B" fill="url(#bar)"/>
+<g fill="#bfdbfe" opacity=".85"><rect x="9" y="41" width="10" height="2" rx="1"/><rect x="24" y="33" width="10" height="2" rx="1"/><rect x="39" y="24" width="10" height="2" rx="1"/></g>
+<use href="#L" stroke="#3b82f6" stroke-width="4.4"/>
+<use href="#L" stroke="#93c5fd" stroke-width="1.6"/>
+</svg>

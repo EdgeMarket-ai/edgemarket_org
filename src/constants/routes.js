@@ -12,6 +12,7 @@ export const ROUTES = {
   COMPARE_SIGNALS: "/historical-intelligence/compare-signals",
   VERIFY_RECORD: "/historical-intelligence/verify-record",
   DATA_API: "/data-api",
+  DATA_API_FORECASTS: "/data-api/forecasts",
   ECOSYSTEM: "/ecosystem",
   GATE_PREDICT: "/ecosystem/gatepredict",
   SIGNAL: "/ecosystem/signal",

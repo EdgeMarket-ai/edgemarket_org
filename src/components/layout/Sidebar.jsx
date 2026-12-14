@@ -110,7 +110,8 @@ export default function Sidebar({ isOpen = false, onClose }) {
         <div className="flex-1 overflow-y-auto px-3 pb-4 edge-scrollbar-hidden lg:pt-5">
           <nav className="space-y-1">
             {SIDEBAR_NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`));
               const IconComponent =
                 isActive && item.id === "home"
                   ? HiHome

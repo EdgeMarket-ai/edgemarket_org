@@ -1,13 +1,9 @@
 import Image from "next/image";
 import Card from "@/components/common/Card";
 import IllustrativeDataBadge from "@/components/pages/historical-intelligence/IllustrativeDataBadge";
-import { DottedWave } from "@/components/svg/DottedWave";
 import { DATA_API_EXAMPLE, DATA_API_VERIFICATION } from "@/constants/dataApi";
-import CopyJsonButton from "./CopyJsonButton";
+import JsonExampleCard from "./JsonExampleCard";
 import SectionTitle from "./SectionTitle";
-
-const json = JSON.stringify(DATA_API_EXAMPLE.response, null, 2);
-const entries = Object.entries(DATA_API_EXAMPLE.response);
 
 /**
  * "Example response": a sample API record as highlighted JSON with a copy action, beside a card on how
@@ -23,39 +19,7 @@ export default function ExampleResponseSection() {
       </SectionTitle>
 
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-5">
-        <Card variant="neon" tone="blue" size="lg" hover={false} className="relative overflow-hidden lg:col-span-3">
-          <div className="relative z-10 flex items-center justify-between gap-3">
-            <p className="font-fontMono text-sm font-semibold tracking-wide text-textPrimary">
-              {DATA_API_EXAMPLE.language}
-            </p>
-            <CopyJsonButton
-              text={json}
-              label={DATA_API_EXAMPLE.copyLabel}
-              copiedLabel={DATA_API_EXAMPLE.copiedLabel}
-            />
-          </div>
-
-          <pre className="edge-scrollbar-hidden relative z-10 mt-4 mb-6 overflow-x-auto rounded-xl border border-borderInput bg-bgPrimary/80 p-4 font-fontMono text-13 leading-7 text-textPrimary sm:p-5 sm:text-base sm:leading-8">
-            <code>
-              {"{\n"}
-              {entries.map(([key, value], index) => (
-                <span key={key}>
-                  {"  "}
-                  <span className="text-textPrimary">&quot;{key}&quot;</span>
-                  <span className="text-textSecondary">: </span>
-                  <span className="text-badgeVerify">&quot;{value}&quot;</span>
-                  {index < entries.length - 1 ? "," : ""}
-                  {"\n"}
-                </span>
-              ))}
-              {"}"}
-            </code>
-          </pre>
-
-          {/* Dotted wave and a band of light along the bottom edge. */}
-          <DottedWave className="pointer-events-none absolute right-0 bottom-0 h-20 w-3/5 opacity-80" />
-          <div aria-hidden="true" className="edge-bottom-light pointer-events-none absolute inset-x-0 bottom-0 h-16" />
-        </Card>
+        <JsonExampleCard response={DATA_API_EXAMPLE.response} className="lg:col-span-3" />
 
         <Card variant="neon" tone="indigo" size="lg" hover={false} className="flex flex-col lg:col-span-2">
           <Image

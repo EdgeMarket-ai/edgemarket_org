@@ -10,6 +10,7 @@ const VIEW_H = 32;
  * showDots marks every data point with a glowing dot. Dots are HTML (the SVG stretches non-uniformly,
  * which would squash circles), so with dots `className` sizes a wrapper element instead of the SVG.
  * showPeakDots marks only the peaks (local maximums) with glowing dots.
+ * endRing marks the latest point with a larger glowing ring.
  * areaOpacity sets how strong the fill is right under the line.
  */
 export default function Sparkline({
@@ -21,6 +22,7 @@ export default function Sparkline({
   glow = false,
   showDots = false,
   showPeakDots = false,
+  endRing = false,
   className = "h-8 w-full",
 }) {
   const gradientId = toSvgId(useId(), "-spark");
@@ -41,7 +43,7 @@ export default function Sparkline({
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={(showDots || showPeakDots) ? "h-full w-full overflow-visible" : className}
+      className={(showDots || showPeakDots || endRing) ? "h-full w-full overflow-visible" : className}
       style={glow ? { filter: `drop-shadow(0 0 3px ${color})` } : undefined}
     >
       <defs>
@@ -63,11 +65,12 @@ export default function Sparkline({
     </svg>
   );
 
-  if (!showDots && !showPeakDots) return svg;
+  if (!showDots && !showPeakDots && !endRing) return svg;
 
   // The outer element only carries the caller's sizing / positioning (it may itself be `absolute`);
   // the inner `relative` box is the containing block for the dots.
-  const indicesToShow = showPeakDots ? peakIndices : points.map((_, i) => i);
+  const indicesToShow = showPeakDots ? peakIndices : showDots ? points.map((_, i) => i) : [];
+  const last = points[points.length - 1];
 
   return (
     <div aria-hidden="true" className={className}>
@@ -89,6 +92,17 @@ export default function Sparkline({
             />
           );
         })}
+        {endRing && last && (
+          <span
+            className="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-bgSecondary"
+            style={{
+              left: `${last[0]}%`,
+              top: `${(last[1] / VIEW_H) * 100}%`,
+              borderColor: color,
+              boxShadow: `0 0 12px 3px color-mix(in srgb, ${color} 60%, transparent)`,
+            }}
+          />
+        )}
       </div>
     </div>
   );

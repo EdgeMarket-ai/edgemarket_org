@@ -26,7 +26,7 @@ export const DATA_API_DATASETS = {
       description: "Probabilities and conviction.",
       illustration: "chart",
       tone: "blue",
-      href: ROUTES.PREDICTION_INTELLIGENCE,
+      href: ROUTES.DATA_API_FORECASTS,
     },
     {
       id: "validated-outcomes",
@@ -100,4 +100,12 @@ export const DATA_API_ACCESS = {
       illustration: "file-text",
     },
   ],
+};
+
+/** Shared by the dataset pages (Data API › Forecasts, …). */
+export const DATA_API_DATASET_PAGE = {
+  backLink: { label: "Back to datasets", href: `${ROUTES.DATA_API}#datasets` },
+  requestAccess: { label: "Request API access", href: `${ROUTES.DATA_API}#api-access` },
+  responseFieldsTitle: "Response fields",
+  otherDatasetsTitle: "Explore other datasets",
 };
