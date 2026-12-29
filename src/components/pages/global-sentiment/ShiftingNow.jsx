@@ -11,13 +11,13 @@ export default function ShiftingNow() {
           <article
             key={card.title}
             className="flex flex-col overflow-hidden rounded-xl border"
-            style={{ borderColor: card.color, background: `linear-gradient(135deg, ${card.color}2b, #071230 75%)`, boxShadow: `0 0 12px ${card.color}4d` }}
+            style={{ borderColor: card.color, background: `linear-gradient(135deg, ${card.color}24, var(--bg-surface) 75%)`, boxShadow: `0 0 12px ${card.color}33` }}
           >
             <div className="flex flex-1 gap-3 p-3">
               <span style={{ color: card.color }}><Icon name={card.icon} className="h-8 w-8 shrink-0" /></span>
               <div>
-                <h3 className="text-sm font-bold text-white">{card.title}</h3>
-                <p className="mt-1 text-xs text-[#dbe5fa]">{card.text}</p>
+                <h3 className="text-sm font-bold text-textPrimary">{card.title}</h3>
+                <p className="mt-1 text-xs text-textSecondary">{card.text}</p>
               </div>
             </div>
             <Sparkline color={card.color} id={`gs-shift-${i}`} className="h-8" />

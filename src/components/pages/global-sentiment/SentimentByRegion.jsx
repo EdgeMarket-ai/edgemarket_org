@@ -28,7 +28,7 @@ export default function SentimentByRegion({ className }) {
             {REGION_SENTIMENT.map((r) => (
               <li
                 key={r.name}
-                className="rounded-md border bg-[#071230]/90 px-2 py-1 text-[11px] leading-tight text-white sm:absolute sm:left-[var(--x)] sm:top-[var(--y)]"
+                className="rounded-md border bg-bgSecondary/90 px-2 py-1 text-[11px] leading-tight text-textPrimary backdrop-blur-sm sm:absolute sm:left-[var(--x)] sm:top-[var(--y)]"
                 style={{ borderColor: r.color, "--x": `${r.label.x}%`, "--y": `${r.label.y}%` }}
               >
                 <p className="font-bold">{r.name}</p>

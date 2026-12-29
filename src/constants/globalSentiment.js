@@ -123,9 +123,9 @@ export const CROSS_PLATFORM = [
 
 export const SENTIMENT_DRIVERS = [
   { label: "Bitcoin ETF Approval", icon: "bitcoin", color: "#f7931a", score: "+78%", volume: "24.6K" },
-  { label: "AI Regulation", icon: "cpu", color: "#e2e8f0", score: "+72%", volume: "18.9K" },
-  { label: "Ethereum Staking", icon: "eth", color: "#e2e8f0", score: "+65%", volume: "16.2K" },
-  { label: "Layer 2 Adoption", icon: "layers", color: "#e2e8f0", score: "+62%", volume: "11.8K" },
+  { label: "AI Regulation", icon: "cpu", color: "#8b5cf6", score: "+72%", volume: "18.9K" },
+  { label: "Ethereum Staking", icon: "eth", color: "#3b82f6", score: "+65%", volume: "16.2K" },
+  { label: "Layer 2 Adoption", icon: "layers", color: "#06b6d4", score: "+62%", volume: "11.8K" },
   { label: "Tokenisation (RWA)", icon: "layers", color: "#b45cff", score: "+59%", volume: "9.4K" },
 ];
 

@@ -25,12 +25,12 @@ export default function SentimentMix({ className }) {
             })}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <p className="text-3xl font-bold leading-none text-white">{segments[0].value}%</p>
-            <p className="text-sm font-bold text-[#22e55e]">{segments[0].label}</p>
+            <p className="text-3xl font-bold leading-none text-textPrimary">{segments[0].value}%</p>
+            <p className="text-sm font-bold text-badgeVerify">{segments[0].label}</p>
             <p className="text-[11px]"><Change up>{change}</Change></p>
           </div>
         </div>
-        <ul className="min-w-32 flex-1 space-y-3 text-xs text-white">
+        <ul className="min-w-32 flex-1 space-y-3 text-xs text-textPrimary">
           {segments.map((s) => (
             <li key={s.key} className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full" style={{ background: SENTIMENT_COLORS[s.key] }} />
