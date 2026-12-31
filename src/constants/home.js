@@ -20,7 +20,7 @@ export const HERO_CONTENT = {
   },
   secondaryCta: {
     label: "How it works",
-    href: "#how-it-works",
+    href: ROUTES.HOW_IT_WORKS,
   },
   globeImage: "/images/hero-globe.png",
   globeAlt: "EdgeMarket global Web3 intelligence network",
