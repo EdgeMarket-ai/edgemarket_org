@@ -5,11 +5,18 @@ export const SOCIAL_HERO = {
     { label: "Home", href: ROUTES.HOME },
     { label: "Social Intelligence" },
   ],
-  title: "Social Intelligence",
-  tagline: "What people want, support and oppose",
+  eyebrow: "SOCIAL INTELLIGENCE",
+  title: "Votes & Social Intelligence",
   description:
-    "Real-time signals from across Web3. Discover what the community cares about, what they support, what they oppose and how sentiment is evolving.",
-  image: { src: "/images/social-community.png", width: 1672, height: 941 },
+    "Real-time social signals, community votes and sentiment across Web2 and Web3. Discover what people are thinking, what they want to happen, and how community opinion is evolving.",
+  image: { src: "/images/social-intelligence-hero-v2.jpg", width: 1200, height: 800 },
+  features: [
+    { label: "Community Votes", icon: "thumbUp", color: "#10b981" },
+    { label: "Social Signals", icon: "users", color: "#a855f7" },
+    { label: "Sentiment Analysis", icon: "heart", color: "#38bdf8" },
+    { label: "Trend Detection", icon: "trendUp", color: "#c084fc" },
+    { label: "Web2 + Web3", icon: "globe", color: "#22d3ee" },
+  ],
 };
 
 /** Stat id → illustration name (tone comes from the stat). */
@@ -36,7 +43,7 @@ export const SOCIAL_STATS = [
     id: "positive-mentions",
     label: "Positive Mentions",
     value: "62.4%",
-    delta: "5.8%",
+    delta: "6.8%",
     trend: "up",
     tone: "verify",
     sparkline: [37, 34, 49, 48, 51, 52, 61, 52, 61, 56, 62, 66, 61, 59, 68, 75, 75, 74],
@@ -45,7 +52,7 @@ export const SOCIAL_STATS = [
     id: "neutral-mentions",
     label: "Neutral Mentions",
     value: "25.1%",
-    delta: "1.3%",
+    delta: "3.3%",
     trend: "up",
     tone: "muted",
     sparklineTone: "neutral",
@@ -63,7 +70,7 @@ export const SOCIAL_STATS = [
   },
   {
     id: "engagement",
-    label: "Engagement (24h)",
+    label: "Votes (24h)",
     value: "1.92M",
     delta: "18.3%",
     trend: "up",
@@ -72,9 +79,9 @@ export const SOCIAL_STATS = [
   },
   {
     id: "unique-authors",
-    label: "Unique Authors (24h)",
+    label: "Unique Authors",
     value: "98.7K",
-    delta: "12.2%",
+    delta: "19.2%",
     trend: "up",
     tone: "blue",
     sparkline: [41, 48, 40, 45, 56, 50, 51, 63, 64, 67, 66, 63, 70, 75, 74, 69, 72, 76],
@@ -87,17 +94,17 @@ export const SOCIAL_STAT_CAPTION = "vs yesterday";
 export const SOCIAL_TABS = [
   { id: "overview", label: "Overview", href: "#sentiment-over-time" },
   { id: "topics", label: "Topics", href: "#sentiment-by-category" },
-  { id: "support", label: "Support", href: "#supported-topics" },
-  { id: "opposition", label: "Opposition", href: "#opposed-topics" },
+  { id: "votes", label: "Votes", href: "#supported-topics" },
   { id: "influencers", label: "Influencers", href: "#top-influencers" },
   { id: "signals", label: "Signals", href: "#community-signals" },
+  { id: "engagement", label: "Engagement", href: "#opposed-topics" },
 ];
 
 export const SOCIAL_FILTERS_LABEL = "Filters";
 
 /** Toolbar filters. They narrow the topic, conversation, category and influencer lists below. */
 export const SOCIAL_FILTERS = {
-  searchPlaceholder: "Search topics, markets or keywords...",
+  searchPlaceholder: "Search topics, hashtags or keywords...",
   categories: [
     { value: "all", label: "All Categories" },
     { value: "Crypto", label: "Crypto" },
@@ -130,7 +137,7 @@ export const SOCIAL_FILTERS = {
 };
 
 export const SENTIMENT_OVER_TIME = {
-  title: "Sentiment Over Time",
+  title: "Social Sentiment Over Time",
   infoLabel: "Share of positive, neutral and negative mentions",
   defaultRange: "7D",
   ranges: [
@@ -290,15 +297,15 @@ export const COMMUNITY_SIGNAL_ILLUSTRATIONS = {
 };
 
 export const COMMUNITY_SIGNALS = {
-  title: "Community Signals",
+  title: "Community Votes & Social Signals",
   infoLabel: "Signals detected automatically from social activity",
-  subtitle: "Real-time signals detected from social activity and community behavior.",
+  subtitle: "Real-time community voting, social activity and narrative signals from across Web2 and Web3.",
   viewAllLabel: "View all signals",
   viewAllHref: ROUTES.AI_INSIGHTS,
   items: [
-    { id: "rising-support", title: "Rising Support", subject: "for Ethereum Restaking", stat: "Mentions up 156% in last 24h", tag: "High conviction", tone: "verify", sparkline: [24, 29, 32, 42, 47, 47, 57, 49, 57, 65, 70, 82, 82, 87] },
-    { id: "growing-opposition", title: "Growing Opposition", subject: "to Gas Fee Increases", stat: "Negative sentiment up 89%", tag: "Watch closely", tone: "danger", sparkline: [27, 38, 31, 42, 44, 44, 47, 48, 49, 60, 63, 63, 75, 77] },
-    { id: "trending-narrative", title: "Trending Narrative", subject: "AI + Blockchain Convergence", stat: "Engagement up 112%", tag: "Strong momentum", tone: "purple", sparkline: [29, 31, 34, 43, 37, 39, 55, 52, 73, 67, 82, 74, 76, 93] },
-    { id: "new-interest", title: "New Interest", subject: "in Modular Blockchains", stat: "Mentions up 78%", tag: "Early signal", tone: "blue", sparkline: [28, 25, 41, 46, 45, 55, 59, 48, 63, 68, 71, 69, 77, 82] },
+    { id: "rising-support", title: "Rising Support", subject: "for Ethereum Restaking", stat: "Mentions: 19.5K | Votes: 241K", tag: "+86%", tone: "verify", sparkline: [24, 29, 32, 42, 47, 47, 57, 49, 57, 65, 70, 82, 82, 87] },
+    { id: "growing-opposition", title: "Growing Opposition", subject: "to Gas Fee Increases", stat: "Mentions: 14.1K | Votes: 98K", tag: "+58%", tone: "orange", sparkline: [27, 38, 31, 42, 44, 44, 47, 48, 49, 60, 63, 63, 75, 77] },
+    { id: "trending-narrative", title: "Trending Narrative", subject: "AI + Blockchain Convergence", stat: "Mentions: 12.9K | Votes: 172K", tag: "+112%", tone: "purple", sparkline: [29, 31, 34, 43, 37, 39, 55, 52, 73, 67, 82, 74, 76, 93] },
+    { id: "new-interest", title: "New Interest", subject: "in Modular Blockchains", stat: "Mentions: 9.7K | Votes: 64K", tag: "+67%", tone: "blue", sparkline: [28, 25, 41, 46, 45, 55, 59, 48, 63, 68, 71, 69, 77, 82] },
   ],
 };
