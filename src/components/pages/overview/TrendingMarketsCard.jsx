@@ -1,3 +1,4 @@
+import { LuChartColumn } from "react-icons/lu";
 import ProgressBar from "@/components/charts/ProgressBar";
 import DataTable from "@/components/common/DataTable";
 import DeltaValue from "@/components/common/DeltaValue";
@@ -51,6 +52,7 @@ export default function TrendingMarketsCard({ className = "" }) {
     <DashboardPanel
       titleId="trending-markets-title"
       title={TRENDING_MARKETS.title}
+      icon={<LuChartColumn className="h-4 w-4 shrink-0 text-accentCyan" aria-hidden="true" />}
       viewAll={{ href: TRENDING_MARKETS.viewAllHref }}
       footer={{ label: TRENDING_MARKETS.footerLabel, href: TRENDING_MARKETS.viewAllHref }}
       className={className}

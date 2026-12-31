@@ -1,8 +1,9 @@
 import { ROUTES } from "./routes";
 
 export const OVERVIEW_HEADER = {
-  title: "Overview",
-  subtitle: "Global overview of Web3 intelligence",
+  eyebrow: "INTELLIGENCE OVERVIEW",
+  title: "Intelligence Overview",
+  subtitle: "A real-time view of prediction, validation and social intelligence across Web3.",
   lastUpdatedLabel: "Last updated: Just now",
   filterLabel: "Filter",
 };

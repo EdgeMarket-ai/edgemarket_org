@@ -3,12 +3,16 @@ import Button from "@/components/common/Button";
 import { OVERVIEW_HEADER } from "@/constants/overview";
 
 /**
- * Overview page title row with live "last updated" status and filter action.
+ * Intelligence Overview page title row with eyebrow, live "last updated" status and filter action.
  */
 export default function OverviewHeader() {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
+        <p className="mb-1 flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-accentCyan">
+          <span aria-hidden="true" className="h-0.5 w-4 rounded-full bg-accentCyan" />
+          {OVERVIEW_HEADER.eyebrow}
+        </p>
         <h1 className="font-fontPrimary text-2xl font-bold text-textPrimary sm:text-4xl">
           {OVERVIEW_HEADER.title}
         </h1>

@@ -9,7 +9,7 @@ export const BRAND_CONFIG = {
 
 export const SIDEBAR_NAV_ITEMS = [
   { id: "home", label: "Home", href: ROUTES.HOME, badge: null },
-  { id: "overview", label: "Overview", href: ROUTES.OVERVIEW, badge: "New" },
+  { id: "overview", label: "Intelligence Overview", href: ROUTES.OVERVIEW, badge: "New" },
   {
     id: "prediction-intelligence",
     label: "Prediction Intelligence",
@@ -88,7 +88,7 @@ export const HEADER_NAV_ITEMS = [
     id: "platform",
     label: "Platform",
     items: [
-      { label: "Overview", href: ROUTES.OVERVIEW },
+      { label: "Intelligence Overview", href: ROUTES.OVERVIEW },
       { label: "Prediction Intelligence", href: ROUTES.PREDICTION_INTELLIGENCE },
       { label: "Truth Validation", href: ROUTES.TRUTH_VALIDATION },
       { label: "Social Intelligence", href: ROUTES.SOCIAL_INTELLIGENCE },
