@@ -1,338 +1,218 @@
 import { ROUTES } from "./routes";
 
-export const TRUTH_HERO = {
-  breadcrumbs: [
+export const TRUTH_HEADER = {
+  breadcrumb: [
     { label: "Home", href: ROUTES.HOME },
     { label: "Truth Validation" },
   ],
+  eyebrow: "TRUTH VALIDATION",
   title: "Truth Validation",
-  tagline: "What actually happened, validated by the community",
-  description:
-    "Explore validated outcomes across Web3. Community validators review evidence, reach consensus and lock the truth on-chain for transparency you can trust.",
-  image: { src: "/images/truth-shield.png", width: 1200, height: 840 },
-};
-
-/** Stat id → illustration name (tone comes from the stat). */
-export const TRUTH_STAT_ILLUSTRATIONS = {
-  "validated-outcomes": "shield",
-  "validation-rate": "user-check",
-  "active-validators": "users",
-  "disputes-raised": "scale",
-  "avg-validation-time": "clock",
+  subtitle:
+    "Community-validated outcomes, tamper-proof records and on-chain truth for a transparent and trusted intelligence layer.",
+  image: {
+    src: "/images/truth-validation-hero-v2.jpg",
+    width: 1200,
+    height: 800,
+  },
+  features: [
+    { label: "Verified Outcomes", icon: "checkCircle", color: "#10b981" },
+    { label: "Community Reviewed", icon: "users", color: "#a855f7" },
+    { label: "On-Chain Proof", icon: "link", color: "#d946ef" },
+    { label: "Tamper-Proof", icon: "layers", color: "#3b82f6" },
+    { label: "Transparent", icon: "shieldCheck", color: "#22d3ee" },
+  ],
 };
 
 export const TRUTH_STATS = [
-  { id: "validated-outcomes", label: "Validated Outcomes", value: "2,341", delta: "18.2%", trend: "up", tone: "verify" },
-  { id: "validation-rate", label: "Validation Rate", value: "94.7%", delta: "3.6%", trend: "up", tone: "purple" },
-  { id: "active-validators", label: "Active Validators", value: "8,756", delta: "12.4%", trend: "up", tone: "blue" },
-  { id: "disputes-raised", label: "Disputes Raised", value: "68", delta: "8.7%", trend: "down", tone: "orange", deltaTone: "danger" },
-  // Faster validation is good news, so a drop in time is shown in green.
-  { id: "avg-validation-time", label: "Avg. Validation Time", value: "3h 42m", delta: "11.5%", trend: "down", tone: "cyan", deltaTone: "verify" },
-];
-
-export const TRUTH_STAT_CAPTION = "vs yesterday";
-
-/** In-page section tabs; each one scrolls to its section. */
-export const TRUTH_TABS = [
-  { id: "outcomes", label: "Validated Outcomes", href: "#outcomes" },
-  { id: "activity", label: "Validation Activity", href: "#validation-activity" },
-  { id: "disputes", label: "Disputes", href: "#validation-status" },
-  { id: "validators", label: "Validators", href: "#validation-principles" },
-  { id: "methodology", label: "Methodology", href: "#how-it-works" },
-];
-
-export const TRUTH_FILTERS_LABEL = "Filters";
-
-/** Validation status → label, caption and tone for the status cell and charts. */
-export const VALIDATION_STATUSES = {
-  validated: { label: "Validated", caption: "On-chain", tone: "verify" },
-  "in-review": { label: "In Review", caption: "Pending", tone: "blue" },
-  disputed: { label: "Disputed", caption: "Under review", tone: "orange" },
-  rejected: { label: "Rejected", caption: "Closed", tone: "danger" },
-};
-
-export const OUTCOME_FILTERS = {
-  searchPlaceholder: "Search outcomes or markets...",
-  categories: [
-    { value: "all", label: "All Categories" },
-    { value: "Crypto", label: "Crypto" },
-    { value: "Macro", label: "Macro" },
-    { value: "AI", label: "AI" },
-    { value: "DeFi", label: "DeFi" },
-  ],
-  statuses: [
-    { value: "all", label: "All Status" },
-    { value: "validated", label: "Validated" },
-    { value: "in-review", label: "In Review" },
-    { value: "disputed", label: "Disputed" },
-    { value: "rejected", label: "Rejected" },
-  ],
-  times: [
-    { value: "all", label: "All Time" },
-    { value: "3", label: "Last 3 days" },
-    { value: "7", label: "Last 7 days" },
-    { value: "30", label: "Last 30 days" },
-  ],
-  sorts: [
-    { value: "latest", label: "Sort by: Latest" },
-    { value: "oldest", label: "Sort by: Oldest" },
-    { value: "validators", label: "Sort by: Validators" },
-  ],
-};
-
-export const OUTCOMES_TABLE = {
-  caption: "Validated outcomes",
-  columns: {
-    market: "Market / Question",
-    outcome: "Outcome",
-    result: "Result",
-    status: "Validation Status",
-    validators: "Validators",
-    validated: "Validated",
-    evidence: "Evidence",
-  },
-  finalLabel: "Final",
-  evidenceLabel: "View evidence",
-  emptyLabel: "No outcomes match your filters.",
-  totalOutcomes: 2341,
-  pageSize: 6,
-};
-
-/** Sample first page of validated outcomes (replace with API data). `daysAgo` drives the time filter. */
-export const VALIDATED_OUTCOMES = [
   {
-    id: "btc-100k",
-    question: "Bitcoin above $100K by Jun 30, 2024?",
-    category: "Crypto",
-    icon: "bitcoin",
-    outcome: "yes",
-    result: "yes",
-    status: "validated",
-    validators: { count: 128, sample: ["AK", "MR", "JT"] },
-    validatedDate: "May 13, 2024",
-    validatedTime: "10:24 AM",
-    daysAgo: 1,
-    evidenceHref: "#evidence-btc-100k",
+    id: "total-outcomes",
+    label: "Total Outcomes",
+    value: "2,341",
+    change: "+18.2% (24h)",
+    icon: "shieldCheck",
+    tone: "verify",
+    color: "#10b981",
   },
   {
-    id: "eth-etf",
-    question: "Ethereum ETF approval in May 2024?",
-    category: "Crypto",
-    icon: "ethereum",
-    outcome: "yes",
-    result: "yes",
-    status: "validated",
-    validators: { count: 102, sample: ["SL", "DN", "PW"] },
-    validatedDate: "May 12, 2024",
-    validatedTime: "03:15 PM",
-    daysAgo: 2,
-    evidenceHref: "#evidence-eth-etf",
+    id: "validated-outcomes",
+    label: "Validated Outcomes",
+    value: "2,093",
+    change: "+19.6% (24h)",
+    icon: "badgeCheck",
+    tone: "blue",
+    color: "#38bdf8",
   },
   {
-    id: "sol-200",
-    question: "Solana breaks $200 in Q2 2024?",
-    category: "Crypto",
-    icon: "solana",
-    outcome: "yes",
-    result: "yes",
-    status: "validated",
-    validators: { count: 80, sample: ["RB", "EH", "KC"] },
-    validatedDate: "May 10, 2024",
-    validatedTime: "11:40 AM",
-    daysAgo: 4,
-    evidenceHref: "#evidence-sol-200",
+    id: "community-validators",
+    label: "Community Validators",
+    value: "154K",
+    change: "+9.3% (24h)",
+    icon: "users",
+    tone: "purple",
+    color: "#a855f7",
   },
   {
-    id: "us-rate-cut",
-    question: "US rate cut before July 2024?",
-    category: "Macro",
-    icon: "macro",
-    outcome: "yes",
-    result: "no",
-    status: "validated",
-    validators: { count: 114, sample: ["TM", "LG", "OV"] },
-    validatedDate: "May 9, 2024",
-    validatedTime: "09:30 AM",
-    daysAgo: 5,
-    evidenceHref: "#evidence-us-rate-cut",
+    id: "validation-rate",
+    label: "Validation Rate",
+    value: "89.4%",
+    change: "+1.8% (24h)",
+    icon: "target",
+    tone: "cyan",
+    color: "#22d3ee",
   },
   {
-    id: "ai-cap",
-    question: "AI tokens market cap > $50B in 2024?",
-    category: "AI",
-    icon: "ai",
-    outcome: "yes",
-    result: "yes",
-    status: "validated",
-    validators: { count: 92, sample: ["NZ", "CF", "YA"] },
-    validatedDate: "May 8, 2024",
-    validatedTime: "07:50 PM",
-    daysAgo: 6,
-    evidenceHref: "#evidence-ai-cap",
-  },
-  {
-    id: "defi-tvl",
-    question: "Total value locked in DeFi > $150B in Q2 2024?",
-    category: "DeFi",
-    icon: "gaming", // the design shows a purple gamepad avatar on this row
-    outcome: "no",
-    result: "no",
-    status: "validated",
-    validators: { count: 70, sample: ["JR", "WS", "BE"] },
-    validatedDate: "May 7, 2024",
-    validatedTime: "02:18 PM",
-    daysAgo: 7,
-    evidenceHref: "#evidence-defi-tvl",
+    id: "on-chain-records",
+    label: "On-Chain Records",
+    value: "2,093",
+    change: "+18.9% (24h)",
+    icon: "link",
+    tone: "indigo",
+    color: "#818cf8",
   },
 ];
-
-export const VALIDATION_STATUS_OVERVIEW = {
-  title: "Validation Status Overview",
-  items: [
-    { id: "validated", label: "Validated", value: 76.2, count: "2,341", tone: "verify" },
-    { id: "in-review", label: "In Review", value: 15.8, count: "487", tone: "blue" },
-    { id: "disputed", label: "Disputed", value: 4.1, count: "126", tone: "orange" },
-    { id: "rejected", label: "Rejected", value: 3.9, count: "116", tone: "danger" },
-  ],
-};
-
-export const OUTCOME_TYPES = {
-  title: "Outcome Types",
-  items: [
-    { id: "yes", label: "Yes / True", value: 56.6, tone: "verify" },
-    { id: "no", label: "No / False", value: 28.7, tone: "danger" },
-    { id: "other", label: "Other", value: 14.7, tone: "muted" },
-  ],
-};
 
 export const VALIDATION_ACTIVITY = {
-  title: "Validation Activity Over Time",
-  infoLabel: "Daily validation outcomes by status",
+  title: "Validation Activity",
+  infoLabel: "Daily outcomes, validations and on-chain records over time",
   defaultRange: "7D",
-  ranges: [
-    { id: "7D", label: "7D" },
-    { id: "30D", label: "30D" },
-    { id: "90D", label: "90D" },
-    { id: "1Y", label: "1Y" },
-  ],
-  yTicks: [0, 300, 600, 900, 1200],
+  ranges: ["7D", "30D", "90D", "1Y"],
+  yTicks: [2500, 2000, 1500, 1000, 500, 0],
+  max: 2500,
   seriesMeta: [
-    { id: "validated", label: "Validated", tone: "verify" },
-    { id: "inReview", label: "In Review", tone: "blue" },
-    { id: "disputed", label: "Disputed", tone: "orange" },
-    { id: "rejected", label: "Rejected", tone: "danger" },
+    { key: "outcomes", label: "Outcomes", color: "#22e58b" },
+    { key: "validations", label: "Validations", color: "#38bdf8" },
+    { key: "onChain", label: "On-Chain Records", color: "#c084fc" },
   ],
   data: {
     "7D": {
-      xLabels: ["May 8", "May 9", "May 10", "May 11", "May 12", "May 13", "May 14"],
+      labels: ["May 8", "May 9", "May 10", "May 11", "May 12", "May 13", "May 14"],
       series: {
-        validated: [878, 901, 923, 890, 885, 897, 897, 928, 933, 930, 892, 915, 925, 971, 960, 917, 965, 981],
-        inReview: [481, 498, 466, 438, 460, 434, 465, 484, 463, 474, 463, 504, 504, 522, 501, 494, 476, 481],
-        disputed: [270, 283, 275, 254, 226, 226, 243, 244, 265, 234, 243, 232, 270, 271, 226, 219, 243, 237],
-        rejected: [169, 156, 143, 157, 156, 140, 144, 161, 184, 166, 136, 148, 154, 158, 181, 148, 162, 166],
+        validations: [620, 740, 880, 1020, 1280, 1180, 1380, 1340, 1620, 1520, 1650, 1780, 1980, 2080, 2140],
+        onChain: [420, 520, 620, 740, 880, 840, 960, 920, 1160, 1120, 1320, 1460, 1520, 1540, 1680],
+        outcomes: [260, 310, 350, 390, 440, 420, 480, 470, 590, 580, 660, 720, 740, 780, 840],
       },
     },
     "30D": {
-      xLabels: ["Apr 15", "Apr 20", "Apr 25", "Apr 30", "May 5", "May 10", "May 14"],
+      labels: ["Apr 15", "Apr 20", "Apr 25", "Apr 30", "May 5", "May 10", "May 14"],
       series: {
-        validated: [865, 910, 883, 899, 865, 889, 899, 916, 950, 931, 902, 944, 931, 951, 968, 947, 921, 982],
-        inReview: [450, 473, 509, 460, 444, 435, 458, 508, 478, 484, 459, 477, 535, 512, 506, 508, 457, 473],
-        disputed: [266, 275, 251, 233, 243, 254, 239, 279, 269, 242, 226, 221, 233, 276, 236, 239, 217, 251],
-        rejected: [154, 152, 147, 161, 128, 138, 163, 182, 170, 147, 168, 147, 151, 166, 167, 143, 146, 163],
+        validations: [540, 680, 790, 950, 1100, 1240, 1310, 1450, 1520, 1680, 1740, 1890, 1960, 2050, 2180],
+        onChain: [380, 460, 560, 680, 790, 890, 940, 1040, 1120, 1230, 1310, 1420, 1490, 1580, 1710],
+        outcomes: [210, 260, 310, 360, 410, 450, 490, 530, 580, 620, 650, 700, 730, 770, 820],
       },
     },
     "90D": {
-      xLabels: ["Feb 14", "Feb 28", "Mar 14", "Mar 28", "Apr 11", "Apr 25", "May 14"],
+      labels: ["Feb 14", "Feb 28", "Mar 14", "Mar 28", "Apr 11", "Apr 25", "May 14"],
       series: {
-        validated: [884, 880, 895, 911, 909, 901, 922, 932, 908, 892, 888, 946, 955, 979, 926, 947, 940, 969],
-        inReview: [457, 525, 460, 475, 475, 493, 503, 516, 516, 506, 457, 493, 531, 539, 495, 503, 505, 502],
-        disputed: [255, 258, 264, 250, 217, 242, 271, 276, 263, 233, 239, 240, 249, 271, 230, 241, 208, 242],
-        rejected: [149, 149, 168, 152, 150, 166, 150, 149, 157, 163, 140, 145, 186, 182, 167, 176, 152, 175],
+        validations: [480, 590, 720, 860, 990, 1150, 1290, 1410, 1530, 1640, 1760, 1850, 1940, 2040, 2160],
+        onChain: [320, 410, 510, 620, 730, 850, 950, 1060, 1150, 1240, 1330, 1410, 1500, 1600, 1690],
+        outcomes: [190, 230, 280, 330, 380, 430, 470, 520, 570, 610, 640, 690, 730, 760, 810],
       },
     },
     "1Y": {
-      xLabels: ["Jun", "Aug", "Oct", "Dec", "Feb", "Apr", "May"],
+      labels: ["Jun", "Aug", "Oct", "Dec", "Feb", "Apr", "May"],
       series: {
-        validated: [865, 895, 917, 912, 904, 887, 917, 919, 908, 915, 929, 942, 956, 978, 939, 923, 939, 947],
-        inReview: [450, 484, 499, 472, 445, 488, 521, 499, 466, 444, 494, 448, 518, 518, 487, 503, 446, 472],
-        disputed: [248, 244, 274, 235, 219, 218, 256, 259, 259, 244, 241, 255, 259, 245, 245, 218, 207, 237],
-        rejected: [159, 147, 151, 146, 153, 150, 165, 178, 161, 168, 168, 142, 187, 184, 155, 159, 164, 185],
+        validations: [360, 490, 640, 780, 940, 1120, 1280, 1420, 1560, 1690, 1810, 1920, 2010, 2110, 2220],
+        onChain: [250, 350, 460, 580, 700, 840, 960, 1070, 1180, 1280, 1370, 1460, 1550, 1640, 1740],
+        outcomes: [150, 200, 250, 300, 360, 420, 470, 530, 580, 630, 670, 710, 750, 790, 850],
       },
     },
   },
-  /** Today's totals under the chart. */
-  summary: [
-    { id: "validated", label: "Validated", value: "312", tone: "verify", delta: "18.2%", trend: "up", deltaTone: "verify" },
-    { id: "in-review", label: "In Review", value: "67", tone: "blue", delta: "12.6%", trend: "up", deltaTone: "verify" },
-    { id: "disputed", label: "Disputed", value: "9", tone: "orange", delta: "6.3%", trend: "down", deltaTone: "danger" },
-    { id: "rejected", label: "Rejected", value: "11", tone: "danger", delta: "4.7%", trend: "down", deltaTone: "danger" },
+};
+
+export const VALIDATION_SOURCES = {
+  title: "Validation Sources",
+  total: "2,093",
+  subtitle: "Validated Outcomes",
+  items: [
+    { label: "EdgeMarket Web2", value: 42, color: "#10e56f" },
+    { label: "EdgeMarket Web3", value: 36, color: "#2563eb" },
+    { label: "GatePredict", value: 22, color: "#a855f7" },
   ],
 };
 
-export const AVERAGE_VALIDATION_TIME = {
-  title: "Average Validation Time",
-  headline: { value: "3h 42m", delta: "11.5%", trend: "down", deltaTone: "verify", caption: "vs yesterday" },
-  yTicks: [0, 2, 4, 6],
-  xLabels: ["May 8", "May 9", "May 10", "May 11", "May 12", "May 13", "May 14"],
-  /** Hours per sample. */
-  data: [3.44, 3.77, 3.98, 3.78, 3.59, 3.19, 3.34, 3.36, 3.85, 3.95, 3.69, 3.47, 3.06, 3.47],
-  footnote: "Average time from market resolution to final community validation.",
+export const RECENT_VALIDATED_OUTCOMES = {
+  title: "Recent Validated Outcomes",
+  linkLabel: "View all",
+  href: ROUTES.DATA_API_VALIDATED_OUTCOMES,
+  rows: [
+    { id: 1, market: "Bitcoin spot ETF approved?", result: "YES", date: "May 13, 2024", source: "Web3" },
+    { id: 2, market: "Arbitrum token launch before Apr 2024?", result: "YES", date: "May 12, 2024", source: "Web2" },
+    { id: 3, market: "Fed rate hike in May 2024?", result: "NO", date: "May 11, 2024", source: "Web2" },
+    { id: 4, market: "Celestia TIA above $20 in Apr 2024?", result: "YES", date: "May 10, 2024", source: "GP" },
+    { id: 5, market: "SEC approves Ethereum ETF in May 2024?", result: "PENDING", date: "—", source: "Web3" },
+  ],
 };
 
-/** Step id → illustration name (tone comes from the step). */
-export const VALIDATION_STEP_ILLUSTRATIONS = {
-  evidence: "file-check",
-  review: "users",
-  consensus: "badge-check",
-  onchain: "cube",
+export const VALIDATION_BY_CATEGORY = {
+  title: "Validation by Category",
+  linkLabel: "View all",
+  href: ROUTES.INTELLIGENCE_RANKINGS,
+  rows: [
+    { id: 1, category: "Crypto", icon: "bitcoin", color: "#f7931a", outcomes: 762, rate: 91.6 },
+    { id: 2, category: "Markets", icon: "bars", color: "#38bdf8", outcomes: 406, rate: 88.9 },
+    { id: 3, category: "Politics", icon: "landmark", color: "#60a5fa", outcomes: 318, rate: 89.3 },
+    { id: 4, category: "AI & Tech", icon: "cpu", color: "#818cf8", outcomes: 277, rate: 87.8 },
+    { id: 5, category: "Macro", icon: "globe", color: "#22d3ee", outcomes: 205, rate: 89.1 },
+  ],
 };
 
-export const HOW_VALIDATION_WORKS = {
-  title: "How community validation works",
+export const VALIDATION_PROCESS = {
+  title: "Validation Process",
   steps: [
     {
-      id: "evidence",
-      title: "Evidence Submitted",
-      description: "When a market resolves, evidence is collected from trusted sources and submitted.",
-      tone: "blue",
+      step: "1. Outcome",
+      description: "An event or question reaches resolution.",
+      icon: "chat",
+      tone: "cyan",
+      color: "#22d3ee",
     },
     {
-      id: "review",
-      title: "Community Review",
-      description: "Validators review evidence, assess accuracy and discuss any concerns.",
-      tone: "indigo",
+      step: "2. Community Review",
+      description: "The community submits evidence and verifies the result.",
+      icon: "users",
+      tone: "purple",
+      color: "#a855f7",
     },
     {
-      id: "consensus",
-      title: "Consensus Reached",
-      description: "When consensus is reached, the outcome is marked as validated.",
+      step: "3. Validation",
+      description: "Consensus is reached based on clear, transparent criteria.",
+      icon: "shieldCheck",
       tone: "verify",
+      color: "#10b981",
     },
     {
-      id: "onchain",
-      title: "On-Chain Verified",
-      description: "The final outcome is recorded on-chain for permanence and transparency.",
-      tone: "orange",
+      step: "4. On-Chain Record",
+      description: "A cryptographic record (Merkle root) is anchored on-chain.",
+      icon: "layers",
+      tone: "blue",
+      color: "#3b82f6",
+    },
+    {
+      step: "5. Truth Data",
+      description: "A permanent, tamper-proof source of truth for AI and the market.",
+      icon: "database",
+      tone: "gold",
+      color: "#f59e0b",
     },
   ],
 };
 
-/** Principle id → illustration name (all shown in the blue tone). */
-export const VALIDATION_PRINCIPLE_ILLUSTRATIONS = {
-  transparent: "eye",
-  community: "users",
-  evidence: "file-search",
-  onchain: "link",
+export const ON_CHAIN_TRUTH = {
+  title: "On-Chain Truth and Transparency",
+  description:
+    "Validated outcomes are cryptographically anchored on-chain, creating a permanent, verifiable and tamper-proof record of truth.",
+  pillars: [
+    { label: "Immutable Records", icon: "checkCircle", color: "#10b981" },
+    { label: "Merkle Proofs", icon: "layers", color: "#a855f7" },
+    { label: "Verifiable On-Chain", icon: "link", color: "#3b82f6" },
+    { label: "Open & Auditable", icon: "shieldCheck", color: "#22d3ee" },
+  ],
 };
 
-export const VALIDATION_PRINCIPLES = {
-  title: "Validation Principles",
-  items: [
-    { id: "transparent", title: "Transparent", description: "Open process, clear evidence and public results." },
-    { id: "community", title: "Community Driven", description: "Decentralized validators from across Web3." },
-    { id: "evidence", title: "Evidence Based", description: "Decisions backed by credible, verifiable sources." },
-    { id: "onchain", title: "On-Chain Verified", description: "Final outcomes anchored on-chain for permanence." },
-  ],
-  linkLabel: "Learn more about our methodology",
-  linkHref: "#documentation",
+export const TRUTH_CTA = {
+  title: "Turn Validated Truth into Intelligence",
+  description:
+    "Access a growing library of verified, on-chain outcomes for research, trading, AI models and real-world applications.",
+  buttonLabel: "Explore Validated Data",
+  href: ROUTES.DATA_API_VALIDATED_OUTCOMES,
 };
