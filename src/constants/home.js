@@ -88,7 +88,7 @@ export const POWER_FEATURES = {
       id: "verify",
       title: "Verify what matters",
       description:
-        "Community validators and on-chain verification ensure truth, transparency and trust.",
+        "Community validation and on-chain verification ensure truth, transparency and trust.",
       tone: "verify",
     },
     {
@@ -185,9 +185,9 @@ export const VERIFIABLE_STRIP = {
   description:
     "Every intelligence record is cryptographically verified and anchored on-chain, creating a permanent, tamper-proof source of truth.",
   stats: [
-    { id: "on-chain", value: "100%", label: "On-chain verification", labelMobile: ["On-chain", "verification"] },
-    { id: "authority", value: "0", label: "Central authority", labelMobile: ["Central", "authority"] },
-    { id: "open", value: "∞", label: "Open for everyone", icon: "infinity", labelMobile: ["Open for", "everyone"] },
+    { id: "on-chain", label: "On-chain verification", labelLines: ["On-chain", "verification"], icon: "check", color: "#10b981" },
+    { id: "tamper-proof", label: "Tamper-proof records", labelLines: ["Tamper-proof", "records"], icon: "layers", color: "#a855f7" },
+    { id: "open", label: "Open for everyone", labelLines: ["Open for", "everyone"], icon: "infinity", color: "#22d3ee" },
   ],
 };
 
