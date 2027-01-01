@@ -21,7 +21,7 @@ export function Icon({ name, ...props }) {
 export function Change({ up, children }) {
   const Arrow = up ? LuArrowUp : LuArrowDown;
   return (
-    <span className={`inline-flex items-center gap-0.5 font-semibold ${up ? "text-[#22e55e]" : "text-[#ff4d5e]"}`}>
+    <span className={`inline-flex items-center gap-0.5 font-semibold ${up ? "text-badgeVerify" : "text-danger"}`}>
       <Arrow aria-hidden="true" className="h-3 w-3" />
       {children}
     </span>

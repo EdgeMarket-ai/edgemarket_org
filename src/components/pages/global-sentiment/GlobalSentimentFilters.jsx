@@ -9,7 +9,7 @@ import { PANEL_CLASS } from "./Panel";
 function Dropdown({ label, icon, open, onToggle, children }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <button type="button" onClick={onToggle} aria-expanded={open} className={`${PANEL_CLASS} flex items-center gap-3 px-3 py-2 text-xs text-white`}>
+      <button type="button" onClick={onToggle} aria-expanded={open} className={`${PANEL_CLASS} flex items-center gap-3 px-3 py-2 text-xs text-textPrimary`}>
         {icon}
         <span className="truncate">{label}</span>
         <LuChevronDown aria-hidden="true" className={`ml-auto h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
@@ -32,10 +32,10 @@ function CheckList({ filter, selected, onChange }) {
     <>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-xs font-bold text-white">{filter.title}</p>
-          <p className="text-[11px] text-[#9fb3d9]">{filter.hint}</p>
+          <p className="text-xs font-bold text-textPrimary">{filter.title}</p>
+          <p className="text-[11px] text-textSecondary">{filter.hint}</p>
         </div>
-        <button type="button" onClick={() => onChange([all])} className="shrink-0 text-[11px] text-[#38bdf8]">Select All</button>
+        <button type="button" onClick={() => onChange([all])} className="shrink-0 text-[11px] text-accentCyan hover:underline">Select All</button>
       </div>
       <ul className="mt-2 space-y-0.5">
         {filter.options.map((o, i) => {
@@ -43,10 +43,10 @@ function CheckList({ filter, selected, onChange }) {
           const showBox = i === 0 || !o.icon;
           return (
             <li key={o.label}>
-              <label className={`flex cursor-pointer items-center gap-3 rounded px-2 py-1 text-[11px] text-white focus-within:ring-1 focus-within:ring-[#38bdf8] ${checked ? "bg-[#10348a]" : "hover:bg-white/5"}`}>
+              <label className={`flex cursor-pointer items-center gap-3 rounded px-2 py-1 text-[11px] focus-within:ring-1 focus-within:ring-accentCyan ${checked ? "bg-bgActive text-textPrimary font-medium" : "text-textSecondary hover:bg-bgSurface hover:text-textPrimary"}`}>
                 <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggle(o.label)} />
                 {showBox ? (
-                  <span className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-sm border ${checked ? "border-[#1d7bff] bg-[#1d7bff]" : "border-[#9fb3d9]"}`}>
+                  <span className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-sm border ${checked ? "border-actionPrimary bg-actionPrimary text-textOnAction" : "border-borderInput"}`}>
                     {checked && <LuCheck aria-hidden="true" className="h-3 w-3" />}
                   </span>
                 ) : (
@@ -91,13 +91,13 @@ export default function GlobalSentimentFilters() {
       })}
 
       <Dropdown open={open} onToggle={toggle} label={range} icon={<LuCalendar aria-hidden="true" className="h-4 w-4 shrink-0" />}>
-        <p className="text-xs font-bold text-white">Time Range</p>
-        <p className="text-[11px] text-[#9fb3d9]">Select period</p>
+        <p className="text-xs font-bold text-textPrimary">Time Range</p>
+        <p className="text-[11px] text-textSecondary">Select period</p>
         <ul className="mt-2 space-y-0.5">
           {TIME_RANGES.map((r) => (
             <li key={r}>
-              <label className={`flex cursor-pointer items-center gap-3 rounded px-2 py-1 text-[11px] text-white ${range === r ? "bg-[#10348a]" : "hover:bg-white/5"}`}>
-                <input type="radio" name="gs-range" className="h-3.5 w-3.5 accent-[#1d7bff]" checked={range === r} onChange={() => setRange(r)} />
+              <label className={`flex cursor-pointer items-center gap-3 rounded px-2 py-1 text-[11px] ${range === r ? "bg-bgActive text-textPrimary font-medium" : "text-textSecondary hover:bg-bgSurface hover:text-textPrimary"}`}>
+                <input type="radio" name="gs-range" className="h-3.5 w-3.5 accent-actionPrimary" checked={range === r} onChange={() => setRange(r)} />
                 {r}
               </label>
             </li>
@@ -105,7 +105,7 @@ export default function GlobalSentimentFilters() {
         </ul>
         <div className="mt-2 grid grid-cols-1 gap-2 2xl:grid-cols-2">
           {["from", "to"].map((key) => (
-            <label key={key} className="text-[11px] capitalize text-[#9fb3d9]">
+            <label key={key} className="text-[11px] capitalize text-textSecondary">
               {key}
               <input
                 type="date"
@@ -114,7 +114,7 @@ export default function GlobalSentimentFilters() {
                   setDates((d) => ({ ...d, [key]: e.target.value }));
                   setRange("Custom Range");
                 }}
-                className="mt-1 w-full rounded-md border border-[#1c4f9c] bg-transparent px-2 py-1 text-[11px] text-white [color-scheme:dark]"
+                className="edge-input mt-1 w-full rounded-md border border-borderInput bg-bgSecondary px-2 py-1 text-[11px] text-textPrimary"
               />
             </label>
           ))}

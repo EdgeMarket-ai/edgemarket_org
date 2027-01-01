@@ -25,7 +25,7 @@ export default function SentimentOverTime({ className }) {
           type="button"
           onClick={() => setRange(r)}
           aria-pressed={r === range}
-          className={`rounded-md px-2 py-1 text-[11px] font-semibold ${r === range ? "bg-[#1466ff] text-white" : "text-[#c3d1ee] hover:bg-white/10"}`}
+          className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${r === range ? "bg-actionPrimary text-textOnAction" : "text-textSecondary hover:bg-bgSurface hover:text-textPrimary"}`}
         >
           {r}
         </button>
@@ -36,13 +36,13 @@ export default function SentimentOverTime({ className }) {
   return (
     <Panel title="Sentiment Over Time" action={tabs} className={className}>
       <div className="flex min-h-40 flex-1 gap-2">
-        <div className="flex flex-col justify-between text-[10px] text-[#c3d1ee]">
+        <div className="flex flex-col justify-between text-[10px] text-textSecondary">
           {TICKS.map((t) => <span key={t} className="leading-none">{t}%</span>)}
         </div>
         <div className="relative flex-1">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Positive, neutral and negative sentiment over time" className="absolute inset-0 h-full w-full">
           {TICKS.map((t) => (
-            <line key={t} x1="0" x2="100" y1={100 - (t / max) * 100} y2={100 - (t / max) * 100} stroke="#ffffff1a" vectorEffect="non-scaling-stroke" />
+            <line key={t} x1="0" x2="100" y1={100 - (t / max) * 100} y2={100 - (t / max) * 100} stroke="currentColor" strokeOpacity="0.12" className="text-textSecondary" vectorEffect="non-scaling-stroke" />
           ))}
           {Object.entries(series).map(([key, values]) => (
             <g key={key}>
@@ -53,10 +53,10 @@ export default function SentimentOverTime({ className }) {
         </svg>
         </div>
       </div>
-      <div className="mt-2 flex justify-between pl-8 text-[10px] text-[#c3d1ee]">
+      <div className="mt-2 flex justify-between pl-8 text-[10px] text-textSecondary">
         {labels.map((l) => <span key={l}>{l}</span>)}
       </div>
-      <ul className="mt-2 flex justify-center gap-6 text-[11px] capitalize text-white">
+      <ul className="mt-2 flex justify-center gap-6 text-[11px] capitalize text-textPrimary">
         {Object.keys(series).map((key) => (
           <li key={key} className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full" style={{ background: SENTIMENT_COLORS[key] }} />
