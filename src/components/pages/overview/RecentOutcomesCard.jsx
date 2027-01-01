@@ -1,3 +1,4 @@
+import { LuShieldCheck } from "react-icons/lu";
 import Badge from "@/components/common/Badge";
 import DataTable from "@/components/common/DataTable";
 import { OUTCOME_RESULT_VARIANTS, RECENT_OUTCOMES } from "@/constants/overview";
@@ -39,6 +40,7 @@ export default function RecentOutcomesCard({ className = "" }) {
     <DashboardPanel
       titleId="recent-outcomes-title"
       title={RECENT_OUTCOMES.title}
+      icon={<LuShieldCheck className="h-4 w-4 shrink-0 text-badgeVerify" aria-hidden="true" />}
       viewAll={{ href: RECENT_OUTCOMES.viewAllHref }}
       footer={{ label: RECENT_OUTCOMES.footerLabel, href: RECENT_OUTCOMES.viewAllHref }}
       className={className}

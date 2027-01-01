@@ -1,7 +1,7 @@
 export const ROUTES = {
   HOME: "/",
   HOW_IT_WORKS: "/how-it-works",
-  OVERVIEW: "/overview",
+  OVERVIEW: "/intelligence-overview",
   PREDICTION_INTELLIGENCE: "/prediction-intelligence",
   TRUTH_VALIDATION: "/truth-validation",
   SOCIAL_INTELLIGENCE: "/social-intelligence",
