@@ -1,311 +1,90 @@
-import { ROUTES } from "./routes";
+// Static sample data for the Prediction Intelligence page. Replace with API data when ready.
+// `tone` matches the Card tones; `text` is the matching theme text class.
 
-export const PREDICTION_HERO = {
-  breadcrumbs: [
-    { label: "Home", href: ROUTES.HOME },
-    { label: "Prediction Intelligence" },
-  ],
+export const PREDICTION_HEADER = {
+  eyebrow: "Prediction Intelligence",
   title: "Prediction Intelligence",
-  tagline: "What people think will happen",
-  description:
-    "Explore community predictions across Web3. See probabilities, conviction levels, trading activity and historical performance.",
-  image: { src: "/images/prediction-globe.png", width: 1200, height: 1183 },
+  subtitle:
+    "Real-time prediction data from EdgeMarket (Web2 & Web3) and GatePredict's liquidity-backed prediction markets, giving a complete view of what people think will happen next.",
+  features: [
+    { label: "Market Predictions", icon: "zap", text: "text-accentCyan" },
+    { label: "Multi-Source Intelligence", icon: "layers", text: "text-accentPurple" },
+    { label: "Liquidity Backed", icon: "droplet", text: "text-accentCyan" },
+    { label: "On-Chain Verifiable", icon: "link", text: "text-accentPurple" },
+  ],
 };
 
-/** Stat id → illustration name (tone comes from the stat). */
-export const PREDICTION_STAT_ILLUSTRATIONS = {
-  "active-markets": "zap",
-  "total-predictions": "users",
-  "average-yes": "chart",
-  "high-conviction": "target",
-  "total-volume": "database",
-};
+export const PREDICTION_SOURCES = [
+  { name: "EdgeMarket Web2", note: "Community & Market Data", tone: "cyan", text: "text-accentCyan" },
+  { name: "EdgeMarket Web3", note: "On-Chain Predictions", tone: "verify", text: "text-badgeVerify" },
+  { name: "GatePredict", note: "Liquidity-Backed Markets", tone: "purple", text: "text-accentPurple" },
+];
 
 export const PREDICTION_STATS = [
-  { id: "active-markets", label: "Active Prediction Markets", value: "1,248", delta: "12.5%", trend: "up", tone: "blue" },
-  { id: "total-predictions", label: "Total Predictions", value: "284,751", delta: "15.3%", trend: "up", tone: "purple" },
-  { id: "average-yes", label: "Average Yes Probability", value: "61.2%", delta: "3.7%", trend: "up", tone: "verify" },
-  { id: "high-conviction", label: "High Conviction Markets", value: "354", delta: "8.6%", trend: "up", tone: "orange" },
-  { id: "total-volume", label: "Total Volume (24h)", value: "$6.32M", delta: "14.8%", trend: "up", tone: "cyan" },
+  { label: "Total Predictions", value: "1,248,320", change: "+12.5% (24h)", icon: "bars", tone: "blue", text: "text-accentBlue" },
+  { label: "Active Predictors", value: "154,233", change: "+9.3% (24h)", icon: "users", tone: "purple", text: "text-accentPurple" },
+  { label: "Prediction Markets", value: "1,842", change: "+7.1% (24h)", icon: "layers", tone: "verify", text: "text-badgeVerify" },
+  { label: "Liquidity (GP)", value: "$12.6M", change: "+18.4% (24h)", icon: "droplet", tone: "cyan", text: "text-accentCyan" },
 ];
 
-export const PREDICTION_STAT_CAPTION = "vs yesterday";
+export const PREDICTION_ACTIVITY = {
+  ranges: ["7D", "30D", "90D", "1Y"],
+  labels: ["May 8", "May 9", "May 10", "May 11", "May 12", "May 13", "May 14"],
+  max: 120, // in thousands
+  series: [
+    { label: "EdgeMarket Web2", text: "text-accentCyan", values: [36, 45, 52, 55, 66, 64, 72, 85, 79, 76, 75, 82, 78, 89, 92, 104, 96, 93, 106, 108] },
+    { label: "EdgeMarket Web3", text: "text-badgeVerify", values: [6, 10, 12, 11, 18, 17, 17, 24, 22, 20, 21, 27, 26, 31, 30, 36, 33, 34, 42, 42] },
+    { label: "GatePredict (Liquidity)", text: "text-accentPurple", values: [20, 28, 30, 32, 40, 38, 44, 54, 50, 49, 50, 56, 53, 62, 61, 70, 66, 69, 78, 78] },
+  ],
+};
 
-/** In-page section tabs; each one scrolls to its section. */
-export const PREDICTION_TABS = [
-  { id: "markets", label: "Markets", href: "#markets" },
-  { id: "probabilities", label: "Probabilities", href: "#probability-distribution" },
-  { id: "conviction", label: "Conviction", href: "#conviction-levels" },
-  { id: "activity", label: "Activity", href: "#top-movers" },
-  { id: "performance", label: "Performance", href: "#yes-probability-trend" },
+export const SOURCE_SHARE = {
+  total: "1.25M",
+  unit: "Predictions",
+  segments: [
+    { label: "EdgeMarket Web2", value: 48, text: "text-accentCyan" },
+    { label: "EdgeMarket Web3", value: 28, text: "text-badgeVerify" },
+    { label: "GatePredict", value: 24, text: "text-accentPurple" },
+  ],
+};
+
+export const OPEN_MARKETS = [
+  { market: "BTC > $100K by Jun 30, 2027", yes: 72, no: 28, volume: "$3,420,000" },
+  { market: "ETH ETF approved in May 2027", yes: 65, no: 35, volume: "$2,180,000" },
+  { market: "Fed rate cut before Jul 2027", yes: 58, no: 42, volume: "$1,960,000" },
+  { market: "SOL > $200 in Q2 2027", yes: 61, no: 39, volume: "$1,240,000" },
+  { market: "AI tokens market cap > $50B", yes: 53, no: 47, volume: "$980,000" },
 ];
 
-export const PREDICTION_FILTERS_LABEL = "Filters";
-
-/** Conviction level → badge tone. */
-export const CONVICTION_TONES = {
-  high: "verify",
-  medium: "orange",
-  low: "blue",
-};
-
-export const CONVICTION_LABELS = {
-  high: "High",
-  medium: "Medium",
-  low: "Low",
-};
-
-export const MARKET_FILTERS = {
-  searchPlaceholder: "Search markets or topics...",
-  categories: [
-    { value: "all", label: "All Categories" },
-    { value: "Crypto", label: "Crypto" },
-    { value: "Macro", label: "Macro" },
-    { value: "AI", label: "AI" },
-    { value: "Technology", label: "Technology" },
-    { value: "DeFi", label: "DeFi" },
-    { value: "Gaming", label: "Gaming" },
-  ],
-  timeframes: [
-    { value: "all", label: "All Timeframes" },
-    { value: "30", label: "Ending in 30 days" },
-    { value: "90", label: "Ending in 90 days" },
-    { value: "365", label: "Ending in 1 year" },
-  ],
-  sorts: [
-    { value: "volume", label: "Sort by: Volume (24h)" },
-    { value: "yes", label: "Sort by: Yes Probability" },
-    { value: "conviction", label: "Sort by: Conviction" },
-    { value: "ending", label: "Sort by: Ending Soon" },
-  ],
-};
-
-export const MARKETS_TABLE = {
-  caption: "Prediction markets",
-  columns: {
-    market: "Market / Question",
-    yes: "Yes Probability",
-    no: "No Probability",
-    conviction: "Conviction",
-    volume: "24h Volume",
-    change: "24h Change",
-    endsIn: "Ends In",
-  },
-  emptyLabel: "No markets match your filters.",
-  viewAllLabel: "View all markets",
-  viewAllHref: ROUTES.TRENDING_MARKETS,
-  totalMarkets: 1248,
-  pageSize: 5,
-};
-
-/** Sample first page of markets (replace with API data). */
-export const PREDICTION_MARKETS = [
-  {
-    id: "btc-100k",
-    question: "Bitcoin above $100K by Jun 30, 2024?",
-    category: "Crypto",
-    icon: "bitcoin",
-    yes: 72,
-    yesDelta: "4%",
-    noDelta: "4%",
-    conviction: "high",
-    convictionScore: 85,
-    volume: "$1.24M",
-    volumeValue: 1240000,
-    trendTone: "verify",
-    sparkline: [40, 44, 42, 48, 46, 52, 50, 56, 53, 58, 62, 60, 66, 63, 70, 74, 69, 78],
-    endsIn: "46d 12h",
-    endsInDays: 46.5,
-  },
-  {
-    id: "eth-etf",
-    question: "Ethereum ETF approval in May 2024?",
-    category: "Crypto",
-    icon: "ethereum",
-    yes: 65,
-    yesDelta: "3%",
-    noDelta: "3%",
-    conviction: "high",
-    convictionScore: 76,
-    volume: "$854K",
-    volumeValue: 854000,
-    trendTone: "verify",
-    sparkline: [38, 42, 40, 45, 43, 47, 52, 49, 55, 51, 57, 60, 58, 63, 61, 66, 70, 72],
-    endsIn: "22d 5h",
-    endsInDays: 22.2,
-  },
-  {
-    id: "sol-200",
-    question: "Solana breaks $200 in Q2 2024?",
-    category: "Crypto",
-    icon: "solana",
-    yes: 61,
-    yesDelta: "6%",
-    noDelta: "6%",
-    conviction: "medium",
-    convictionScore: 68,
-    volume: "$612K",
-    volumeValue: 612000,
-    trendTone: "verify",
-    sparkline: [35, 37, 41, 39, 44, 42, 46, 45, 49, 52, 50, 55, 53, 57, 60, 58, 63, 66],
-    endsIn: "28d 8h",
-    endsInDays: 28.3,
-  },
-  {
-    id: "us-rate-cut",
-    question: "US rate cut before July 2024?",
-    category: "Macro",
-    icon: "macro",
-    yes: 53,
-    yesDelta: "2%",
-    noDelta: "2%",
-    conviction: "medium",
-    convictionScore: 54,
-    volume: "$486K",
-    volumeValue: 486000,
-    trendTone: "danger",
-    sparkline: [42, 46, 44, 50, 47, 53, 49, 55, 52, 58, 54, 60, 57, 63, 59, 66, 61, 64],
-    endsIn: "51d 3h",
-    endsInDays: 51.1,
-  },
-  {
-    id: "ai-cap",
-    question: "AI tokens market cap > $50B in 2024?",
-    category: "AI",
-    icon: "ai",
-    yes: 58,
-    yesDelta: "8%",
-    noDelta: "8%",
-    conviction: "high",
-    convictionScore: 72,
-    volume: "$412K",
-    volumeValue: 412000,
-    trendTone: "verify",
-    sparkline: [30, 34, 33, 38, 36, 41, 45, 43, 48, 46, 52, 55, 53, 58, 62, 60, 65, 68],
-    endsIn: "198d 10h",
-    endsInDays: 198.4,
-  },
+export const TOP_TOPICS = [
+  { topic: "Bitcoin", icon: "bitcoin", text: "text-accentOrange", markets: 328, conviction: "78%", trend: "+6.4%" },
+  { topic: "Ethereum", icon: "eth", text: "text-accentIndigo", markets: 276, conviction: "72%", trend: "+5.8%" },
+  { topic: "AI & Web3", icon: "cpu", text: "text-accentBlue", markets: 184, conviction: "68%", trend: "+9.1%" },
+  { topic: "Markets (Macro)", icon: "bars", text: "text-accentPurple", markets: 162, conviction: "64%", trend: "+4.7%" },
+  { topic: "DeFi", icon: "layers", text: "text-accentPurple", markets: 128, conviction: "61%", trend: "+3.9%" },
 ];
 
-export const PROBABILITY_DISTRIBUTION = {
-  title: "Probability Distribution",
-  infoLabel: "Share of active markets by current Yes probability",
-  legendTitle: "All Active Predictions",
-  items: [
-    { id: "0-25", label: "0 – 25%", value: 18.4, tone: "blue" },
-    { id: "25-50", label: "25 – 50%", value: 21.7, tone: "purple" },
-    { id: "50-75", label: "50 – 75%", value: 34.2, tone: "indigo" },
-    { id: "75-100", label: "75 – 100%", value: 25.7, tone: "verify" },
-  ],
-};
-
-export const YES_PROBABILITY_TREND = {
-  title: "Average Yes Probability Over Time",
-  infoLabel: "Mean Yes probability across all active markets",
-  defaultRange: "7D",
-  ranges: [
-    { id: "7D", label: "7D" },
-    { id: "30D", label: "30D" },
-    { id: "90D", label: "90D" },
-    { id: "1Y", label: "1Y" },
-  ],
-  yTicks: [0, 20, 40, 60, 80],
-  data: {
-    "7D": {
-      xLabels: ["May 8", "May 9", "May 10", "May 11", "May 12", "May 13", "May 14"],
-      values: [42, 46, 45, 49, 52, 50, 53, 55, 54, 57, 56, 59, 61, 60, 63, 64, 62, 63],
+export const ECOSYSTEM = {
+  title: "Prediction Intelligence Across the EdgeMarket Ecosystem",
+  cards: [
+    {
+      name: "EdgeMarket Web2", note: "Community & Market Predictions", icon: "laptop", tone: "cyan", text: "text-accentCyan",
+      points: ["Open prediction markets (off-chain)", "Broad topics and real-world events", "Community-driven insights & conviction"],
     },
-    "30D": {
-      xLabels: ["Apr 15", "Apr 20", "Apr 25", "Apr 30", "May 5", "May 10", "May 14"],
-      values: [48, 47, 50, 49, 52, 51, 50, 53, 55, 54, 56, 55, 58, 57, 59, 60, 61, 61],
+    {
+      name: "EdgeMarket Web3", note: "On-Chain Prediction Intelligence", icon: "box", tone: "verify", text: "text-badgeVerify",
+      points: ["Decentralised and permissionless", "On-chain records and validation", "Transparent, tamper-proof outcomes"],
     },
-    "90D": {
-      xLabels: ["Feb 14", "Feb 28", "Mar 14", "Mar 28", "Apr 11", "Apr 25", "May 14"],
-      values: [55, 53, 51, 52, 49, 50, 53, 52, 54, 56, 55, 57, 56, 58, 59, 58, 60, 61],
+    {
+      name: "GatePredict", note: "Liquidity-Backed Prediction Markets", icon: "gate", tone: "purple", text: "text-accentPurple",
+      points: ["Real-time, tradeable prediction markets", "Backed by on-chain liquidity (USDT)", "High-efficiency, verifiable market data"],
     },
-    "1Y": {
-      xLabels: ["Jun", "Aug", "Oct", "Dec", "Feb", "Apr", "May"],
-      values: [44, 47, 46, 50, 52, 49, 53, 55, 51, 54, 57, 56, 58, 55, 59, 60, 58, 61],
-    },
-  },
-  summary: {
-    value: "61.2%",
-    label: "Average Yes Probability",
-    delta: "3.7%",
-    caption: "vs 7 days ago",
-  },
-};
-
-export const CONVICTION_LEVELS = {
-  title: "Conviction Levels",
-  infoLabel: "Markets grouped by community conviction score",
-  items: [
-    { id: "high", label: "High (75-100)", value: 36.4, tone: "verify" },
-    { id: "medium", label: "Medium (50-74)", value: 42.1, tone: "orange" },
-    { id: "low", label: "Low (0-49)", value: 21.5, tone: "muted" },
   ],
-  headline: {
-    value: "354",
-    label: "High conviction markets",
-    delta: "8.6%",
-    caption: "vs yesterday",
-  },
 };
 
-export const TOP_MOVERS = {
-  title: "Top Movers (24h)",
-  infoLabel: "Markets with the biggest 24h probability moves",
-  tabs: [
-    { id: "rising", label: "Rising" },
-    { id: "falling", label: "Falling" },
-    { id: "most-active", label: "Most Active" },
-  ],
-  columns: {
-    market: "Market",
-    yes: "Yes Probability",
-    change: "Change (24h)",
-    conviction: "Conviction",
-    volume: "Volume (24h)",
-  },
-  viewAllLabel: "View all top movers",
-  viewAllHref: ROUTES.TRENDING_MARKETS,
-  rows: {
-    rising: [
-      { id: "starship", question: "Will SpaceX launch Starship 5 before June 2024?", category: "Technology", icon: "rocket", yes: 28, change: "18%", trend: "up", conviction: "low", convictionScore: 42, volume: "$124K" },
-      { id: "eth-restaking", question: "Will ETH restaking TVL exceed $20B in 2024?", category: "DeFi", icon: "defi", yes: 66, change: "15%", trend: "up", conviction: "medium", convictionScore: 63, volume: "$98K" },
-      { id: "gta6", question: "Will GTA 6 release in 2025?", category: "Gaming", icon: "gaming", yes: 41, change: "12%", trend: "up", conviction: "low", convictionScore: 38, volume: "$76K" },
-    ],
-    falling: [
-      { id: "us-rate-cut", question: "US rate cut before July 2024?", category: "Macro", icon: "macro", yes: 53, change: "9%", trend: "down", conviction: "medium", convictionScore: 54, volume: "$486K" },
-      { id: "sol-flip", question: "Will Solana flip Ethereum in daily DEX volume?", category: "Crypto", icon: "solana", yes: 34, change: "7%", trend: "down", conviction: "low", convictionScore: 31, volume: "$142K" },
-      { id: "global-recession", question: "Global recession declared in 2024?", category: "Macro", icon: "global", yes: 22, change: "5%", trend: "down", conviction: "medium", convictionScore: 57, volume: "$88K" },
-    ],
-    "most-active": [
-      { id: "btc-100k", question: "Bitcoin above $100K by Jun 30, 2024?", category: "Crypto", icon: "bitcoin", yes: 72, change: "4%", trend: "up", conviction: "high", convictionScore: 85, volume: "$1.24M" },
-      { id: "eth-etf", question: "Ethereum ETF approval in May 2024?", category: "Crypto", icon: "ethereum", yes: 65, change: "3%", trend: "up", conviction: "high", convictionScore: 76, volume: "$854K" },
-      { id: "sol-200", question: "Solana breaks $200 in Q2 2024?", category: "Crypto", icon: "solana", yes: 61, change: "6%", trend: "up", conviction: "medium", convictionScore: 68, volume: "$612K" },
-    ],
-  },
-};
-
-/** Feature id → illustration name (all shown in the blue tone). */
-export const ABOUT_PREDICTION_ILLUSTRATIONS = {
-  community: "users",
-  scores: "gauge",
-  trade: "candles",
-  institutions: "landmark",
-};
-
-export const ABOUT_PREDICTION = {
-  title: "About Prediction Intelligence",
-  description:
-    "Prediction Intelligence shows what the community believes will happen across crypto, Web3, AI, DeFi and global events.",
-  features: [
-    { id: "community", label: "Community-powered predictions from across Web3" },
-    { id: "scores", label: "Probability and conviction scores updated in real-time" },
-    { id: "trade", label: "Trade, analyze and track market expectations" },
-    { id: "institutions", label: "Used by traders, investors and institutions worldwide" },
-  ],
-  linkLabel: "Learn more about predictions",
-  linkHref: "#documentation",
+export const LIQUIDITY_CTA = {
+  title: "Powered by On-Chain Liquidity",
+  text: "GatePredict adds real capital and liquidity to prediction markets, turning crowd insight into tradeable, verifiable intelligence.",
+  button: "Explore GatePredict",
+  href: "#",
 };
