@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function GlobalSentimentPage() {
   return (
-    <div className="space-y-3 bg-[#040a1f] px-4 pt-6 pb-8 sm:px-6 xl:px-8">
+    <div className="space-y-3 px-4 pt-6 pb-8 sm:px-6 xl:px-8">
       <GlobalSentimentHeader />
       <GlobalSentimentStats />
       <GlobalSentimentFilters />

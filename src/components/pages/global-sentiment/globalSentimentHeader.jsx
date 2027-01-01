@@ -32,25 +32,25 @@ export default function GlobalSentimentHeader() {
         <Globe />
       </div>
 
-      <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-xs text-[#c3d1ee]">
+      <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-xs text-textSecondary">
         {HEADER.breadcrumb.map((item, i) => (
           <span key={item.label} className="flex items-center gap-2">
             {i > 0 && <LuChevronRight aria-hidden="true" />}
-            {item.href ? <Link href={item.href} className="hover:text-white">{item.label}</Link> : <span>{item.label}</span>}
+            {item.href ? <Link href={item.href} className="hover:text-textPrimary">{item.label}</Link> : <span>{item.label}</span>}
           </span>
         ))}
       </nav>
 
       <div className="relative md:max-w-[calc(100%-14rem)] xl:max-w-[calc(100%-20rem)]">
-        <p className="flex items-center gap-2 text-sm font-bold uppercase text-[#22d3ee]">
+        <p className="flex items-center gap-2 text-sm font-bold uppercase text-accentCyan">
           <LuGlobe aria-hidden="true" className="h-5 w-5" />
           {HEADER.eyebrow}
         </p>
-        <h1 className="font-fontPrimary text-3xl font-bold text-white sm:text-4xl">{HEADER.title}</h1>
-        <p className="mt-1 max-w-xl text-sm text-[#c3d1ee]">{HEADER.subtitle}</p>
+        <h1 className="font-fontPrimary text-3xl font-bold text-textPrimary sm:text-4xl">{HEADER.title}</h1>
+        <p className="mt-1 max-w-xl text-sm text-textSecondary">{HEADER.subtitle}</p>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
           {HEADER.features.map((f) => (
-            <li key={f.label} className="flex items-center gap-2 text-xs text-white">
+            <li key={f.label} className="flex items-center gap-2 text-xs text-textPrimary">
               <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: `${f.color}2e`, color: f.color }}>
                 <Icon name={f.icon} className="h-3.5 w-3.5" />
               </span>
