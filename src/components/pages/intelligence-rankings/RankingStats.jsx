@@ -1,32 +1,61 @@
+import { LuArrowDown, LuArrowUp, LuLayers, LuSquareCheck, LuTarget, LuTrophy, LuUsers } from "react-icons/lu";
 import Card from "@/components/common/Card";
-import Illustration from "@/components/common/Illustration";
-import { RANKINGS_STAT_ILLUSTRATIONS, RANKINGS_STATS } from "@/constants/intelligenceRankings";
+import { RANKINGS_STATS } from "@/constants/intelligenceRankings";
+
+const STAT_ICONS = {
+  users: LuUsers,
+  checkSquare: LuSquareCheck,
+  target: LuTarget,
+  layers: LuLayers,
+  trophy: LuTrophy,
+};
 
 /**
- * Headline leaderboard figures: a glowing illustration beside the label, the figure underneath.
+ * Five toned KPI stat cards for Intelligence Rankings.
  */
 export default function RankingStats() {
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-      {RANKINGS_STATS.map((stat) => (
-        <li key={stat.id} className="min-w-0">
-          <Card hover={false} className="flex h-full flex-col gap-3 sm:p-5">
-            <div className="flex items-center gap-3">
-              {/* The artwork's halo overflows its slot (negative margin keeps the row height). */}
-              <Illustration
-                name={RANKINGS_STAT_ILLUSTRATIONS[stat.id]}
-                tone={stat.tone}
-                size={44}
-                className="-my-2 -ml-1.5 h-10 w-10 sm:h-11 sm:w-11"
-              />
-              <p className="min-w-0 text-xs leading-snug text-textSecondary sm:text-sm">{stat.label}</p>
-            </div>
-            <p className="font-fontPrimary text-2xl font-semibold tabular-nums text-textPrimary sm:text-3xl">
-              {stat.value}
-            </p>
-          </Card>
-        </li>
-      ))}
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+      {RANKINGS_STATS.map((stat) => {
+        const Icon = STAT_ICONS[stat.icon] || LuUsers;
+        const deltaColor =
+          stat.deltaTone === "verify" || stat.trend === "up" ? "text-badgeVerify" : "text-danger";
+        const Arrow = stat.trend === "down" ? LuArrowDown : LuArrowUp;
+
+        return (
+          <li key={stat.id} className="min-w-0 last:col-span-2 md:last:col-span-1">
+            <Card
+              variant="neon"
+              tone={stat.tone}
+              size="md"
+              className="flex h-full flex-col justify-between text-center"
+            >
+              <div className="flex items-center justify-center gap-3">
+                <span
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+                  style={{ backgroundColor: `${stat.color}24`, color: stat.color }}
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <p className="text-left text-xs leading-tight text-textSecondary">{stat.label}</p>
+              </div>
+
+              <p className="mt-2 font-fontPrimary text-2xl font-bold tabular-nums text-textPrimary sm:text-3xl">
+                {stat.value}
+              </p>
+
+              {stat.change ? (
+                <p className={`mt-1 flex items-center justify-center gap-1 text-xs font-semibold ${deltaColor}`}>
+                  <Arrow aria-hidden="true" className="h-3.5 w-3.5" />
+                  {stat.change}
+                </p>
+              ) : (
+                <p className="mt-1 text-xs text-textSecondary">{stat.note}</p>
+              )}
+            </Card>
+          </li>
+        );
+      })}
     </ul>
   );
 }
