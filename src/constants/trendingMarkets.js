@@ -5,47 +5,103 @@ export const TRENDING_HERO = {
     { label: "Home", href: ROUTES.HOME },
     { label: "Trending Markets" },
   ],
+  eyebrow: "TRENDING MARKETS",
   title: "Trending Markets",
-  tagline: "The most active prediction markets and subjects right now",
-  description:
-    "Real-time ranking of markets by activity, participation and community interest across Web3.",
-  image: { src: "/images/social-rocket.png", width: 1200, height: 664 },
-};
-
-/** Stat id → illustration name (tone comes from the stat). */
-export const TRENDING_STAT_ILLUSTRATIONS = {
-  "active-markets": "diamond",
-  "total-volume": "coins",
-  "total-participants": "users",
-  predictions: "trend-up",
-  "avg-conviction": "gauge",
+  subtitle:
+    "Discover the most active prediction markets, rising topics and fast-growing opportunities across EdgeMarket, GatePredict and leading external platforms.",
+  image: {
+    src: "/images/trending-markets-hero.jpg",
+    width: 1200,
+    height: 800,
+  },
+  features: [
+    { label: "Live Markets", icon: "zap", color: "#22d3ee" },
+    { label: "Cross-Platform", icon: "layers", color: "#a855f7" },
+    { label: "Real Activity", icon: "bars", color: "#38bdf8" },
+    { label: "Community Driven", icon: "users", color: "#c084fc" },
+    { label: "AI Market Intelligence", icon: "shieldCheck", color: "#10b981" },
+  ],
 };
 
 export const TRENDING_STATS = [
-  { id: "active-markets", label: "Active Markets", value: "1,248", delta: "12.5%", trend: "up", tone: "blue" },
-  { id: "total-volume", label: "Total Volume (24h)", value: "$48.32M", delta: "14.8%", trend: "up", tone: "purple" },
-  { id: "total-participants", label: "Total Participants (24h)", value: "154K", delta: "9.3%", trend: "up", tone: "orange" },
-  { id: "predictions", label: "Predictions (24h)", value: "284K", delta: "15.2%", trend: "up", tone: "blue" },
-  { id: "avg-conviction", label: "Avg. Conviction", value: "61.2%", delta: "3.7%", trend: "up", tone: "verify" },
+  {
+    id: "active-markets",
+    label: "Active Markets",
+    value: "1,248",
+    change: "+12.5% (24h)",
+    icon: "layers",
+    tone: "cyan",
+    color: "#22d3ee",
+  },
+  {
+    id: "total-volume",
+    label: "Total Volume (24h)",
+    value: "$48.32M",
+    change: "+14.8% (24h)",
+    icon: "coins",
+    tone: "purple",
+    color: "#a855f7",
+  },
+  {
+    id: "active-participants",
+    label: "Active Participants",
+    value: "154K",
+    change: "+9.3% (24h)",
+    icon: "users",
+    tone: "verify",
+    color: "#10b981",
+  },
+  {
+    id: "predictions",
+    label: "Predictions (24h)",
+    value: "284K",
+    change: "+15.2% (24h)",
+    icon: "trendUp",
+    tone: "blue",
+    color: "#38bdf8",
+  },
+  {
+    id: "avg-conviction",
+    label: "Average Conviction",
+    value: "61.2%",
+    change: "+3.7% (24h)",
+    icon: "target",
+    tone: "gold",
+    color: "#f59e0b",
+  },
 ];
 
-export const TRENDING_STAT_CAPTION = "vs yesterday";
-
-/** In-page section tabs; each one scrolls to its section. */
 export const TRENDING_TABS = [
   { id: "markets", label: "Markets", href: "#markets" },
-  { id: "subjects", label: "Subjects", href: "#trending-by-category" },
-  { id: "categories", label: "Categories", href: "#top-platforms" },
+  { id: "topics", label: "Topics", href: "#hot-right-now" },
+  { id: "categories", label: "Categories", href: "#trending-by-category" },
+  { id: "platforms", label: "Platforms", href: "#top-platforms" },
+  { id: "insights", label: "Insights", href: "#trending-intelligence" },
 ];
 
-export const TRENDING_FILTERS_LABEL = "Filters";
+export const TRENDING_SOURCE_PILLS = [
+  { value: "all", label: "All Sources", icon: null },
+  { value: "EdgeMarket Web2", label: "EdgeMarket Web2", icon: "monitor" },
+  { value: "EdgeMarket Web3", label: "EdgeMarket Web3", icon: "box" },
+  { value: "GatePredict", label: "GatePredict", icon: "gatepredict" },
+  { value: "External", label: "External", icon: "globe" },
+];
 
 /** Market category → badge tone. */
 export const CATEGORY_TONES = {
   Crypto: "blue",
-  DeFi: "blue",
-  AI: "verify",
+  Markets: "cyan",
+  AI: "purple",
   Macro: "orange",
+  DeFi: "indigo",
+};
+
+/** Platform → badge tone. */
+export const PLATFORM_TONES = {
+  GatePredict: "purple",
+  "EdgeMarket Web3": "verify",
+  "EdgeMarket Web2": "blue",
+  External: "muted",
 };
 
 export const TRENDING_FILTERS = {
@@ -53,16 +109,16 @@ export const TRENDING_FILTERS = {
   categories: [
     { value: "all", label: "All Categories" },
     { value: "Crypto", label: "Crypto" },
-    { value: "DeFi", label: "DeFi" },
+    { value: "Markets", label: "Markets" },
     { value: "AI", label: "AI" },
     { value: "Macro", label: "Macro" },
   ],
   platforms: [
     { value: "all", label: "All Platforms" },
-    { value: "Polymarket", label: "Polymarket" },
-    { value: "EdgeMarket", label: "EdgeMarket" },
-    { value: "Gnosis", label: "Gnosis" },
-    { value: "Augur", label: "Augur" },
+    { value: "GatePredict", label: "GatePredict" },
+    { value: "EdgeMarket Web3", label: "EdgeMarket Web3" },
+    { value: "EdgeMarket Web2", label: "EdgeMarket Web2" },
+    { value: "External", label: "External" },
   ],
   windows: [
     { value: "24", label: "24h" },
@@ -71,11 +127,11 @@ export const TRENDING_FILTERS = {
   ],
   defaultWindow: "24",
   sorts: [
-    { value: "activity", label: "Sort by: Activity" },
-    { value: "volume", label: "Sort by: Volume" },
-    { value: "participants", label: "Sort by: Participants" },
-    { value: "conviction", label: "Sort by: Conviction" },
-    { value: "ending", label: "Sort by: Ending Soon" },
+    { value: "activity", label: "Sort: Activity" },
+    { value: "volume", label: "Sort: Volume" },
+    { value: "participants", label: "Sort: Participants" },
+    { value: "conviction", label: "Sort: Conviction" },
+    { value: "ending", label: "Sort: Ending Soon" },
   ],
 };
 
@@ -84,32 +140,30 @@ export const TRENDING_TABLE = {
   columns: {
     rank: "#",
     market: "Market / Question",
+    platform: "Platform",
     category: "Category",
-    activity: "Activity",
+    conviction: "Conviction (YES)",
+    activity: "Activity (24h)",
     volume: "Volume (24h)",
     participants: "Participants",
-    conviction: "Conviction",
-    trend: "24h Trend",
+    trend: "Trend (24h)",
     endsIn: "Ends In",
   },
-  activityInfo: "Predictions placed in the last 24 hours",
   emptyLabel: "No markets match your filters.",
   totalMarkets: 1248,
-  pageSize: 8,
+  pageSize: 5,
 };
 
-/** Sample first page of markets (replace with API data). `topic` is the caption under the question. */
+/** Sample markets for the Trending Markets table (replace with API data). */
 export const TRENDING_MARKETS_ROWS = [
   {
     id: "btc-100k",
-    question: "Bitcoin above $100K by Jun 30, 2024?",
+    question: "Bitcoin above $100K by Jun 30, 2027?",
     icon: "bitcoin",
-    topic: "Crypto",
     category: "Crypto",
-    platform: "Polymarket",
+    platform: "GatePredict",
     activity: "12.4K",
     activityValue: 12400,
-    delta: "24%",
     volume: "$1.24M",
     volumeValue: 1240000,
     participants: "8.7K",
@@ -122,14 +176,12 @@ export const TRENDING_MARKETS_ROWS = [
   },
   {
     id: "eth-etf",
-    question: "Ethereum ETF approval in May 2024?",
+    question: "Ethereum ETF approval in May 2027?",
     icon: "ethereum",
-    topic: "Crypto",
-    category: "DeFi",
-    platform: "EdgeMarket",
+    category: "Markets",
+    platform: "EdgeMarket Web3",
     activity: "8.7K",
     activityValue: 8700,
-    delta: "18%",
     volume: "$854K",
     volumeValue: 854000,
     participants: "6.1K",
@@ -142,14 +194,12 @@ export const TRENDING_MARKETS_ROWS = [
   },
   {
     id: "sol-200",
-    question: "Solana breaks $200 in Q2 2024?",
+    question: "Solana breaks $200 in Q2 2027?",
     icon: "solana",
-    topic: "Crypto",
     category: "Crypto",
-    platform: "Polymarket",
+    platform: "EdgeMarket Web2",
     activity: "6.1K",
     activityValue: 6100,
-    delta: "15%",
     volume: "$612K",
     volumeValue: 612000,
     participants: "4.3K",
@@ -162,14 +212,12 @@ export const TRENDING_MARKETS_ROWS = [
   },
   {
     id: "ai-tokens",
-    question: "AI tokens market cap > $50B in 2024?",
+    question: "AI tokens market cap > $50B in 2027?",
     icon: "ai",
-    topic: "AI",
     category: "AI",
-    platform: "Gnosis",
+    platform: "GatePredict",
     activity: "5.3K",
     activityValue: 5300,
-    delta: "12%",
     volume: "$412K",
     volumeValue: 412000,
     participants: "3.7K",
@@ -182,14 +230,12 @@ export const TRENDING_MARKETS_ROWS = [
   },
   {
     id: "us-rate-cut",
-    question: "US rate cut before July 2024?",
+    question: "US rate cut before July 2027?",
     icon: "macro",
-    topic: "Macro",
     category: "Macro",
-    platform: "Augur",
+    platform: "External",
     activity: "4.6K",
     activityValue: 4600,
-    delta: "9%",
     volume: "$486K",
     volumeValue: 486000,
     participants: "3.2K",
@@ -200,66 +246,6 @@ export const TRENDING_MARKETS_ROWS = [
     endsIn: "51d 3h",
     endsInDays: 51.1,
   },
-  {
-    id: "eth-restaking",
-    question: "Will ETH restaking TVL exceed $20B in 2024?",
-    icon: "defi",
-    topic: "DeFi",
-    category: "DeFi",
-    platform: "EdgeMarket",
-    activity: "4.2K",
-    activityValue: 4200,
-    delta: "8%",
-    volume: "$298K",
-    volumeValue: 298000,
-    participants: "2.8K",
-    participantsValue: 2800,
-    conviction: 66,
-    sparkline: [35, 39, 37, 42, 40, 45, 43, 48, 46, 50, 54, 51, 56, 55, 59, 63, 59, 65],
-    trendTone: "verify",
-    endsIn: "163d 6h",
-    endsInDays: 163.3,
-  },
-  {
-    id: "btc-etf-inflows",
-    question: "Bitcoin spot ETF net inflows > $10B in Q2?",
-    icon: "bitcoin",
-    topic: "Crypto",
-    category: "Crypto",
-    platform: "Polymarket",
-    activity: "3.8K",
-    activityValue: 3800,
-    delta: "7%",
-    volume: "$374K",
-    volumeValue: 374000,
-    participants: "2.6K",
-    participantsValue: 2600,
-    conviction: 60,
-    sparkline: [37, 40, 39, 43, 42, 46, 44, 48, 47, 51, 54, 52, 56, 55, 58, 62, 59, 64],
-    trendTone: "verify",
-    endsIn: "59d 11h",
-    endsInDays: 59.5,
-  },
-  {
-    id: "l2-tvl",
-    question: "Will Layer 2 TVL exceed $50B in 2024?",
-    icon: "defi",
-    topic: "DeFi",
-    category: "DeFi",
-    platform: "Gnosis",
-    activity: "3.2K",
-    activityValue: 3200,
-    delta: "6%",
-    volume: "$256K",
-    volumeValue: 256000,
-    participants: "2.2K",
-    participantsValue: 2200,
-    conviction: 55,
-    sparkline: [33, 37, 35, 39, 38, 42, 40, 44, 43, 47, 50, 48, 52, 51, 55, 58, 55, 60],
-    trendTone: "verify",
-    endsIn: "172d 4h",
-    endsInDays: 172.2,
-  },
 ];
 
 export const TRENDING_BY_CATEGORY = {
@@ -267,14 +253,14 @@ export const TRENDING_BY_CATEGORY = {
   viewAllHref: ROUTES.INTELLIGENCE_RANKINGS,
   columns: {
     category: "Category",
-    markets: "Active Markets",
+    markets: "Markets",
     volume: "Volume (24h)",
-    change: "24h Change",
+    change: "Change",
   },
   rows: [
     { id: "crypto", label: "Crypto", icon: "crypto", tone: "blue", markets: "568", volume: "$22.45M", change: "16.3%" },
     { id: "defi", label: "DeFi", icon: "defi", tone: "purple", markets: "312", volume: "$12.18M", change: "13.2%" },
-    { id: "ai", label: "AI", icon: "ai", tone: "verify", markets: "184", volume: "$6.72M", change: "21.5%" },
+    { id: "ai-data", label: "AI & Data", icon: "ai", tone: "verify", markets: "184", volume: "$6.72M", change: "21.5%" },
     { id: "macro", label: "Macro", icon: "macro", tone: "orange", markets: "96", volume: "$3.21M", change: "8.7%" },
     { id: "nft-gaming", label: "NFT & Gaming", icon: "gaming", tone: "purple", markets: "64", volume: "$1.76M", change: "6.4%" },
     { id: "memecoins", label: "Memecoins", icon: "memecoins", tone: "orange", markets: "24", volume: "$859K", change: "11.2%" },
@@ -283,24 +269,25 @@ export const TRENDING_BY_CATEGORY = {
 
 export const ACTIVITY_HEATMAP = {
   title: "Activity Heatmap",
-  subtitle: "Market activity around the world (24h)",
   viewAllLabel: "View full map",
   viewAllHref: ROUTES.GLOBAL_SENTIMENT,
-  legend: { label: "Activity", low: "Low", high: "High" },
-  /** Glowing activity flares on the map: position by longitude / latitude, intensity 0–1. */
   hotspots: [
     { id: "us-west", lon: -121, lat: 38, intensity: 1, tone: "orange" },
     { id: "us-east", lon: -78, lat: 40, intensity: 0.75, tone: "blue" },
-    { id: "central-america", lon: -90, lat: 15, intensity: 0.45, tone: "blue" },
     { id: "south-america", lon: -55, lat: -15, intensity: 0.65, tone: "blue" },
     { id: "europe", lon: 6, lat: 50, intensity: 0.95, tone: "orange" },
     { id: "africa", lon: 18, lat: 2, intensity: 0.5, tone: "blue" },
-    { id: "middle-east", lon: 46, lat: 28, intensity: 0.65, tone: "blue" },
     { id: "south-asia", lon: 78, lat: 22, intensity: 0.7, tone: "orange" },
     { id: "east-asia", lon: 119, lat: 33, intensity: 1, tone: "orange" },
-    { id: "japan", lon: 138, lat: 36, intensity: 0.6, tone: "orange" },
-    { id: "south-east-asia", lon: 105, lat: 6, intensity: 0.6, tone: "orange" },
     { id: "australia", lon: 148, lat: -30, intensity: 0.5, tone: "blue" },
+  ],
+  regionsTitle: "Top Regions (24h)",
+  regions: [
+    { rank: 1, name: "North America", share: 28.4 },
+    { rank: 2, name: "Asia", share: 26.7 },
+    { rank: 3, name: "Europe", share: 22.1 },
+    { rank: 4, name: "South America", share: 12.6 },
+    { rank: 5, name: "Africa", share: 10.2 },
   ],
 };
 
@@ -314,49 +301,59 @@ export const TOP_PLATFORMS = {
     share: "Share",
   },
   rows: [
-    { id: "polymarket", label: "Polymarket", icon: "polymarket", markets: "482", volume: "$18.24M", share: "37.8%", highlight: false },
-    { id: "edgemarket", label: "EdgeMarket", icon: "edgemarket", markets: "312", volume: "$12.16M", share: "25.2%", highlight: true },
-    { id: "gnosis", label: "Gnosis", icon: "gnosis", markets: "184", volume: "$6.73M", share: "13.9%", highlight: false },
-    { id: "augur", label: "Augur", icon: "augur", markets: "96", volume: "$3.21M", share: "6.6%", highlight: false },
-    { id: "other", label: "Other", icon: "other-platforms", markets: "174", volume: "$8.78M", share: "16.5%", highlight: false },
+    { id: "gatepredict", label: "GatePredict", icon: "gatepredict", markets: "482", volume: "$18.24M", share: "37.8%" },
+    { id: "edgemarket-web3", label: "EdgeMarket Web3", icon: "edgemarket", markets: "312", volume: "$12.16M", share: "25.2%" },
+    { id: "edgemarket-web2", label: "EdgeMarket Web2", icon: "edgemarket", markets: "184", volume: "$6.73M", share: "13.9%" },
+    { id: "polymarket", label: "Polymarket", icon: "polymarket", markets: "96", volume: "$3.21M", share: "6.6%" },
+    { id: "gnosis", label: "Gnosis", icon: "gnosis", markets: "74", volume: "$2.48M", share: "5.1%" },
+    { id: "other", label: "Other", icon: "other-platforms", markets: "174", volume: "$8.78M", share: "11.4%" },
   ],
 };
 
 export const HOT_RIGHT_NOW = {
   title: "Hot Right Now",
   viewAllHref: ROUTES.TRENDING_MARKETS,
+  columns: {
+    rank: "#",
+    markets: "Markets",
+    change: "Change",
+  },
   rows: [
-    { id: "sec-crypto", question: "SEC vs Crypto: what's next?", category: "Regulation", activity: "2.4K", delta: "34%", tone: "orange" },
-    { id: "ton-tvl", question: "TON ecosystem TVL > $1B in 2024?", category: "Crypto", activity: "1.8K", delta: "28%", tone: "orange" },
-    { id: "starship", question: "Will SpaceX launch Starship 5 before June 2024?", category: "Technology", activity: "1.6K", delta: "25%", tone: "orange" },
-    { id: "apple-ai", question: "Will Apple integrate AI features in iOS 18?", category: "Technology", activity: "1.3K", delta: "21%", tone: "orange" },
-    { id: "base-tvl", question: "Base network TVL > $5B in 2024?", category: "DeFi", activity: "1.2K", delta: "19%", tone: "blue" },
+    { id: "sec-crypto", question: "SEC vs Crypto: what's next?", activity: "24.6K", delta: "34%" },
+    { id: "ton-tvl", question: "TON ecosystem TVL > $1B in 2027?", activity: "18.9K", delta: "28%" },
+    { id: "starship", question: "Will SpaceX launch Starship 5 before June 2027?", activity: "16.2K", delta: "23%" },
+    { id: "apple-ai", question: "Will Apple integrate AI features in iOS 19?", activity: "13.4K", delta: "21%" },
+    { id: "base-tvl", question: "Base network TVL > $5B in 2027?", activity: "12.1K", delta: "19%" },
   ],
 };
 
 export const FASTEST_GROWING = {
   title: "Fastest Growing Markets",
-  subtitle: "By activity growth (24h)",
   viewAllHref: ROUTES.TRENDING_MARKETS,
-  columns: { activity: "Activity", participants: "Participants" },
+  columns: {
+    rank: "#",
+    market: "Market / Question",
+    growth: "Growth (24h)",
+    activity: "Activity",
+  },
   rows: [
-    { id: "meme-scams", question: "Meme Coin Scams", category: "Other", growth: "457%", participants: "890" },
-    { id: "modular", question: "Modular blockchain adoption by institutions in 2024?", category: "", growth: "312%", participants: "720" },
-    { id: "runes", question: "Bitcoin Runes volume > $1B in May?", category: "", growth: "298%", participants: "610" },
-    { id: "eigenlayer", question: "EigenLayer TVL > $15B in 2024?", category: "", growth: "276%", participants: "540" },
-    { id: "zk-proofs", question: "ZK proofs in production at scale by 2024?", category: "", growth: "265%", participants: "480" },
+    { id: "meme-scams", question: "Meme Coin Scams", growth: "457%", activity: "890" },
+    { id: "modular", question: "Modular blockchain adoption?", growth: "312%", activity: "720" },
+    { id: "runes", question: "Bitcoin Runes volume > $1B?", growth: "298%", activity: "610" },
+    { id: "eigenlayer", question: "EigenLayer TVL > $15B?", growth: "276%", activity: "540" },
+    { id: "zk-proofs", question: "ZK proofs in production at scale by 2027?", growth: "265%", activity: "480" },
   ],
 };
 
 export const TRENDING_INTELLIGENCE = {
-  title: "Trending Intelligence",
-  description: "Discover what the community is watching, predicting and debating in real-time.",
+  title: "Market Intelligence Insights",
   features: [
-    { id: "realtime", label: "Real-time market activity" },
-    { id: "trends", label: "Community-driven trends" },
-    { id: "multichain", label: "Multi-chain coverage" },
-    { id: "global", label: "Global participation" },
+    "AI-detected markets with unusual activity",
+    "Rising topics across multiple platforms",
+    "Significant changes in community conviction",
+    "Divergence between community and liquidity pricing",
+    "Emerging narratives to watch",
   ],
-  ctaLabel: "Explore Prediction Intelligence",
+  ctaLabel: "Explore Trending Intelligence",
   href: ROUTES.PREDICTION_INTELLIGENCE,
 };

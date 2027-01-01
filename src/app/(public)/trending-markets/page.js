@@ -1,6 +1,3 @@
-import PageHero from "@/components/common/PageHero";
-import SectionTabsBar from "@/components/common/SectionTabsBar";
-import StatTiles from "@/components/common/StatTiles";
 import ActivityHeatmapCard from "@/components/pages/trending-markets/ActivityHeatmapCard";
 import FastestGrowingCard from "@/components/pages/trending-markets/FastestGrowingCard";
 import HotRightNowCard from "@/components/pages/trending-markets/HotRightNowCard";
@@ -8,35 +5,20 @@ import MarketsPanel from "@/components/pages/trending-markets/MarketsPanel";
 import TopPlatformsCard from "@/components/pages/trending-markets/TopPlatformsCard";
 import TrendingByCategoryCard from "@/components/pages/trending-markets/TrendingByCategoryCard";
 import TrendingIntelligenceCard from "@/components/pages/trending-markets/TrendingIntelligenceCard";
-import {
-  TRENDING_FILTERS_LABEL,
-  TRENDING_HERO,
-  TRENDING_STAT_CAPTION,
-  TRENDING_STAT_ILLUSTRATIONS,
-  TRENDING_STATS,
-  TRENDING_TABS,
-} from "@/constants/trendingMarkets";
+import TrendingMarketsHeader from "@/components/pages/trending-markets/TrendingMarketsHeader";
+import TrendingMarketsStats from "@/components/pages/trending-markets/TrendingMarketsStats";
 
 export const metadata = {
   title: "Trending Markets | EdgeMarket",
   description:
-    "Real-time ranking of the most active prediction markets by activity, participation and community interest across Web3.",
+    "Discover the most active prediction markets, rising topics and fast-growing opportunities across EdgeMarket, GatePredict and leading external platforms.",
 };
 
 export default function TrendingMarketsPage() {
   return (
-    <div className="space-y-4 px-4 pt-2 pb-8 sm:px-6 sm:pt-3 lg:px-6 xl:px-8">
-      <PageHero {...TRENDING_HERO} />
-      <StatTiles
-        items={TRENDING_STATS}
-        illustrations={TRENDING_STAT_ILLUSTRATIONS}
-        caption={TRENDING_STAT_CAPTION}
-      />
-      <SectionTabsBar
-        tabs={TRENDING_TABS}
-        filtersLabel={TRENDING_FILTERS_LABEL}
-        ariaLabel="Trending markets sections"
-      />
+    <div className="space-y-4 px-4 pt-3 pb-8 sm:px-6 xl:px-8">
+      <TrendingMarketsHeader />
+      <TrendingMarketsStats />
       <MarketsPanel />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">

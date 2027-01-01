@@ -1,9 +1,16 @@
+import { LuCircleCheck, LuInfinity, LuLayers } from "react-icons/lu";
 import Card from "@/components/common/Card";
 import Illustration from "@/components/common/Illustration";
 import { VERIFIABLE_STRIP } from "@/constants/home";
 
+const PILLAR_ICONS = {
+  check: LuCircleCheck,
+  layers: LuLayers,
+  infinity: LuInfinity,
+};
+
 /**
- * Trust banner with a glowing cube illustration and on-chain statistics.
+ * Trust banner with a glowing cube illustration and on-chain verification pillars.
  */
 export default function VerifiableStrip() {
   return (
@@ -26,25 +33,30 @@ export default function VerifiableStrip() {
         </div>
 
         <dl className="grid grid-cols-3 divide-x divide-borderPrimary">
-          {VERIFIABLE_STRIP.stats.map((stat) => (
-            <div key={stat.id} className="flex flex-col px-4 first:pl-0 last:pr-0 sm:px-6">
-              <dt className="order-2 mt-1 text-xs text-textSecondary leading-tight">
-                <span className="sm:hidden">
-                  {stat.labelMobile ? stat.labelMobile[0] : stat.label}
-                  <br />
-                  {stat.labelMobile ? stat.labelMobile[1] : ''}
-                </span>
-                <span className="hidden sm:inline whitespace-nowrap">{stat.label}</span>
-              </dt>
-              <dd
-                className={`edge-text-glow order-1 font-fontPrimary font-semibold text-accentBlue ${
-                  stat.icon === "infinity" ? "text-3xl leading-8" : "text-2xl"
-                }`}
-              >
-                {stat.icon === "infinity" ? <span aria-label="Infinite">{stat.value}</span> : stat.value}
-              </dd>
-            </div>
-          ))}
+          {VERIFIABLE_STRIP.stats.map((stat) => {
+            const Icon = PILLAR_ICONS[stat.icon] || LuCircleCheck;
+            return (
+              <div key={stat.id} className="flex flex-col items-center px-4 text-center first:pl-0 last:pr-0 sm:px-6">
+                <dd
+                  className="order-1 grid h-9 w-9 place-items-center rounded-full"
+                  style={{ backgroundColor: `${stat.color}20`, color: stat.color }}
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </dd>
+                <dt className="order-2 mt-2 text-xs leading-tight text-textSecondary">
+                  {stat.labelLines ? (
+                    <>
+                      {stat.labelLines[0]}
+                      <br />
+                      {stat.labelLines[1]}
+                    </>
+                  ) : (
+                    stat.label
+                  )}
+                </dt>
+              </div>
+            );
+          })}
         </dl>
       </Card>
     </section>

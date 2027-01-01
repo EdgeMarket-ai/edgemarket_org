@@ -1,13 +1,12 @@
-import PageHero from "@/components/common/PageHero";
 import SectionTabsBar from "@/components/common/SectionTabsBar";
 import StatTiles from "@/components/common/StatTiles";
 import CommunitySignalsCard from "@/components/pages/social-intelligence/CommunitySignalsCard";
 import OverallSentimentCard from "@/components/pages/social-intelligence/OverallSentimentCard";
 import SentimentOverTimeCard from "@/components/pages/social-intelligence/SentimentOverTimeCard";
 import SocialBoard from "@/components/pages/social-intelligence/SocialBoard";
+import SocialIntelligenceHeader from "@/components/pages/social-intelligence/SocialIntelligenceHeader";
 import {
   SOCIAL_FILTERS_LABEL,
-  SOCIAL_HERO,
   SOCIAL_STAT_CAPTION,
   SOCIAL_STAT_ILLUSTRATIONS,
   SOCIAL_STATS,
@@ -15,15 +14,15 @@ import {
 } from "@/constants/socialIntelligence";
 
 export const metadata = {
-  title: "Social Intelligence | EdgeMarket",
+  title: "Votes & Social Intelligence | EdgeMarket",
   description:
-    "Real-time social signals from across Web3: what the community supports, what it opposes and how sentiment is evolving.",
+    "Real-time social signals, community votes and sentiment across Web2 and Web3.",
 };
 
 export default function SocialIntelligencePage() {
   return (
-    <div className="space-y-4 px-4 pt-2 pb-8 sm:px-6 sm:pt-3 lg:px-6 xl:px-8">
-      <PageHero {...SOCIAL_HERO} />
+    <div className="space-y-4 px-4 pt-3 pb-8 sm:px-6 xl:px-8">
+      <SocialIntelligenceHeader />
       <StatTiles
         items={SOCIAL_STATS}
         illustrations={SOCIAL_STAT_ILLUSTRATIONS}
