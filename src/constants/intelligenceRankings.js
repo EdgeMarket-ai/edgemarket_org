@@ -26,7 +26,7 @@ export const RANKINGS_HERO = {
   subtitle:
     "Compare forecasting accuracy, validation quality and community contributions across EdgeMarket, GatePredict and Web3.",
   image: {
-    src: "/images/intelligence-rankings-hero.jpg",
+    src: "/images/intelligence-rankings-hero-v2.jpg",
     width: 1200,
     height: 800,
   },
