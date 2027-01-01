@@ -1,57 +1,38 @@
-import PageHero from "@/components/common/PageHero";
-import SectionTabsBar from "@/components/common/SectionTabsBar";
-import StatTiles from "@/components/common/StatTiles";
-import AverageValidationTimeCard from "@/components/pages/truth-validation/AverageValidationTimeCard";
-import HowValidationWorksCard from "@/components/pages/truth-validation/HowValidationWorksCard";
-import OutcomesPanel from "@/components/pages/truth-validation/OutcomesPanel";
-import OutcomeTypesCard from "@/components/pages/truth-validation/OutcomeTypesCard";
-import ValidationActivityCard from "@/components/pages/truth-validation/ValidationActivityCard";
-import ValidationPrinciplesCard from "@/components/pages/truth-validation/ValidationPrinciplesCard";
-import ValidationStatusCard from "@/components/pages/truth-validation/ValidationStatusCard";
-import {
-  TRUTH_FILTERS_LABEL,
-  TRUTH_HERO,
-  TRUTH_STAT_CAPTION,
-  TRUTH_STAT_ILLUSTRATIONS,
-  TRUTH_STATS,
-  TRUTH_TABS,
-} from "@/constants/truthValidation";
+import OnChainTruthCard from "@/components/pages/truth-validation/OnChainTruthCard";
+import RecentValidatedOutcomesCard from "@/components/pages/truth-validation/RecentValidatedOutcomesCard";
+import TruthValidationCta from "@/components/pages/truth-validation/TruthValidationCta";
+import TruthValidationHeader from "@/components/pages/truth-validation/TruthValidationHeader";
+import TruthValidationStats from "@/components/pages/truth-validation/TruthValidationStats";
+import ValidationActivityChart from "@/components/pages/truth-validation/ValidationActivityChart";
+import ValidationByCategoryCard from "@/components/pages/truth-validation/ValidationByCategoryCard";
+import ValidationProcessCard from "@/components/pages/truth-validation/ValidationProcessCard";
+import ValidationSourcesCard from "@/components/pages/truth-validation/ValidationSourcesCard";
 
 export const metadata = {
   title: "Truth Validation | EdgeMarket",
   description:
-    "Explore validated outcomes across Web3. Community validators review evidence, reach consensus and lock the truth on-chain.",
+    "Community-validated outcomes, tamper-proof records and on-chain truth for a transparent and trusted intelligence layer.",
 };
 
 export default function TruthValidationPage() {
   return (
-    <div className="space-y-4 px-4 pt-2 pb-8 sm:px-6 sm:pt-3 lg:px-6 xl:px-8">
-      <PageHero {...TRUTH_HERO} />
-      <StatTiles
-        items={TRUTH_STATS}
-        illustrations={TRUTH_STAT_ILLUSTRATIONS}
-        caption={TRUTH_STAT_CAPTION}
-      />
-      <SectionTabsBar
-        tabs={TRUTH_TABS}
-        filtersLabel={TRUTH_FILTERS_LABEL}
-        ariaLabel="Truth validation sections"
-      />
-      <OutcomesPanel />
+    <div className="space-y-4 px-4 pt-4 pb-8 sm:px-6 xl:px-8">
+      <TruthValidationHeader />
+      <TruthValidationStats />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-10">
-        <div className="flex flex-col gap-4 2xl:col-span-3">
-          <ValidationStatusCard />
-          <OutcomeTypesCard className="flex-1" />
-        </div>
-        <ValidationActivityCard className="md:order-last md:col-span-2 xl:order-none xl:col-span-1 2xl:col-span-4" />
-        <AverageValidationTimeCard className="2xl:col-span-3" />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <ValidationActivityChart className="lg:col-span-7 xl:col-span-8" />
+        <ValidationSourcesCard className="lg:col-span-5 xl:col-span-4" />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <HowValidationWorksCard className="xl:col-span-2" />
-        <ValidationPrinciplesCard />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <RecentValidatedOutcomesCard className="lg:col-span-7" />
+        <ValidationByCategoryCard className="lg:col-span-5" />
       </div>
+
+      <ValidationProcessCard />
+      <OnChainTruthCard />
+      <TruthValidationCta />
     </div>
   );
 }
