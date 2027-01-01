@@ -1,36 +1,40 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LuSearch } from "react-icons/lu";
+import { LuListFilter, LuSearch } from "react-icons/lu";
+import Button from "@/components/common/Button";
 import Card from "@/components/common/Card";
 import Dropdown from "@/components/common/Dropdown";
 import Input from "@/components/common/Input";
+import TableFooter from "@/components/common/TableFooter";
 import {
   DEFAULT_RANKING_PERIOD,
   RANKING_BOARDS,
   RANKING_CATEGORIES,
   RANKING_ENTITIES,
   RANKING_PERIODS,
+  RANKING_PLATFORMS,
   RANKING_TABS,
 } from "@/constants/intelligenceRankings";
-import RankingInfoCards from "./RankingInfoCards";
 import RankingTable from "./RankingTable";
 import RankingTabs from "./RankingTabs";
 
 const ID_PREFIX = "rankings";
 
 /**
- * Tabbed leaderboards (forecasters, validators, community contributors) with search, category and
- * period filters, followed by the explainer cards for the open tab. Category and period carry over
- * between tabs; the search box is cleared on switch since each tab lists different names.
+ * Tabbed leaderboards with search, category/platform/period filters and pagination.
  */
-export default function RankingsBoard() {
-  const [tab, setTab] = useState(RANKING_TABS[0].id);
+export default function RankingsBoard({ activeTab, onTabChange }) {
+  const [internalTab, setInternalTab] = useState(RANKING_TABS[0].id);
+  const tab = activeTab ?? internalTab;
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
+  const [platform, setPlatform] = useState("all");
   const [period, setPeriod] = useState(DEFAULT_RANKING_PERIOD);
+  const [page, setPage] = useState(1);
 
   const board = RANKING_BOARDS[tab];
+  const filtersActive = search.trim() !== "" || category !== "all" || platform !== "all";
 
   const rows = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -39,7 +43,8 @@ export default function RankingsBoard() {
 
     return board.rows
       .filter((row) => !query || RANKING_ENTITIES[row.entity].name.toLowerCase().includes(query))
-      .filter((row) => category === "all" || row.categories.includes(category))
+      .filter((row) => category === "all" || row.category === category)
+      .filter((row) => platform === "all" || row.platform === platform)
       .map((row) => {
         const scaled = { ...row };
         countColumns.forEach(({ key }) => {
@@ -48,33 +53,41 @@ export default function RankingsBoard() {
         return scaled;
       })
       .filter((row) => countColumns.every(({ key, min = 0 }) => row[key] >= min));
-  }, [board, search, category, period]);
+  }, [board, search, category, platform, period]);
 
   const selectTab = (nextTab) => {
     if (nextTab === tab) return;
-    setTab(nextTab);
+    if (onTabChange) {
+      onTabChange(nextTab);
+    } else {
+      setInternalTab(nextTab);
+    }
     setSearch("");
+    setPage(1);
   };
+
+  const total = filtersActive ? rows.length : board.totalCount;
+  const totalPages = filtersActive ? Math.max(1, Math.ceil(rows.length / 10)) : board.totalPages;
 
   return (
     <div className="space-y-4">
-      <Card hover={false} className="space-y-4 sm:p-5">
-        <RankingTabs
-          tabs={RANKING_TABS}
-          value={tab}
-          onChange={selectTab}
-          idPrefix={ID_PREFIX}
-          ariaLabel="Ranking views"
-        />
+      <RankingTabs
+        tabs={RANKING_TABS}
+        value={tab}
+        onChange={selectTab}
+        idPrefix={ID_PREFIX}
+        ariaLabel="Ranking views"
+      />
 
+      <Card hover={false} className="space-y-4 p-3 sm:p-4">
         <div
           id={`${ID_PREFIX}-panel`}
           role="tabpanel"
           aria-labelledby={`${ID_PREFIX}-tab-${tab}`}
           className="space-y-4"
         >
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div className="relative w-full md:max-w-sm lg:max-w-md">
+          <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
+            <div className="relative w-full xl:max-w-sm">
               <LuSearch
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-textPlaceholder"
                 aria-hidden="true"
@@ -82,19 +95,35 @@ export default function RankingsBoard() {
               <Input
                 type="search"
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setPage(1);
+                }}
                 placeholder={board.searchPlaceholder}
                 aria-label={board.searchPlaceholder}
                 className="h-10 pl-10"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3 md:flex">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:flex">
               <Dropdown
                 options={RANKING_CATEGORIES}
                 value={category}
-                onChange={setCategory}
+                onChange={(v) => {
+                  setCategory(v);
+                  setPage(1);
+                }}
                 ariaLabel="Category"
-                className="md:w-44"
+                className="xl:w-40"
+              />
+              <Dropdown
+                options={RANKING_PLATFORMS}
+                value={platform}
+                onChange={(v) => {
+                  setPlatform(v);
+                  setPage(1);
+                }}
+                ariaLabel="Platform"
+                className="xl:w-40"
               />
               <Dropdown
                 options={RANKING_PERIODS}
@@ -102,8 +131,12 @@ export default function RankingsBoard() {
                 onChange={setPeriod}
                 ariaLabel="Time period"
                 align="right"
-                className="md:w-40"
+                className="xl:w-40"
               />
+              <Button variant="secondary" size="md" className="h-10 shrink-0">
+                <LuListFilter className="h-4 w-4" aria-hidden="true" />
+                <span>Filters</span>
+              </Button>
             </div>
           </div>
 
@@ -114,10 +147,19 @@ export default function RankingsBoard() {
             rows={rows}
             emptyLabel={board.emptyLabel}
           />
+
+          <TableFooter
+            start={rows.length ? 1 : 0}
+            end={rows.length}
+            total={total}
+            noun="contributors"
+            nounSingular="contributor"
+            page={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+          />
         </div>
       </Card>
-
-      <RankingInfoCards cards={board.info} onSelectTab={selectTab} />
     </div>
   );
 }

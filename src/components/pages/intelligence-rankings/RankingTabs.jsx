@@ -1,20 +1,16 @@
 "use client";
 
 import { useRef } from "react";
+import { LuSquareCheck, LuTarget, LuUsers } from "react-icons/lu";
 
-/** Phones get equal-width columns (long labels wrap); from sm the pills size to their labels. */
-const MOBILE_COLUMNS = {
-  2: "grid-cols-2",
-  3: "grid-cols-3",
-  4: "grid-cols-4",
+const TAB_ICONS = {
+  target: LuTarget,
+  checkSquare: LuSquareCheck,
+  users: LuUsers,
 };
 
 /**
- * Pill tab group that switches between leaderboards (automatic activation: arrow keys, Home and End
- * move to and select a tab). Pair each tab with a panel via `idPrefix`: tab `${idPrefix}-tab-${id}`
- * controls panel `${idPrefix}-panel`.
- *
- * tabs: [{ id, label }]
+ * Full-width 3-tab selector for Forecasters, Validators, and Community Contributors.
  */
 export default function RankingTabs({ tabs = [], value, onChange, idPrefix, ariaLabel, className = "" }) {
   const tabRefs = useRef({});
@@ -42,12 +38,11 @@ export default function RankingTabs({ tabs = [], value, onChange, idPrefix, aria
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`grid gap-1 rounded-xl border border-borderPrimary bg-bgSurface/50 p-1 sm:inline-flex sm:max-w-full sm:gap-0 ${
-        MOBILE_COLUMNS[tabs.length] || MOBILE_COLUMNS[3]
-      } ${className}`}
+      className={`grid grid-cols-1 gap-1.5 rounded-xl border border-borderPrimary bg-bgSurface/60 p-1 sm:grid-cols-3 ${className}`}
     >
       {tabs.map((tab, index) => {
         const active = tab.id === value;
+        const Icon = TAB_ICONS[tab.icon] || LuTarget;
         return (
           <button
             key={tab.id}
@@ -62,13 +57,14 @@ export default function RankingTabs({ tabs = [], value, onChange, idPrefix, aria
             tabIndex={active ? 0 : -1}
             onClick={() => onChange?.(tab.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`min-h-9 cursor-pointer rounded-lg px-2 py-1.5 text-center text-13 leading-tight font-medium transition-colors sm:h-10 sm:shrink-0 sm:px-6 sm:text-sm sm:whitespace-nowrap ${
+            className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors sm:text-sm ${
               active
                 ? "bg-actionPrimary text-textOnAction shadow-lg shadow-actionPrimary/30"
                 : "text-textSecondary hover:text-textPrimary"
             }`}
           >
-            {tab.label}
+            <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span className="truncate">{tab.label}</span>
           </button>
         );
       })}
